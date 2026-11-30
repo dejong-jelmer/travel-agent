@@ -1098,7 +1098,7 @@
         "steps": {
             "choose": {
                 "title": "Kies je reis",
-                "text": "Of eerst nog een vraag?\nDat mag ook."
+                "text": "Welke reis past bij jou?.\nOf eerst nog een vraag?\nDat mag ook."
             },
             "request": {
                 "title": "Stuur je aanvraag",
@@ -1106,7 +1106,7 @@
             },
             "travel": {
                 "title": "Ga op pad",
-                "text": "Akkoord? Dan boek ik treinen en je overnachtingen.\nJij ontvangt alles wat je nodig hebt voor een ontspannen treinreis."
+                "text": "Akkoord? Dan boek ik de treinen en je overnachtingen.\nJij ontvangt alles voor een ontspannen reis.\nEn je komt rijker thuis dan je vertrok."
             }
         }
     },
@@ -1114,7 +1114,7 @@
         "eyebrow": "Je gids",
         "heading_first": "Een route is zo gevonden.",
         "heading_second": "Iets bijzonders niet.",
-        "body_first": "Lijstjes wijzen allemaal naar dezelfde plekken. Ik zoek het verhaal dat die plekken met elkaar verbindt.",
+        "body_first": "Lijstjes wijzen allemaal naar dezelfde plekken. En je wilt niet thuiskomen met alleen een afgevinkt lijstje. Ik zoek het verhaal dat die plekken met elkaar verbindt.",
         "body_second": "Als voormalig geschiedenisdocent neem ik je graag mee naar de plekken die mij fascineren.",
         "founder_role": "de persoon achter Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, de maker van Omdat We Reizen",

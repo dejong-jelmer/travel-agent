@@ -1099,7 +1099,7 @@
         "steps": {
             "choose": {
                 "title": "Choose your trip",
-                "text": "Or a question first?\nThat's fine too."
+                "text": "Which trip is right for you?\n Or do you have a question first?\n That’s fine, too."
             },
             "request": {
                 "title": "Send your request",
@@ -1107,7 +1107,7 @@
             },
             "travel": {
                 "title": "Set off",
-                "text": "Agreed? Then I book the trains and your overnight stays.\nYou receive everything you need for a relaxed train journey."
+                "text": "Agreed? Then I’ll book the trains and your accommodation.\nYou’ll receive everything you need for a relaxing trip.\nAnd you’ll return home richer than when you left."
             }
         }
     },
@@ -1115,7 +1115,7 @@
         "eyebrow": "Your guide",
         "heading_first": "A route is easy to find.",
         "heading_second": "Something special isn't.",
-        "body_first": "Lists all point to the same places. I look for the story that connects those places.",
+        "body_first": "Lists all point to the same places. And you don’t want to come home with nothing more than a checked-off list. I look for the story that connects those places.",
         "body_second": "As a former history teacher, I love taking you to the places that fascinate me.",
         "founder_role": "the person behind Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, the maker behind Omdat We Reizen",
