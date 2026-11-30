@@ -1,6 +1,8 @@
 <script>
 // Module scope, so the widget loads once for every link on the page
 const CALENDLY_URL = 'https://calendly.com/jelmer-omdatwereizen/new-meeting';
+// Loaded without an integrity hash: Calendly serves the widget from one unversioned url and updates it in place, so a
+// pinned hash would break the popup on their next release. We trust Calendly's HTTPS host, as with any embed.
 const WIDGET_URL = 'https://assets.calendly.com/assets/external/widget';
 
 let widget = null;
