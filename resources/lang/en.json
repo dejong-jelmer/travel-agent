@@ -169,7 +169,6 @@
     },
     "usp": {
         "heading": "How I put a trip together",
-        "intro": "I put together trips with care, a good story, and the train as the starting point.",
         "usp-1": {
             "title": "The place sets the journey",
             "description": "I choose destinations and routes with enough to discover to build a whole trip around: a city, a region, or a line that ties places together. The train gets you there comfortably and sustainably - what you find once you arrive is what it's all about."
@@ -180,7 +179,7 @@
         },
         "usp-3": {
             "title": "Every trip has a thread",
-            "description": "An angle that turns a place or region into a story. In the Vézère valley it's the prehistory you keep following from cave to cave; elsewhere a layer of time, or a region you only learn to read once you know what to look for. A trip that stays with you, long after you're home."
+            "description": "An angle that turns a place or region into a story. In the Vézère valley that's prehistory, in Verona the layers from Roman times to the Renaissance. A trip that stays with you, long after you're home."
         }
     },
     "forms": {
@@ -918,8 +917,9 @@
     "hero": {
         "title": "More human.",
         "sub_title": "Because we travel",
-        "tagline": "European destinations with a story - where you arrive by train.",
-        "cta": "View the trips"
+        "tagline": "Train journeys for curious people who want to discover what makes a place special.",
+        "cta": "View the trips",
+        "cta_secondary": "Plan a conversation"
     },
     "footer": {
         "contact": "Contact",
@@ -1072,9 +1072,33 @@
         "pullquote_source": "Jelmer de Jong",
         "testimonials_label": "Testimonials"
     },
+    "how_it_works": {
+        "eyebrow": "How it works",
+        "heading": "On your way in three steps",
+        "cta": "View the trips",
+        "cta_secondary": "Plan a conversation",
+        "steps": {
+            "choose": {
+                "title": "Choose your trip",
+                "text": "Or a question first?\nThat's fine too."
+            },
+            "request": {
+                "title": "Send your request",
+                "text": "Tell me when you'd like to go, and with whom.\nYou're not committed to anything yet.\nI'll get back to you with one price for the whole trip."
+            },
+            "travel": {
+                "title": "Set off",
+                "text": "Agreed? Then I book the trains and your overnight stays.\nYou receive everything you need for a relaxed train journey."
+            }
+        }
+    },
     "about_trust": {
-        "eyebrow": "The maker",
-        "body": "I'm Jelmer. I put every trip together myself: I choose the destination, map out the route, and book the trains and overnight stays. Behind Omdat We Reizen stands one person with a perspective of their own, who follows your trip from the first idea to your homecoming.",
+        "eyebrow": "Your guide",
+        "heading_first": "A route is easy to find.",
+        "heading_second": "Something special isn't.",
+        "body_first": "Lists all point to the same places. I look for the story that connects those places.",
+        "body_second": "As a former history teacher, I love taking you to the places that fascinate me.",
+        "founder_role": "the person behind Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, the maker behind Omdat We Reizen",
         "about_link": "About me",
         "trust_heading": "What a trip with me means for you",

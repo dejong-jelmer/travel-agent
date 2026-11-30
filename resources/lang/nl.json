@@ -169,7 +169,6 @@
     },
     "usp": {
         "heading": "Zo stel ik een reis samen",
-        "intro": "Ik stel reizen samen met aandacht, naar bestemmingen die iets te vertellen hebben, en met de trein als uitgangspunt.",
         "usp-1": {
             "title": "De plek bepaalt de reis",
             "description": "Ik kies bestemmingen die een reis waard zijn: een stad, een streek of een lijn die steden met elkaar verbindt. De trein brengt je erheen. Wat je dáár vindt, is waar het om draait."
@@ -180,7 +179,7 @@
         },
         "usp-3": {
             "title": "Elke reis een rode draad",
-            "description": "Een invalshoek die een plek of streek tot een verhaal maakt. In de Vézère-vallei is dat de prehistorie; elders een tijdlaag of een streek die je pas leert lezen als je weet waar je naar kijkt. Zo'n reis blijft je bij, lang nadat je thuis bent."
+            "description": "Een invalshoek die een plek of streek tot een verhaal maakt. In de Vézère-vallei is dat de prehistorie, in Verona de lagen van Romeins tot renaissance. Zo'n reis blijft je bij, lang nadat je thuis bent."
         }
     },
     "forms": {
@@ -918,8 +917,9 @@
     "hero": {
         "title": "Meer mens.",
         "sub_title": "Omdat we reizen.",
-        "tagline": "Treinreizen met karakter voor de reiziger die nieuwsgierig blijft.",
-        "cta": "Over de reizen"
+        "tagline": "Treinreizen voor nieuwsgierige mensen die willen ontdekken wat een plek bijzonder maakt.",
+        "cta": "Bekijk de reizen",
+        "cta_secondary": "Plan een gesprek"
     },
     "footer": {
         "contact": "Contact",
@@ -1071,9 +1071,33 @@
         "pullquote_source": "Jelmer de Jong",
         "testimonials_label": "Ervaringen"
     },
+    "how_it_works": {
+        "eyebrow": "Zo gaat het",
+        "heading": "In drie stappen op reis",
+        "cta": "Bekijk de reizen",
+        "cta_secondary": "Plan een gesprek",
+        "steps": {
+            "choose": {
+                "title": "Kies je reis",
+                "text": "Of eerst nog een vraag?\nDat mag ook."
+            },
+            "request": {
+                "title": "Stuur je aanvraag",
+                "text": "Vertel wanneer je wilt, en met wie.\nJe zit nog nergens aan vast.\nIk kom bij je terug met één prijs voor de hele reis."
+            },
+            "travel": {
+                "title": "Ga op pad",
+                "text": "Akkoord? Dan boek ik treinen en je overnachtingen.\nJij ontvangt alles wat je nodig hebt voor een ontspannen treinreis."
+            }
+        }
+    },
     "about_trust": {
-        "eyebrow": "De maker",
-        "body": "Ik ben Jelmer. Ik stel elke reis zelf samen: ik kies de bestemming, leg de route vast en boek de treinen en overnachtingen. Achter Omdat We Reizen staat één mens met een eigen blik, die je reis van het eerste idee tot je thuiskomst volgt.",
+        "eyebrow": "Je gids",
+        "heading_first": "Een route is zo gevonden.",
+        "heading_second": "Iets bijzonders niet.",
+        "body_first": "Lijstjes wijzen allemaal naar dezelfde plekken. Ik zoek het verhaal dat die plekken met elkaar verbindt.",
+        "body_second": "Als voormalig geschiedenisdocent neem ik je graag mee naar de plekken die mij fascineren.",
+        "founder_role": "de persoon achter Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, de maker van Omdat We Reizen",
         "about_link": "Over mij",
         "read_about": "Lees meer over",

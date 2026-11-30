@@ -28,15 +28,8 @@ const hasTripsRow = computed(() => props.trips.length <= 3)
             <HomeHero />
         </template>
         <main>
-            <!-- Intro, where the scroll link in the hero leads to -->
-            <section id="over-de-reizen" class="scroll-mt-36 px-6 py-12 tablet:py-[72px]">
-                <p class="max-w-[720px] mx-auto text-center text-xl tablet:text-2xl leading-[1.6] text-brand-text">
-                    {{ t('usp.intro') }}
-                </p>
-            </section>
-
-            <!-- Trips -->
-            <section id="reizen" class="scroll-mt-24 pb-14 tablet:pb-20 px-6 laptop:px-8">
+            <!-- Trips, where the buttons in the hero and in HowItWorks lead to -->
+            <section id="reizen" class="scroll-mt-24 pt-12 tablet:pt-[72px] pb-14 tablet:pb-20 px-6 laptop:px-8">
                 <div class="max-w-screen-wide laptop:max-w-screen-desktop mx-auto">
                     <div class="text-center">
                         <SectionHeader>{{ t('home.our_trips_heading') }}</SectionHeader>
@@ -79,9 +72,10 @@ const hasTripsRow = computed(() => props.trips.length <= 3)
                 </div>
             </section>
 
-            <USP v-reveal />
-            <Newsletter v-reveal />
             <Trust />
+            <USP v-reveal />
+            <HowItWorks />
+            <Newsletter v-reveal />
             <DecorativeLine />
             <!-- The testimonials take the place of the quote; without them the quote stays -->
             <HomeTestimonials v-if="testimonials.length" :testimonials="testimonials" />
