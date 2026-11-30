@@ -1,5 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
+import { Link } from '@inertiajs/vue3'
 import heroImage from '@/../images/about.webp'
 import heroImage960 from '@/../images/about-960.webp'
 import heroImage1440 from '@/../images/about-1440.webp'
@@ -21,7 +22,10 @@ const hero = {
 // most 65vh and at least 420px high (h-hero-page)
 const HERO_SIZES = 'max(100vw, 65vh, 420px)'
 
+const intro = tm('about.intro')
 const myStory = tm('about.my_story')
+const approach = tm('about.approach')
+const conviction = tm('about.conviction')
 const missionStatement = tm('about.promise_statement')
 
 </script>
@@ -30,7 +34,8 @@ const missionStatement = tm('about.promise_statement')
     <Layout>
         <!-- Hero -->
         <template v-slot:hero>
-            <PageHero :responsive-image="hero" :sizes="HERO_SIZES" :title="t('about.hero.title')" :subtitle="t('about.hero.sub_title')" />
+            <PageHero :responsive-image="hero" :sizes="HERO_SIZES" :title="t('about.hero.title')" :subtitle="t('about.hero.sub_title')"
+                title-tag="p" />
         </template>
         <!-- Story -->
         <section class="bg-brand-secondary py-12 laptop:py-24">
@@ -47,15 +52,25 @@ const missionStatement = tm('about.promise_statement')
                                 class="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/60 via-transparent to-transparent">
                             </div>
                             <div class="absolute bottom-0 left-0 right-0 z-10 px-6 pb-8">
-                                <h2 class="text-xl laptop:text-2xl font-poppins font-bold text-white leading-tight">
+                                <!-- The only h1 of the page, so the name is what search engines read as its subject -->
+                                <h1 class="text-xl laptop:text-2xl font-poppins font-bold text-white leading-tight">
                                     {{ t('about.founder.name') }}
-                                </h2>
+                                </h1>
                                 <p class="mt-1 text-sm laptop:text-base text-white/80 font-poppins">
                                     {{ t('about.founder.role') }}
                                 </p>
                             </div>
                         </div>
                         <div v-reveal class="w-full laptop:w-3/5 space-y-5">
+                            <!-- The intro, a little larger. The line breaks in its first paragraph are deliberate -->
+                            <div class="space-y-5 mb-12">
+                                <h2 class="font-poppins font-normal text-3xl laptop:text-4xl text-brand-primary leading-tight">
+                                    {{ t('about.intro_heading') }}
+                                </h2>
+                                <p v-for="(paragraph, i) in intro" :key="i"
+                                    class="text-base laptop:text-lg text-brand-text leading-relaxed whitespace-pre-line">{{
+                                        paragraph }}</p>
+                            </div>
                             <div class="flex items-center gap-2 mb-6">
                                 <div class="w-4 h-px bg-brand-accent"></div>
                                 <span class="text-xs font-medium tracking-widest uppercase text-brand-primary">
@@ -73,6 +88,22 @@ const missionStatement = tm('about.promise_statement')
         </section>
 
         <section class="max-w-3xl mx-auto px-4 py-12 laptop:py-24 space-y-12 laptop:space-y-24">
+            <!-- Approach -->
+            <div v-reveal>
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-4 h-px bg-brand-accent"></div>
+                    <span class="text-xs font-medium tracking-widest uppercase text-brand-primary">
+                        {{ t('about.approach_label') }}
+                    </span>
+                </div>
+                <div class="mt-6 space-y-5">
+                    <p v-for="(paragraph, i) in approach" :key="i"
+                        class="text-sm laptop:text-base text-brand-text leading-relaxed">
+                        {{ paragraph }}
+                    </p>
+                </div>
+            </div>
+
             <!-- Conviction -->
             <div v-reveal>
                 <div class="flex items-center gap-2 mb-6">
@@ -82,17 +113,11 @@ const missionStatement = tm('about.promise_statement')
                     </span>
                 </div>
                 <div class="mt-6 space-y-5">
-                    <p class="text-sm laptop:text-base text-brand-text leading-relaxed">
-                        {{ t('about.conviction') }}
+                    <p v-for="(paragraph, i) in conviction" :key="i"
+                        class="text-sm laptop:text-base text-brand-text leading-relaxed">
+                        {{ paragraph }}
                     </p>
                 </div>
-            </div>
-
-            <!-- Pullquote -->
-            <div v-reveal class="w-full text-center">
-                <p class="text-2xl laptop:text-4xl font-poppins text-brand-primary leading-tight">
-                    {{ t('about.pullquote') }}
-                </p>
             </div>
 
             <!-- Promise -->
@@ -111,6 +136,39 @@ const missionStatement = tm('about.promise_statement')
                         {{ paragraph }}
                     </p>
                 </div>
+            </div>
+
+            <TrustCard v-reveal />
+
+            <!-- Call to action: the buttons of the hero, stacked and full width on phones. The secondary one in the brand
+                 color, as on the light background of HowItWorks -->
+            <div v-reveal>
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-4 h-px bg-brand-accent"></div>
+                    <span class="text-xs font-medium tracking-widest uppercase text-brand-primary">
+                        {{ t('about.meet_label') }}
+                    </span>
+                </div>
+                <p class="mt-6 text-sm laptop:text-base text-brand-text leading-relaxed">
+                    {{ t('about.meet') }}
+                </p>
+                <div class="mt-8 flex flex-col tablet:flex-row gap-4">
+                    <CalendlyLink
+                        class="inline-flex items-center justify-center bg-brand-accent hover:bg-brand-accent/90 text-white font-poppins font-bold text-base laptop:text-xl px-7 py-3 rounded-full shadow-lg">
+                        {{ t('about.meet_cta') }}
+                    </CalendlyLink>
+                    <Link :href="route('trips.index')"
+                        class="inline-flex items-center justify-center border-2 border-brand-primary hover:bg-brand-primary/10 text-brand-primary font-poppins font-bold text-base laptop:text-xl px-[26px] py-[10px] rounded-full transition-colors">
+                        {{ t('about.meet_cta_secondary') }}
+                    </Link>
+                </div>
+            </div>
+
+            <!-- Pullquote -->
+            <div v-reveal class="w-full text-left">
+                <p class="text-2xl laptop:text-4xl font-poppins text-brand-primary leading-tight">
+                    {{ t('about.pullquote') }}
+                </p>
             </div>
         </section>
 

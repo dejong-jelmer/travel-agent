@@ -56,10 +56,12 @@ const specialRequestsRetentionLabel = computed(() =>
                             <!-- Introduction -->
                             <div class="mb-8">
                                 <p class="text-brand-text/80 leading-relaxed">
-                                    Bij het boeken van een reis of inschrijven voor de nieuwsbrief verzamel ik
+                                    Bij het boeken van een reis, het plannen van een gesprek of inschrijven voor de
+                                    nieuwsbrief verzamel ik
                                     persoonsgegevens. Met deze gegevens ga ik zorgvuldig om. Voor gegevensverwerking en
-                                    -opslag maak ik uitsluitend gebruik van diensten die voldoen aan de AVG en waarmee
-                                    ik een verwerkersovereenkomst (DPA) heb gesloten. In deze privacyverklaring lees je
+                                    -opslag maak ik gebruik van diensten die voldoen aan de AVG en waarmee ik een
+                                    verwerkersovereenkomst (DPA) heb gesloten. De enige uitzondering is Google Meet, dat
+                                    ik voor videogesprekken gebruik (zie punt 3). In deze privacyverklaring lees je
                                     welke gegevens ik verzamel, waarom, hoe ik daarmee omga en wat jouw rechten zijn.
                                 </p>
                             </div>
@@ -170,6 +172,30 @@ const specialRequestsRetentionLabel = computed(() =>
                                             art. 9 lid 2a).</p>
                                     </div>
                                 </div>
+
+                                <!-- Subsection E -->
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-semibold text-brand-text mb-3">E. Een gesprek plannen</h3>
+                                    <p class="text-brand-text/80 mb-3">Wanneer je via 'Plan een gesprek' een
+                                        kennismakingsgesprek inplant, verwerk ik via Calendly:</p>
+                                    <ul class="list-disc pl-6 mb-4 text-brand-text/80 space-y-1">
+                                        <li>Naam</li>
+                                        <li>E-mailadres</li>
+                                        <li>Gekozen datum en tijd</li>
+                                        <li>Opmerking (optioneel)</li>
+                                        <li>Telefoonnummer (alleen als je liever wordt gebeld)</li>
+                                    </ul>
+                                    <p class="text-brand-text/80 mb-3">Calendly is gevestigd in de Verenigde Staten en
+                                        is gecertificeerd onder het EU-VS Data Privacy Framework. Het gesprek zelf voer
+                                        ik via Google Meet. Daarvoor ontvang je een uitnodiging op het e-mailadres dat je
+                                        opgeeft. Hoe Google met je gegevens omgaat, lees je onder punt 3.</p>
+                                    <div class="bg-brand-secondary p-3 rounded">
+                                        <p class="text-sm text-brand-text/80"><strong>Doel:</strong> om het gesprek te
+                                            plannen en te voeren.</p>
+                                        <p class="text-sm text-brand-text/80"><strong>Grondslag:</strong>
+                                            gerechtvaardigd belang (opvolging van een vrijwillig ingepland gesprek).</p>
+                                    </div>
+                                </div>
                             </section>
 
                             <!-- Section 3 -->
@@ -204,6 +230,9 @@ const specialRequestsRetentionLabel = computed(() =>
                                     <li>
                                         <strong>Domeinnaamregistrar</strong> - voor het beheer van mijn domeinnaam en
                                         e-maildomein.
+                                    </li>
+                                    <li>
+                                        <strong>Planningsdienst</strong> - voor het inplannen van gesprekken.
                                     </li>
                                 </ul>
 
@@ -273,8 +302,40 @@ const specialRequestsRetentionLabel = computed(() =>
                                                     </a>
                                                 </td>
                                             </tr>
+                                            <tr class="bg-brand-secondary/50 hover:bg-brand-secondary">
+                                                <td class="px-4 py-3 font-medium">Calendly LLC</td>
+                                                <td class="px-4 py-3">Verenigde Staten</td>
+                                                <td class="px-4 py-3">Inplannen van gesprekken</td>
+                                                <td class="px-4 py-3">
+                                                    <a href="https://calendly.com/legal/privacy-notice"
+                                                        target="_blank" rel="noopener noreferrer"
+                                                        class="text-blue-500 hover:text-blue-800 visited:text-pink-900 underline">
+                                                        Bekijken
+                                                    </a>
+                                                </td>
+                                            </tr>
                                         </tbody>
                                     </table>
+                                </div>
+
+                                <!-- Google Meet: no processor, so not in the overview above -->
+                                <div class="mt-6 bg-brand-secondary/50 p-4 rounded-lg">
+                                    <p class="font-medium text-brand-text mb-2">Videogesprekken via Google Meet</p>
+                                    <p class="text-brand-text/80 leading-relaxed">
+                                        Een gepland gesprek voer ik via Google Meet. Met Google heb ik geen
+                                        verwerkersovereenkomst. Google verwerkt de gegevens die daarbij nodig zijn,
+                                        zoals je naam, je e-mailadres en gegevens over het gesprek, onder eigen
+                                        verantwoordelijkheid en volgens het
+                                        <a href="https://policies.google.com/privacy" target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="text-blue-500 hover:text-blue-800 visited:text-pink-900 underline">privacybeleid
+                                            van Google</a>.
+                                    </p>
+                                    <p class="text-brand-text/80 leading-relaxed mt-3">
+                                        Liever geen Google Meet? Zet dan bij het inplannen in het opmerkingenveld dat je
+                                        liever wordt gebeld, met je telefoonnummer. Dan bel ik je op het afgesproken
+                                        tijdstip en loopt het gesprek zelf niet via Google.
+                                    </p>
                                 </div>
                             </section>
 
@@ -311,6 +372,11 @@ const specialRequestsRetentionLabel = computed(() =>
                                         <p class="font-medium text-brand-text">Medische/dieetgegevens:</p>
                                         <p class="text-brand-text/80">binnen {{ specialRequestsRetentionLabel }} na
                                             afloop van de reis verwijderd</p>
+                                    </div>
+                                    <div class="bg-brand-secondary/50 p-4 rounded-lg">
+                                        <p class="font-medium text-brand-text">Geplande gesprekken:</p>
+                                        <p class="text-brand-text/80">max. {{ tripRequestsRetentionYears }} jaar na het
+                                            gesprek</p>
                                     </div>
                                 </div>
                             </section>
@@ -412,6 +478,15 @@ const specialRequestsRetentionLabel = computed(() =>
                                         <li class="mt-2">
                                             Ik gebruik <strong>geen</strong> analytische cookies en/of tracking cookies
                                             van derden.
+                                        </li>
+                                        <li class="mt-2">
+                                            Klik je op 'Plan een gesprek', dan opent de agenda van Calendly. Pas dan
+                                            plaatst Calendly zijn eigen cookies. Voor cookies die niet noodzakelijk zijn
+                                            vraagt Calendly zelf om je toestemming. Lees meer in de
+                                            <a href="https://calendly.com/legal/privacy-notice" target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="text-blue-500 hover:text-blue-800 visited:text-pink-900 underline">privacyverklaring
+                                                van Calendly</a>.
                                         </li>
                                     </ul>
                                 </div>
