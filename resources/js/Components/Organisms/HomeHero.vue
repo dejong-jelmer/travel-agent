@@ -59,6 +59,10 @@ onBeforeUnmount(() => window.removeEventListener('load', startVideo))
                 class="absolute inset-0 w-full h-full object-cover">
         </picture>
         <video ref="videoRef" class="absolute inset-0 w-full h-full object-cover" preload="none" muted loop playsinline />
+        <!-- Darkens the left, behind the text, fading out at 60% of the width -->
+        <div
+            class="absolute inset-0 bg-gradient-to-r from-[rgba(20,30,40,0.55)] to-transparent to-60% pointer-events-none">
+        </div>
         <!-- Darkens the top so the transparent nav stays readable on light footage -->
         <div
             class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-brand-text/50 to-transparent pointer-events-none">
@@ -80,7 +84,7 @@ onBeforeUnmount(() => window.removeEventListener('load', startVideo))
                             t('hero.sub_title') }}</span>
                 </h1>
                 <p v-bind="reveal(1950)" :class="visible ? 'opacity-100' : 'opacity-0'"
-                    class="text-brand-secondary font-poppins font-normal text-xl laptop:text-3xl max-w-xl text-left text-balance tracking-wide transition-opacity duration-[1200ms] ease-in-out [text-shadow:_0_0_16px_rgb(0_0_0_/_0.55),_0_1px_3px_rgb(0_0_0_/_0.6)]">
+                    class="text-brand-secondary font-poppins font-normal text-xl laptop:text-3xl max-w-xl laptop:max-w-4xl text-left text-balance tracking-wide transition-opacity duration-[1200ms] ease-in-out [text-shadow:_0_0_16px_rgb(0_0_0_/_0.55),_0_1px_3px_rgb(0_0_0_/_0.6)]">
                     {{ t('hero.tagline') }}
                 </p>
                 <!-- Stacked and full width on phones, side by side from tablet on -->

@@ -7,6 +7,11 @@ defineProps({
     // Object-position of the image, e.g. '50% 0%'; without it the browser centres the image
     imagePosition: String,
     title: String,
+    // The element of the title, for a page whose h1 is elsewhere
+    titleTag: {
+        type: String,
+        default: 'h1',
+    },
     subtitle: String,
     alt: { type: String, default: ''},
     width: Number,
@@ -36,9 +41,10 @@ defineProps({
         <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-brand-text/50 to-transparent" role="presentation"></div>
         <div
             class="relative z-10 w-full max-w-screen-tablet laptop:max-w-screen-desktop mx-auto px-6 laptop:px-8 pb-12 laptop:pb-10">
-            <h1 class="text-3xl tablet:text-4xl laptop:text-5xl font-poppins text-white leading-tight text-balance font-bold">
+            <component :is="titleTag"
+                class="text-3xl tablet:text-4xl laptop:text-5xl font-poppins text-white leading-tight text-balance font-bold">
                 {{ title }}
-            </h1>
+            </component>
 
             <div
                 class="mt-2 flex flex-col gap-y-2 tablet:flex-row tablet:items-start tablet:justify-between tablet:gap-x-10">

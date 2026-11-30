@@ -1034,17 +1034,36 @@
         "story_label": "My story",
         "conviction_label": "What travel means to me",
         "promise_label": "My promise",
-        "my_story": [
-            "My fascination with travel has been there for as long as I can remember. When my father went on business trips, I would turn my piggy bank upside down to see if I had saved enough for a ticket, or I would try to fit inside his suitcase, hoping to tag along to those fascinating destinations he brought back souvenirs or foreign coins from.",
-            "I remember how later on I would take family, friends, fellow students, or even complete strangers along to that one special little restaurant in the alleyways of Budapest or Ghent.",
-            "Surrounded by prehistoric art from thousands of generations ago, in the caves of Lascaux, I realized I would never quite be the same person as before - something I had often experienced on my travels. The feeling of having become a little more human. I wanted to share that feeling, and I started organizing trips for others. The first was a trip to these caves with my father and brother, with whom I share a fascination for art and history. I researched it, organized the trip, arranged the details. The pleasure I found in that, and the satisfaction of sharing that place, told me more than years of deliberation ever could have. In Omdat We Reizen, the thread I had seen running through my life all those years finally fell into place.",
-            "Putting together a route is like solving a puzzle to me. The first pieces fall into place quickly: destination, transport, accommodation. But then come the details that make the trip special - the story you want to tell, the neighborhood where it all happens, the remarkable spots most people skip. You shuffle, scrap, and rethink. With every piece, it feels like you're already making the trip a little. And then comes the moment when the puzzle is complete, and everything fits."
+        "approach_label": "A journey like a puzzle",
+        "meet_label": "Shall we get acquainted?",
+        "intro_heading": "You can go anywhere.",
+        "intro": [
+            "With a few clicks you have a route full of highlights.\nBut you don't just want to have been somewhere. You want to understand where you are.",
+            "I know that curiosity. It has been there for as long as I can remember."
         ],
-        "conviction": "To me, travel is different from a holiday. It's the difference between literature and a medical novel. It's breaking free from your bubble, discovering places that broaden your perspective - and making you, briefly or forever, a little more human. That feeling is what I want to pass on.",
+        "my_story": [
+            "When my father went away for work, I turned my piggy bank upside down. Did I have enough for a ticket yet? Or I tried to fit inside his suitcase, hoping to come along to the places he brought back souvenirs and foreign coins from.",
+            "Later I took family, friends, fellow students and sometimes complete strangers along. To that one little restaurant in the alleyways of Budapest or Ghent.",
+            "And then came Lascaux. Surrounded by prehistoric art, made by thousands of generations before us, I knew: I would never be quite the same again. A little more human.",
+            "I wanted to share that feeling. My first journey for others went to those caves, with my father and brother, with whom I share a love of art and history. I researched everything and arranged the details. The pleasure I found in that told me more than years of deliberation ever could have.",
+            "In Omdat We Reizen the thread I have seen running through my life all those years comes together."
+        ],
+        "approach": [
+            "I trained as a history teacher and spent more than ten years in the classroom. I have never lost that fascination for history. I want to know everything about a place—its background, its people, and their stories—and I bring that perspective to every trip I take.",
+            "Putting together a route is like doing a puzzle to me. The first pieces fall into place quickly: destination, transport, accommodation. Then come the details that make a journey special. The story you want to tell, the neighbourhood where it happened, the spots most people skip. You shuffle, scrap and rethink. With every piece you are already making the journey a little.",
+            "And then comes the moment when the puzzle is complete, and everything fits."
+        ],
+        "conviction": [
+            "To me, travel is different from a holiday. It's the difference between literature and a medical novel. It's breaking free from your bubble, discovering places that broaden your perspective - and making you, briefly or forever, a little more human.",
+            "That feeling is what I want to pass on."
+        ],
         "promise_statement": [
             "Inspiration only begins when your mind is free. That's why I take care of all the planning - so you have the space to enjoy whatever you encounter along the way.",
             "I'm only satisfied when you come home richer than when you left - richer in experiences, insights, and memories."
-        ]
+        ],
+        "meet": "Tell me what you are curious about. Then we'll look together at which journey suits you.",
+        "meet_cta": "Plan a call",
+        "meet_cta_secondary": "View the journeys"
     },
     "contact": {
         "hero_tagline": "Curious about a route? Or just a question? I'd love to hear from you."
