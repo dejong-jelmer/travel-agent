@@ -29,7 +29,7 @@ return [
 
     'vvkr' => [
         'title' => 'Affiliated with the VvKR',
-        'description' => 'Omdat We Reizen is a member of the VvKR - the Association of Small-Scale Travel Organizations. Read what this means for the quality and security of your trip.',
+        'description' => 'Omdat We Reizen is a member of the Association of Small-Scale Travel Organizations (VvKR). Read what that means and what you can expect from me.',
 
     ],
 

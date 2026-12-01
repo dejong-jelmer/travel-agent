@@ -1119,21 +1119,21 @@
         "founder_role": "the person behind Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, the maker behind Omdat We Reizen",
         "about_link": "About me",
-        "trust_heading": "What a trip with me means for you",
+        "trust_heading": "Good to know",
         "read_about": "Read more about",
         "and_about": "and about",
         "points": {
             "arranged": {
-                "title": "A fully arranged package trip",
-                "line": "I book the trains and overnight stays for you in advance."
+                "title": "Everything arranged",
+                "line": "I book the trains and overnight stays for you."
             },
             "protected": {
-                "title": "Protected by STO-Garant",
-                "line": "As the law requires for every package holiday, the travel sum you pay is kept safe."
+                "title": "Your travel sum protected",
+                "line": "As with every package holiday, your money is protected by law. With me through STO-Garant."
             },
             "contact": {
                 "title": "One point of contact",
-                "line": "You have me - before, during, and after the trip."
+                "line": "You have me before, during and after the trip."
             }
         },
         "terms_link": "Read the travel conditions and the STO-Garant scheme"

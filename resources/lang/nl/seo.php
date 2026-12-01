@@ -23,7 +23,7 @@ return [
     ],
     'vvkr' => [
         'title' => 'Aangesloten bij de VvKR',
-        'description' => 'Omdat We Reizen is lid van de Vereniging van Kleinschalige Reisorganisaties (VvKR). Lees wat dat betekent en wat je van mij mag verwachten',
+        'description' => 'Omdat We Reizen is lid van de Vereniging van Kleinschalige Reisorganisaties (VvKR). Lees wat dat betekent en wat je van mij mag verwachten.',
     ],
     'guarantee' => [
         'title' => 'Je reissom beschermd via STO Garant',
