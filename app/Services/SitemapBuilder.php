@@ -6,7 +6,7 @@ use App\Models\BlogPost;
 use App\Models\Trip;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
-use RuntimeException;
+use Illuminate\Support\Facades\Log;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 
@@ -42,9 +42,13 @@ class SitemapBuilder
         $sitemap = Sitemap::create();
 
         foreach (self::STATIC_PAGES as $name => $component) {
-            $sitemap->add(
-                Url::create(route($name))->setLastModificationDate($this->pageLastModified($component))
-            );
+            $url = Url::create(route($name));
+
+            if ($modified = $this->pageLastModified($component)) {
+                $url->setLastModificationDate($modified);
+            }
+
+            $sitemap->add($url);
         }
 
         Trip::published()->withMax('departures', 'updated_at')->get()->each(
@@ -71,16 +75,21 @@ class SitemapBuilder
      * only touches the files that changed, so the time moves with each change to the page itself. Text that lives
      * in the translation files only does not move it.
      *
-     * @throws RuntimeException when the component does not exist, so a wrong entry in STATIC_PAGES cannot end up
-     *                          in the sitemap as a lastmod in 1970
+     * Null, with a warning in the log, when the component cannot be read: the page then goes in without a lastmod,
+     * instead of with one in 1970 or taking the whole sitemap down.
      */
-    private function pageLastModified(string $component): CarbonInterface
+    private function pageLastModified(string $component): ?CarbonInterface
     {
         $path = resource_path("js/Pages/{$component}.vue");
         $modified = is_file($path) ? filemtime($path) : false;
 
         if ($modified === false) {
-            throw new RuntimeException("Sitemap page component {$component} not found at {$path}.");
+            Log::warning('Sitemap page component not found, its page is listed without a lastmod.', [
+                'component' => $component,
+                'path' => $path,
+            ]);
+
+            return null;
         }
 
         return Carbon::createFromTimestamp($modified, config('app.timezone'));
