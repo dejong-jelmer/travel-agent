@@ -128,11 +128,11 @@
                                     verwarming nodig zijn.
                                 </p>
                                 <p class="text-brand-text/80 leading-relaxed mb-4">
-                                    Mijn website draait bij Hetzner.
+                                    Mijn website draait in een datacenter van Hetzner in Finland.
                                     <a href="https://www.hetzner.com/unternehmen/nachhaltigkeit/"
                                         class="text-brand-link underline" target="_blank"
-                                        rel="noopener noreferrer">Volgens Hetzner</a> draait de hosting op 100%
-                                    hernieuwbare energie. De site zelf houd ik licht: foto's staan in WebP-formaat,
+                                        rel="noopener noreferrer">Volgens Hetzner</a> draait dat datacenter op
+                                    hernieuwbare stroom. De site zelf houd ik licht: foto's staan in WebP-formaat,
                                     met lazy loading, en gaan voor publicatie door TinyPNG.
                                 </p>
                                 <p class="text-brand-text/80 leading-relaxed mb-4">
