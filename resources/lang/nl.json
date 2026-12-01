@@ -30,7 +30,8 @@
         "breadcrumbs": "Kruimelpad"
     },
     "trips": {
-        "title": "Waar ga jij heen?",
+        "heading": "Treinreizen door Europa",
+        "title": "Wat wil jij ontdekken?",
         "subtitle": "De bestemmingen die ik koos",
         "result_singular": "reis gevonden",
         "result_plural": "reizen gevonden",
@@ -55,7 +56,7 @@
         "title_show": "Blog",
         "blog_seo": {
             "title": "Blog",
-            "description": "Lees mijn blog over duurzame treinreizen door Europa."
+            "description": "Lees mijn verhalen over treinreizen door Europa."
         },
         "index": {
             "title": "Mijn verhalen",
@@ -71,7 +72,6 @@
     },
     "trip_card": {
         "days": "dagen",
-        "sustainable_travel": "Duurzaam reizen",
         "view_trip": "Bekijk reis",
         "expected": "Verwacht"
     },
@@ -923,13 +923,13 @@
     },
     "footer": {
         "contact": "Contact",
-        "registered": "Duurzaam & betrouwbaar",
+        "registered": "Aangesloten bij",
         "all_rights": "Alle rechten voorbehouden.",
         "conditions": "Algemene voorwaarden",
         "privacy": "Privacyverklaring",
         "guarantee": "Garantieregeling",
         "vvkr": "VvKR",
-        "sustainability": "Duurzaamheid"
+        "sustainability": "Reizen met aandacht"
     },
     "booking_step_labels": {
         "trip": "Reis",
@@ -1065,11 +1065,9 @@
         "meet_cta_secondary": "Bekijk de reizen"
     },
     "contact": {
-        "hero_tagline": "Nieuwsgierig naar een route? Of gewoon een vraag? Ik hoor het graag."
+        "hero_tagline": "Nieuwsgierig naar een reis? Of gewoon een vraag? Ik hoor het graag."
     },
     "home": {
-        "heading": "Meer mens. Omdat we reizen",
-        "intro": "Ik stel reizen samen met aandacht, een goed verhaal en de trein als vertrekpunt. Wat mijn reizen dragt, is de bestemming: wat er te beleven valt en het verhaal dat de plek te vertelten heeft.",
         "our_trips_heading": "De reizen",
         "all_trips_link": "Ontdek alle reizen",
         "contact_cta": {
@@ -1112,10 +1110,10 @@
     },
     "about_trust": {
         "eyebrow": "Je gids",
-        "heading_first": "Een route is zo gevonden.",
+        "heading_first": "Een bestemming is zo gevonden.",
         "heading_second": "Iets bijzonders niet.",
-        "body_first": "Lijstjes wijzen allemaal naar dezelfde plekken. En je wilt niet thuiskomen met alleen een afgevinkt lijstje. Ik zoek het verhaal dat die plekken met elkaar verbindt.",
-        "body_second": "Als voormalig geschiedenisdocent neem ik je graag mee naar de plekken die mij fascineren.",
+        "body_first": "Lijstjes wijzen allemaal naar dezelfde plekken. En je wilt niet thuiskomen met alleen een rij vinkjes. Ik zoek het verhaal achter die plekken, en wat ze met elkaar verbindt.",
+        "body_second": "Als voormalig geschiedenisdocent neem ik je graag mee naar de plekken die mij fascineren.\nHet uitzoeken en regelen laat je aan mij over.",
         "founder_role": "de persoon achter Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, de maker van Omdat We Reizen",
         "about_link": "Over mij",
@@ -1172,7 +1170,6 @@
             "book_now": "Boek nu",
             "contact_info": "Of neem contact op voor meer informatie",
             "why_choose_me": "Waarom kiezen mij?",
-            "sustainable_travel": "Duurzaam reizen",
             "small_personal": "Kleinschalig & persoonlijk",
             "carefree_travel": "Zorgeloos op reis"
         },
@@ -1762,6 +1759,7 @@
             "title": "Bestemmingen",
             "actions": {
                 "create": "Maak een nieuw bestemming aan",
+                "edit": "Bewerk deze bestemming",
                 "delete": "Verwijder bestemming",
                 "delete_confirm": "Weet je zeker dat je dit bestemming wilt verwijderen?"
             },
@@ -1806,6 +1804,9 @@
                 },
                 "index": {
                     "search_placeholder": "Zoek op onderwerp…",
+                    "filters": {
+                        "status": "Status"
+                    },
                     "title": "Nieuwsbrief Campagnes",
                     "table_headers": {
                         "subject": "Onderwerp",
@@ -1830,6 +1831,9 @@
                 "index": {
                     "title": "Nieuwsbrief Abonnees",
                     "search_placeholder": "Zoek op naam of op email…",
+                    "filters": {
+                        "status": "Status"
+                    },
                     "table_headers": {
                         "name": "Naam",
                         "email": "E-mail",

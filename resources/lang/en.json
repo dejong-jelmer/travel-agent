@@ -30,6 +30,7 @@
         "breadcrumbs": "Breadcrumbs"
     },
     "trips": {
+        "heading": "Train journeys through Europe",
         "title": "Where would you go?",
         "subtitle": "The destinations I chose",
         "result_singular": "trip found",
@@ -71,7 +72,6 @@
     },
     "trip_card": {
         "days": "days",
-        "sustainable_travel": "Sustainable travel",
         "view_trip": "View trip",
         "expected": "Expected"
     },
@@ -923,13 +923,13 @@
     },
     "footer": {
         "contact": "Contact",
-        "registered": "Registered with",
+        "registered": "Affiliated with",
         "all_rights": "All rights reserverd.",
         "conditions": "Terms and conditions",
         "privacy": "Privacy policy",
         "guarantee": "Guarantee Scheme",
         "vvkr": "VvKR",
-        "sustainability": "Sustainability"
+        "sustainability": "Travelling with care"
     },
     "booking_step_labels": {
         "trip": "Trip",
@@ -1069,11 +1069,10 @@
         "hero_tagline": "Curious about a route? Or just a question? I'd love to hear from you."
     },
     "home": {
-        "heading": "About Omdat We Reizen",
-        "intro": "We travel in our own way, and increasingly seek depth, connection, and that one destination that allows us to see things differently. At the same time, there is friction: travel comes at a price, for the environment and for the place where we arrive. I curate trips with care, a good story, and the train as the starting point. What underpins my journeys is the destination: what there is to experience and the story a place tells.",
         "our_trips_heading": "Our trips",
         "all_trips_link": "Discover all trips",
         "contact_cta": {
+            "eyebrow": "Contact",
             "heading": "Have a question?",
             "body": "I'd love to tell you more about the routes, the planning, or simply what awaits you.",
             "button": "Get in touch"
@@ -1174,7 +1173,6 @@
             "book_now": "Book now",
             "contact_info": "Or contact me for more information",
             "why_choose_me": "Why choose me?",
-            "sustainable_travel": "Sustainable travel",
             "small_personal": "Small & personal",
             "carefree_travel": "Carefree travel"
         },
@@ -1764,6 +1762,7 @@
             "title": "Destination",
             "actions": {
                 "create": "Create a new destination",
+                "edit": "Edit this destination",
                 "delete": "Delete destination",
                 "delete_confirm": "Are you sure you want to delete this destination?"
             },
@@ -1808,6 +1807,9 @@
                 },
                 "index": {
                     "search_placeholder": "Search on subject…",
+                    "filters": {
+                        "status": "Status"
+                    },
                     "title": "Newsletter Campaigns",
                     "table_headers": {
                         "subject": "Subject",
@@ -1831,7 +1833,10 @@
                 },
                 "index": {
                     "title": "Newsletter Subscribers",
-                    "search_placeholder": "Search trips or destinations…",
+                    "search_placeholder": "Search by name or email…",
+                    "filters": {
+                        "status": "Status"
+                    },
                     "table_headers": {
                         "name": "Name",
                         "email": "Email",

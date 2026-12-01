@@ -67,9 +67,16 @@ class SitemapTest extends TestCase
     {
         $xml = $this->get('/sitemap.xml')->getContent();
 
-        foreach (SitemapBuilder::STATIC_ROUTES as $name) {
+        foreach (array_keys(SitemapBuilder::STATIC_PAGES) as $name) {
             $this->assertStringContainsString(route($name), $xml, "Route '{$name}' is missing from the sitemap");
         }
+    }
+
+    public function test_sustainability_page_is_in_the_sitemap_with_the_date_its_page_last_changed(): void
+    {
+        $modified = date('Y-m-d', filemtime(resource_path('js/Pages/Sustainability.vue')));
+
+        $this->assertSame($modified, $this->sitemapLastModified(route('sustainability')));
     }
 
     public function test_sitemap_route_excludes_noindex_pages(): void

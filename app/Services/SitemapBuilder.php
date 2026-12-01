@@ -12,21 +12,22 @@ use Spatie\Sitemap\Tags\Url;
 class SitemapBuilder
 {
     /**
-     * Route names of the static pages that belong in the sitemap.
+     * Route names of the static pages that belong in the sitemap, each with the Inertia page component it renders.
      *
      * Pages that are served with a noindex header, such as the privacy
      * statement and the terms and conditions, are deliberately left out.
      * Listing them here would contradict their own robots meta tag.
      *
-     * @var list<string>
+     * @var array<string, string>
      */
-    public const STATIC_ROUTES = [
-        'home',
-        'about',
-        'trips.index',
-        'blog.index',
-        'guarantee',
-        'vvkr',
+    public const STATIC_PAGES = [
+        'home' => 'Home',
+        'about' => 'About',
+        'trips.index' => 'Trip/Index',
+        'blog.index' => 'Blog/Index',
+        'guarantee' => 'Guarantee',
+        'vvkr' => 'VvKR',
+        'sustainability' => 'Sustainability',
     ];
 
     /**
@@ -39,8 +40,10 @@ class SitemapBuilder
     {
         $sitemap = Sitemap::create();
 
-        foreach (self::STATIC_ROUTES as $name) {
-            $sitemap->add(Url::create(route($name)));
+        foreach (self::STATIC_PAGES as $name => $component) {
+            $sitemap->add(
+                Url::create(route($name))->setLastModificationDate($this->pageLastModified($component))
+            );
         }
 
         Trip::published()->withMax('departures', 'updated_at')->get()->each(
@@ -60,6 +63,16 @@ class SitemapBuilder
         );
 
         return $sitemap;
+    }
+
+    /**
+     * When a static page last changed: the modification time of its page component. A deploy pulls from Git, which
+     * only touches the files that changed, so the time moves with each change to the page itself. Text that lives
+     * in the translation files only does not move it.
+     */
+    private function pageLastModified(string $component): CarbonInterface
+    {
+        return Carbon::createFromTimestamp((int) filemtime(resource_path("js/Pages/{$component}.vue")), config('app.timezone'));
     }
 
     /**

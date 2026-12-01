@@ -110,12 +110,7 @@ const year = new Date().getFullYear();
                         <p class="mt-8 text-lg font-medium text-white">{{ $t('footer.registered') }}</p>
 
                         <div class="mt-6 p-2 rounded-md flex flex-wrap items-center gap-6 bg-white/90">
-                            <a href="https://www.sto-garant.nl/" target="_blank" rel="noopener noreferrer"
-                                aria-label="STO Garant"
-                                class="flex-1 rounded-lg p-2 transition hover:scale-110 ease-in-out duration-300">
-                                <Sto class="h-[50px] w-[64px]" aria-hidden="true" />
-                            </a>
-                            <a href="https://www.vvkr.nl"
+                            <a href="https://vvkr.nl/reisorganisatie/omdat-we-reizen/"
                                 title="Aangesloten bij VvKR - Vereniging van Kleinschalige Reisorganisaties"
                                 target="_blank" rel="noopener noreferrer"
                                 aria-label="VvKR - Vereniging van Kleinschalige Reisorganisaties"
@@ -123,12 +118,10 @@ const year = new Date().getFullYear();
                                 <img :src="vvkrLogo" width="240" height="149" alt="Logo VvKR - Vereniging van Kleinschalige Reisorganisaties"
                                     class="h-[50px] w-[80px]" loading="lazy">
                             </a>
-                            <a href="https://www.thegreenwebfoundation.org/green-web-check/?url=omdatwereizen.nl"
-                                target="_blank" rel="noopener noreferrer" :aria-label="$t('footer.green_hosting_aria')"
+                            <a href="https://sto-garant.nl/reizigers/aangesloten-organisaties/omdat-we-reizen" target="_blank" rel="noopener noreferrer"
+                                aria-label="STO Garant"
                                 class="flex-1 rounded-lg p-2 transition hover:scale-110 ease-in-out duration-300">
-                                <img src="https://app.greenweb.org/api/v3/greencheckimage/omdatwereizen.nl?nocache=true"
-                                    alt="This website runs on green hosting - verified by thegreenwebfoundation.org"
-                                    class="w-[100px] h-[50px]" loading="lazy">
+                                <Sto class="h-[50px] w-[64px]" aria-hidden="true" />
                             </a>
                         </div>
                     </div>
@@ -160,10 +153,10 @@ const year = new Date().getFullYear();
                             {{ $t('footer.guarantee') }}
                         </Link>
                         &nbsp;<span>&middot;</span>&nbsp;
-                        <a :href="route('sustainability')"
+                        <Link :href="route('sustainability')"
                             class="inline-block text-brand-link underline transition hover:text-brand-link/75">
                             {{ $t('footer.sustainability') }}
-                        </a>
+                        </Link>
                     </p>
                 </div>
             </div>

@@ -49,7 +49,7 @@ trait HasPageMetadata
     public function shareSeo(?string $key = null, array $overrides = [], ?array $jsonLd = null, ?BreadcrumbTrail $breadcrumbs = null): array
     {
         $seo = $this->pageSeo($key, $overrides);
-        $schema = $jsonLd ?? $this->getJsonLd($key);
+        $schema = $jsonLd ?? $this->getJsonLd();
 
         // The BreadcrumbList sits next to the page schema in a @graph, so one script tag holds both.
         if ($breadcrumbs) {
@@ -133,10 +133,9 @@ trait HasPageMetadata
         return array_merge($defaults, $overrides);
     }
 
-    private function getJsonLd(?string $key): array
+    private function getJsonLd(): array
     {
         return array_merge($this->travelAgencySchema(), [
-            'description' => $key ? __("{$key}.description") : __('seo.home.description'),
             'image' => app(OgImageService::class)->default()->url,
             'logo' => asset(config('seo.logo')),
             'sameAs' => array_filter([
@@ -161,6 +160,7 @@ trait HasPageMetadata
             'name' => config('app.name'),
             'url' => config('app.url'),
             'logo' => asset(config('seo.logo')),
+            'description' => __('seo.organization_description'),
         ];
     }
 }

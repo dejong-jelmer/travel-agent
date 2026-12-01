@@ -58,6 +58,23 @@ class TripBreadcrumbsTest extends TestCase
         $this->assertArrayNotHasKey('item', $elements[2]);
     }
 
+    public function test_individual_trip_schema_names_the_agency_and_offers_the_starting_price_in_euros(): void
+    {
+        $trip = Trip::factory()->withPrices()->create();
+
+        $schema = $this->jsonLd($this->get(route('trips.show', $trip)))['@graph'][0];
+
+        $this->assertSame('TouristTrip', $schema['@type']);
+        $this->assertSame($trip->name, $schema['name']);
+        $this->assertSame('TravelAgency', $schema['provider']['@type']);
+        $this->assertSame(config('app.name'), $schema['provider']['name']);
+        $this->assertSame(__('seo.organization_description'), $schema['provider']['description']);
+        $this->assertSame('AggregateOffer', $schema['offers']['@type']);
+        $this->assertSame('EUR', $schema['offers']['priceCurrency']);
+        $this->assertEquals($trip->fresh()->starting_from_price / 100, $schema['offers']['lowPrice']);
+        $this->assertArrayNotHasKey('aggregateRating', $schema);
+    }
+
     public function test_page_without_breadcrumbs_keeps_its_single_schema(): void
     {
         $jsonLd = $this->jsonLd($this->get(route('home')));

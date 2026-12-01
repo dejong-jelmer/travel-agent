@@ -38,6 +38,37 @@ class OpenGraphTest extends TestCase
         $response->assertSee('<meta name="twitter:image" content="'.$this->defaultImageUrl().'">', false);
     }
 
+    public function test_home_leads_with_the_brand_and_has_its_own_og_title(): void
+    {
+        $response = $this->get(route('home'));
+
+        $response->assertSee('<title>'.e(config('app.name').' | '.__('seo.home.title')).'</title>', false);
+        $response->assertSee('<meta property="og:title" content="'.e(__('seo.home.og_title')).'">', false);
+        $response->assertSee('<meta name="twitter:title" content="'.e(__('seo.home.og_title')).'">', false);
+        $response->assertInertia(fn ($page) => $page
+            ->where('seo.jsonLd.description', __('seo.organization_description'))
+        );
+    }
+
+    public function test_og_title_falls_back_to_the_page_title(): void
+    {
+        $title = e(__('seo.about.title').' | '.config('app.name'));
+
+        $response = $this->get(route('about'));
+
+        $response->assertSee('<title>'.$title.'</title>', false);
+        $response->assertSee('<meta property="og:title" content="'.$title.'">', false);
+    }
+
+    public function test_webmanifests_describe_the_organization_like_the_schema(): void
+    {
+        foreach (['lightmode', 'darkmode'] as $mode) {
+            $manifest = json_decode(file_get_contents(public_path("{$mode}/site.webmanifest")), true);
+
+            $this->assertSame(__('seo.organization_description', [], 'nl'), $manifest['description']);
+        }
+    }
+
     public function test_trip_uses_og_derivative_of_its_hero_image(): void
     {
         $trip = Trip::factory()->withHeroImage()->create();
