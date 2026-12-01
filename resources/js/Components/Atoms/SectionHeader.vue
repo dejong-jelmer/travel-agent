@@ -1,5 +1,12 @@
+<script setup>
+defineProps({
+    // The heading level, for a page whose main heading has this look
+    as: { type: String, default: 'h2' },
+})
+</script>
+
 <template>
-    <h2 class="text-sm tablet:text-base font-poppins font-medium uppercase tracking-[0.2em] text-brand-primary mb-6">
+    <component :is="as" class="text-sm tablet:text-base font-poppins font-medium uppercase tracking-[0.2em] text-brand-primary mb-6">
         <slot></slot>
-    </h2>
+    </component>
 </template>

@@ -8,7 +8,6 @@ use App\Http\Requests\SubmitContactRequest;
 use App\Mail\AdminContactFormNotificationMail;
 use App\Models\Testimonial;
 use App\Models\Trip;
-use App\Services\SustainabilityPdfService;
 use App\Services\TermsPdfService;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -25,6 +24,9 @@ class HomeController extends Controller
     public function home(): Response
     {
         $seo = $this->shareSeo('seo.home', [
+            // The brand leads on the home page, unlike the other pages
+            'title' => config('app.name').' | '.__('seo.home.title'),
+            'og_title' => __('seo.home.og_title'),
             // The poster of the hero video, which HomeHero shows as a picture: a center crop of the frame on portrait
             // screens, the whole frame elsewhere. The media queries match the picture's, so the browser only preloads
             // the image it is going to show.
@@ -149,9 +151,14 @@ class HomeController extends Controller
         ]);
     }
 
-    public function downloadSustainabilityDocument(SustainabilityPdfService $sustainabilityPdf): BinaryFileResponse
+    public function sustainability(): Response
     {
-        return response()->download($sustainabilityPdf->path(), SustainabilityPdfService::FILENAME);
+        $seo = $this->shareSeo('seo.sustainability');
+
+        return Inertia::render('Sustainability', [
+            'title' => $seo['title'],
+            'seo' => $seo,
+        ]);
     }
 
     public function downloadTerms(TermsPdfService $termsPdf): BinaryFileResponse

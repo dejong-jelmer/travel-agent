@@ -40,7 +40,7 @@ const columns = [
                         <template #default="{ MenuItem }">
                             <component :is="MenuItem">
                                 <IconLink icon="Pencil" :href="route('admin.destinations.edit', row)"
-                                    v-tippy="t('admin.destination.actions.edit')" />
+                                    v-tippy="t('admin.destinations.actions.edit')" />
                             </component>
                             <component :is="MenuItem">
                                 <IconLink class="mx-auto" type="delete" icon="Trash2"

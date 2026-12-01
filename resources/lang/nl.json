@@ -30,7 +30,8 @@
         "breadcrumbs": "Kruimelpad"
     },
     "trips": {
-        "title": "Waar ga jij heen?",
+        "heading": "Treinreizen door Europa",
+        "title": "Wat wil jij ontdekken?",
         "subtitle": "De bestemmingen die ik koos",
         "result_singular": "reis gevonden",
         "result_plural": "reizen gevonden",
@@ -55,7 +56,7 @@
         "title_show": "Blog",
         "blog_seo": {
             "title": "Blog",
-            "description": "Lees mijn blog over duurzame treinreizen door Europa."
+            "description": "Lees mijn verhalen over treinreizen door Europa."
         },
         "index": {
             "title": "Mijn verhalen",
@@ -71,7 +72,6 @@
     },
     "trip_card": {
         "days": "dagen",
-        "sustainable_travel": "Duurzaam reizen",
         "view_trip": "Bekijk reis",
         "expected": "Verwacht"
     },
@@ -169,7 +169,6 @@
     },
     "usp": {
         "heading": "Zo stel ik een reis samen",
-        "intro": "Ik stel reizen samen met aandacht, naar bestemmingen die iets te vertellen hebben, en met de trein als uitgangspunt.",
         "usp-1": {
             "title": "De plek bepaalt de reis",
             "description": "Ik kies bestemmingen die een reis waard zijn: een stad, een streek of een lijn die steden met elkaar verbindt. De trein brengt je erheen. Wat je dáár vindt, is waar het om draait."
@@ -180,7 +179,7 @@
         },
         "usp-3": {
             "title": "Elke reis een rode draad",
-            "description": "Een invalshoek die een plek of streek tot een verhaal maakt. In de Vézère-vallei is dat de prehistorie; elders een tijdlaag of een streek die je pas leert lezen als je weet waar je naar kijkt. Zo'n reis blijft je bij, lang nadat je thuis bent."
+            "description": "Een invalshoek die een plek of streek tot een verhaal maakt. In de Vézère-vallei is dat de prehistorie, in Verona de lagen van Romeins tot renaissance. Zo'n reis blijft je bij, lang nadat je thuis bent."
         }
     },
     "forms": {
@@ -918,18 +917,19 @@
     "hero": {
         "title": "Meer mens.",
         "sub_title": "Omdat we reizen.",
-        "tagline": "Treinreizen met karakter voor de reiziger die nieuwsgierig blijft.",
-        "cta": "Over de reizen"
+        "tagline": "Treinreizen voor nieuwsgierige mensen die willen ontdekken wat een plek bijzonder maakt.",
+        "cta": "Bekijk de reizen",
+        "cta_secondary": "Plan een gesprek"
     },
     "footer": {
         "contact": "Contact",
-        "registered": "Duurzaam & betrouwbaar",
+        "registered": "Aangesloten bij",
         "all_rights": "Alle rechten voorbehouden.",
         "conditions": "Algemene voorwaarden",
         "privacy": "Privacyverklaring",
         "guarantee": "Garantieregeling",
         "vvkr": "VvKR",
-        "sustainability": "Duurzaamheid"
+        "sustainability": "Reizen met aandacht"
     },
     "booking_step_labels": {
         "trip": "Reis",
@@ -1033,24 +1033,41 @@
         "story_label": "Mijn verhaal",
         "conviction_label": "Wat reizen voor mij betekent",
         "promise_label": "Mijn belofte",
-        "my_story": [
-            "Mijn fascinatie voor reizen is er al zolang ik me kan herinneren. Als mijn vader op reis ging voor zijn werk, keerde ik mijn spaarpot om te kijken of ik al genoeg gespaard had voor een ticket, of probeerde ik in zijn koffer te passen in de hoop zo mee te kunnen naar die fascinerende bestemmingen waar hij souvenirs of vreemde munten van meebracht.",
-            "Ik herinner me hoe ik later familie, vrienden, studiegenoten of zelfs wildvreemden op sleeptouw nam naar dat ene speciale restaurantje in de steegjes van Boedapest of Gent.",
-            "Omgeven door prehistorische kunst van duizenden generaties geleden, in de grotten van Lascaux, besefte ik dat ik nooit meer helemaal dezelfde persoon zou zijn als daarvoor, zoals ik vaak had meegemaakt op één van mijn reizen. Het gevoel dat ik een beetje meer mens geworden was. Dat gevoel wilde ik delen, en ik begon met het organiseren van reizen voor anderen. Als eerste een reis naar deze grotten met mijn vader en broer, met wie ik de fascinatie voor kunst en geschiedenis deel. Ik zocht het uit, organiseerde de reis, regelde de details. Het plezier dat ik daarin had, en de voldoening van het delen van die plek, zeiden me meer dan jarenlang nadenken ooit had kunnen doen. In Omdat We Reizen is de rode draad die ik al die jaren door mijn leven heb zien lopen, eindelijk op zijn plek.",
-            "Een route samenstellen is voor mij als het leggen van een puzzel. De eerste stukken zijn snel gelegd: bestemming, vervoer, accommodatie. Maar dan komen de details die de reis bijzonder maken, het verhaal dat je wilt vertellen, de wijk waar het gebeurt, de bijzondere plekjes die de meeste mensen overslaan. Je schuift, schrapt en bedenkt opnieuw. Bij ieder stukje is het alsof je de reis zelf al een beetje maakt. En dan is er het moment waarop de puzzel ligt, en alles klopt."
+        "approach_label": "Een reis als een puzzel",
+        "meet_label": "Zullen we kennismaken?",
+        "intro_heading": "Je kunt overal heen.",
+        "intro": [
+            "Met een paar klikken heb je een bestemming vol hoogtepunten.\nMaar je wilt niet alleen ergens geweest zijn. Je wilt begrijpen waar je bent.",
+            "Die nieuwsgierigheid ken ik. Die zit er al in zolang ik me kan herinneren."
         ],
-        "conviction": "Reizen is voor mij anders dan vakantie. Het is het verschil tussen literatuur en lectuur. Het is loskomen uit je bubbel, plekken ontdekken die je blik verruimen en je even, of voorgoed, een beetje meer mens maken. Dat gevoel wil ik doorgeven.",
+        "my_story": [
+            "Als mijn vader op reis ging voor zijn werk, keerde ik mijn spaarpot om. Had ik al genoeg voor een ticket? Of ik probeerde in zijn koffer te passen, in de hoop mee te kunnen naar die plekken waar hij souvenirs en vreemde munten van meebracht.",
+            "Later nam ik familie, vrienden, studiegenoten en soms wildvreemden op sleeptouw. Naar dat ene restaurantje in de steegjes van Boedapest of Gent.",
+            "En toen kwam Lascaux. Omgeven door prehistorische kunst, gemaakt door duizenden generaties voor ons, wist ik het: ik zou nooit meer helemaal dezelfde zijn. Een beetje meer mens.",
+            "Dat gevoel wilde ik delen. Mijn eerste reis voor anderen ging naar die grotten, met mijn vader en broer, met wie ik de liefde voor kunst en geschiedenis deel. Ik zocht alles uit en regelde de details. Het plezier daarin zei me meer dan jarenlang nadenken ooit had kunnen doen.",
+            "In Omdat We Reizen komt de rode draad samen die ik al die jaren door mijn leven heb zien lopen."
+        ],
+        "approach": [
+            "Ik ben opgeleid als geschiedenisdocent en heb meer dan tien jaar voor de klas gestaan. Die fascinatie voor geschiedenis ben ik nooit kwijtgeraakt. Ik wil alles weten over een plek: de achtergrond, de mensen en hun verhalen. Dat neem ik mee in elke reis.",
+            "Een route samenstellen is voor mij als een puzzel leggen. De eerste stukken liggen snel: bestemming, vervoer, accommodatie. Dan komen de details die een reis bijzonder maken. Het verhaal dat je wilt vertellen, de wijk waar het gebeurde, de plekjes die de meeste mensen overslaan. Je schuift, schrapt en bedenkt opnieuw. Bij ieder stukje maak je de reis zelf al een beetje.",
+            "En dan is er het moment waarop de puzzel ligt, en alles klopt."
+        ],
+        "conviction": [
+            "Reizen is voor mij anders dan vakantie. Het is het verschil tussen literatuur en lectuur. Het is loskomen uit je bubbel, plekken ontdekken die je blik verruimen en je even, of voorgoed, een beetje meer mens maken.",
+            "Dat gevoel wil ik doorgeven."
+        ],
         "promise_statement": [
             "Inspiratie begint pas als je hoofd vrij is. Daarom neem ik de planning volledig uit handen, zodat jij de ruimte hebt om te genieten van wat je onderweg tegenkomt.",
-            "Ik ben pas tevreden als jij rijker thuiskomt dan je vertrok. Rijker in ervaringen, inzichten en herinneringen."
-        ]
+            "Ik ben pas tevreden als je rijker thuiskomt dan je vertrok. Rijker in ervaringen, inzichten en herinneringen."
+        ],
+        "meet": "Vertel me waar je nieuwsgierig naar bent. Dan kijken we samen welke reis bij je past.",
+        "meet_cta": "Plan een gesprek",
+        "meet_cta_secondary": "Bekijk de reizen"
     },
     "contact": {
-        "hero_tagline": "Nieuwsgierig naar een route? Of gewoon een vraag? Ik hoor het graag."
+        "hero_tagline": "Nieuwsgierig naar een reis? Of gewoon een vraag? Ik hoor het graag."
     },
     "home": {
-        "heading": "Meer mens. Omdat we reizen",
-        "intro": "Ik stel reizen samen met aandacht, een goed verhaal en de trein als vertrekpunt. Wat mijn reizen dragt, is de bestemming: wat er te beleven valt en het verhaal dat de plek te vertelten heeft.",
         "our_trips_heading": "De reizen",
         "all_trips_link": "Ontdek alle reizen",
         "contact_cta": {
@@ -1071,22 +1088,46 @@
         "pullquote_source": "Jelmer de Jong",
         "testimonials_label": "Ervaringen"
     },
+    "how_it_works": {
+        "eyebrow": "Zo gaat het",
+        "heading": "In drie stappen op reis",
+        "cta": "Bekijk de reizen",
+        "cta_secondary": "Plan een gesprek",
+        "steps": {
+            "choose": {
+                "title": "Kies je reis",
+                "text": "Welke reis past bij jou?.\nOf eerst nog een vraag?\nDat mag ook."
+            },
+            "request": {
+                "title": "Stuur je aanvraag",
+                "text": "Vertel wanneer je wilt, en met wie.\nJe zit nog nergens aan vast.\nIk kom bij je terug met één prijs voor de hele reis."
+            },
+            "travel": {
+                "title": "Ga op pad",
+                "text": "Akkoord? Dan boek ik de treinen en je overnachtingen.\nJij ontvangt alles voor een ontspannen reis.\nEn je komt rijker thuis dan je vertrok."
+            }
+        }
+    },
     "about_trust": {
-        "eyebrow": "De maker",
-        "body": "Ik ben Jelmer. Ik stel elke reis zelf samen: ik kies de bestemming, leg de route vast en boek de treinen en overnachtingen. Achter Omdat We Reizen staat één mens met een eigen blik, die je reis van het eerste idee tot je thuiskomst volgt.",
+        "eyebrow": "Je gids",
+        "heading_first": "Een bestemming is zo gevonden.",
+        "heading_second": "Iets bijzonders niet.",
+        "body_first": "Lijstjes wijzen allemaal naar dezelfde plekken. En je wilt niet thuiskomen met alleen een rij vinkjes. Ik zoek het verhaal achter die plekken, en wat ze met elkaar verbindt.",
+        "body_second": "Als voormalig geschiedenisdocent neem ik je graag mee naar de plekken die mij fascineren.\nHet uitzoeken en regelen laat je aan mij over.",
+        "founder_role": "de persoon achter Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, de maker van Omdat We Reizen",
         "about_link": "Over mij",
         "read_about": "Lees meer over",
         "and_about": "en over",
-        "trust_heading": "Waar je bij mij op kunt rekenen",
+        "trust_heading": "Goed om te weten",
         "points": {
             "arranged": {
-                "title": "Een geregelde pakketreis",
+                "title": "Alles geregeld",
                 "line": "De treinen en overnachtingen boek ik voor je."
             },
             "protected": {
-                "title": "Beschermd via STO-Garant",
-                "line": "Je betaalde reissom staat veilig."
+                "title": "Je reissom beschermd",
+                "line": "Net als bij elke pakketreis is je geld wettelijk beschermd. Bij mij via STO-Garant."
             },
             "contact": {
                 "title": "Eén aanspreekpunt",
@@ -1129,7 +1170,6 @@
             "book_now": "Boek nu",
             "contact_info": "Of neem contact op voor meer informatie",
             "why_choose_me": "Waarom kiezen mij?",
-            "sustainable_travel": "Duurzaam reizen",
             "small_personal": "Kleinschalig & persoonlijk",
             "carefree_travel": "Zorgeloos op reis"
         },
@@ -1719,6 +1759,7 @@
             "title": "Bestemmingen",
             "actions": {
                 "create": "Maak een nieuw bestemming aan",
+                "edit": "Bewerk deze bestemming",
                 "delete": "Verwijder bestemming",
                 "delete_confirm": "Weet je zeker dat je dit bestemming wilt verwijderen?"
             },
@@ -1763,6 +1804,9 @@
                 },
                 "index": {
                     "search_placeholder": "Zoek op onderwerp…",
+                    "filters": {
+                        "status": "Status"
+                    },
                     "title": "Nieuwsbrief Campagnes",
                     "table_headers": {
                         "subject": "Onderwerp",
@@ -1787,6 +1831,9 @@
                 "index": {
                     "title": "Nieuwsbrief Abonnees",
                     "search_placeholder": "Zoek op naam of op email…",
+                    "filters": {
+                        "status": "Status"
+                    },
                     "table_headers": {
                         "name": "Naam",
                         "email": "E-mail",

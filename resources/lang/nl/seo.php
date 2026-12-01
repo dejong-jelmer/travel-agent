@@ -4,29 +4,38 @@ return [
     // alt text of the default Open Graph image (config seo.default_og_image)
     'og_image_alt' => 'Zonovergoten perron onder een historische stationsoverkapping met klok en vertrekborden',
 
+    // description of the organization in the TravelAgency schema; keep it in sync with public/*/site.webmanifest
+    'organization_description' => 'Treinreizen door Europa met een verhaal. Persoonlijk samengesteld, volledig geregeld.',
+
     'home' => [
-        'title' => 'Duurzame treinreizen door Europa',
-        'description' => 'Duurzame treinreizen door Europa, compleet verzorgd. Alle tickets en zorgvuldig gekozen accommodaties geregeld - je hoeft alleen nog in te stappen.',
+        // shown after the brand name (see HomeController::home)
+        'title' => 'Treinreizen door Europa met een verhaal',
+        'og_title' => 'Meer mens. Omdat we reizen.',
+        'description' => 'Treinreizen voor nieuwsgierige mensen die willen ontdekken wat een plek bijzonder maakt. Ik stel je reis samen en regel de treinen en overnachtingen.',
     ],
     'trips' => [
-        'title' => 'Verzorgde treinreizen op maat door Europa',
-        'description' => 'Bekijk alle duurzame treinreizen - zorgvuldig uitgedachte routes naar Europese bestemmingen, compleet samengesteld en zonder gedoe onderweg.',
+        'title' => 'Treinreizen door Europa',
+        'description' => 'Wat wil jij ontdekken? Elke reis heeft een eigen verhaal. Ik stel hem voor je samen en regel de treinen en overnachtingen.',
     ],
     'about' => [
-        'title' => 'Over mij - wie jouw reis samenstelt',
-        'description' => 'De mens achter Omdat We Reizen. Ik stel treinreizen door Europa samen, met accommodaties gekozen op karakter - omdat reizen je meer mens maakt.',
+        'title' => 'Over mij: Jelmer de Jong',
+        'description' => 'Ik ben Jelmer de Jong, voormalig geschiedenisdocent. Ik stel treinreizen samen naar plekken met een verhaal. Lees waarom, en hoe ik dat doe.',
     ],
     'vvkr' => [
         'title' => 'Aangesloten bij de VvKR',
-        'description' => 'Omdat We Reizen is lid van de VvKR - de Vereniging van Kleinschalige Reisorganisaties. Lees wat dit betekent voor de kwaliteit en zekerheid van jouw reis.',
+        'description' => 'Omdat We Reizen is lid van de Vereniging van Kleinschalige Reisorganisaties (VvKR). Lees wat dat betekent en wat je van mij mag verwachten.',
     ],
     'guarantee' => [
-        'title' => 'STO Garant - jouw reissom beschermd',
-        'description' => 'Boekt je bij mij, dan is jouw geld beschermd via STO Garant. Lees hoe deze garantieregeling werkt en wat het voor jou betekent.',
+        'title' => 'Je reissom beschermd via STO Garant',
+        'description' => 'Zoals de wet voorschrijft voor elke pakketreis, is je reissom beschermd via STO Garant. Lees hoe deze garantieregeling werkt en wat het voor jou betekent.',
+    ],
+    'sustainability' => [
+        'title' => 'Mijn keuzes: trein, kleinschalig en lokaal',
+        'description' => 'Hoe ik een reis samenstel: de trein als uitgangspunt, kleinschalige verblijven en lokale aanbieders. Lees welke keuzes ik maak, en waarom.',
     ],
     'blog' => [
-        'title' => 'Mijn verhalen - treinreizen door Europa',
-        'description' => 'Verhalen en praktische tips over reizen per trein door Europa. Van bestemmingen en routes tot hoe je er zonder vliegen komt - lees mee onderweg.',
+        'title' => 'Mijn verhalen: treinreizen door Europa',
+        'description' => 'Verhalen en praktische tips over treinreizen door Europa. Van bestemmingen en routes tot hoe je er zonder vliegen komt. Lees mee onderweg.',
     ],
 
     // noindex
@@ -37,15 +46,5 @@ return [
     'terms' => [
         'title' => 'Algemene Voorwaarden',
         'description' => 'De voorwaarden voor het boeken van een treinreis bij Omdat We Reizen.',
-    ],
-
-    // destination page examples (real values via trip props)
-    'bordeaux' => [
-        'title' => 'Met de trein naar Bordeaux | Wijnstad, Chartrons & historie',
-        'description' => 'Per trein naar Bordeaux, zonder vliegen. Door de Chartrons-wijk met haar Nederlands-Vlaamse handelsgeschiedenis - verblijf midden in de Chartrons.',
-    ],
-    'perigord' => [
-        'title' => 'Treinreis Périgord Noir | Met de trein naar de Dordogne',
-        'description' => 'Hoe reist u met de trein naar Les Eyzies en het Périgord Noir? Een compleet samengestelde reis door de Dordogne - prehistorie, dorpjes en rust, alles geregeld.',
     ],
 ];

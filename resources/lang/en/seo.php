@@ -4,35 +4,44 @@ return [
     // alt text of the default Open Graph image (config seo.default_og_image)
     'og_image_alt' => 'Sunlit platform beneath a historic station roof with a clock and departure boards',
 
+    // description of the organization in the TravelAgency schema; keep it in sync with public/*/site.webmanifest
+    'organization_description' => 'Train journeys through Europe with a story. Personally curated, fully arranged.',
+
     'home' => [
 
-        'title' => 'Sustainable train journeys through Europe',
-
-        'description' => 'Sustainable train journeys through Europe, fully taken care of. All tickets and carefully selected accommodations arranged - all you have to do is board.',
+        // shown after the brand name (see HomeController::home)
+        'title' => 'Train journeys through Europe with a story',
+        'og_title' => 'More human. Because we travel.',
+        'description' => 'Train journeys for curious people who want to discover what makes a place special. I put together your trip and arrange the trains and accommodations.',
     ],
 
     'trips' => [
         'title' => 'Tailored, organized train journeys through Europe',
 
-        'description' => 'View all sustainable train journeys - carefully thought-out routes to European destinations, fully curated and hassle-free along the way.',
+        'description' => 'View all train journeys - carefully thought-out routes to European destinations, fully curated and hassle-free along the way.',
     ],
 
     'about' => [
-        'title' => 'About me - who puts together your trip',
-        'description' => 'The person behind Omdat We Reizen. I put together train journeys through Europe, with accommodations chosen for their character - because travel makes you more human.',
+        'title' => 'About me',
+        'description' => 'Jelmer de Jong, a former history teacher, puts together train journeys to places with a story. Read why and how I do it.',
 
     ],
 
     'vvkr' => [
         'title' => 'Affiliated with the VvKR',
-        'description' => 'Omdat We Reizen is a member of the VvKR - the Association of Small-Scale Travel Organizations. Read what this means for the quality and security of your trip.',
+        'description' => 'Omdat We Reizen is a member of the Association of Small-Scale Travel Organizations (VvKR). Read what that means and what you can expect from me.',
 
     ],
 
     'guarantee' => [
         'title' => 'STO Garant - your travel sum protected',
-        'description' => 'If you book with me, your money is protected via STO Garant. Read how this guarantee scheme works and what it means for you.',
+        'description' => 'As the law requires for every package holiday, your travel sum is protected via STO Garant. Read how this guarantee scheme works and what it means for you.',
 
+    ],
+
+    'sustainability' => [
+        'title' => 'My choices for people and place',
+        'description' => 'Which choices I make when I put together a trip: the train as the starting point, small-scale accommodations and local providers.',
     ],
 
     'blog' => [

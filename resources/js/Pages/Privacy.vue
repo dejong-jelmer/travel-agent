@@ -56,11 +56,13 @@ const specialRequestsRetentionLabel = computed(() =>
                             <!-- Introduction -->
                             <div class="mb-8">
                                 <p class="text-brand-text/80 leading-relaxed">
-                                    Bij het boeken van een reis of inschrijven voor de nieuwsbrief verzamel ik
-                                    persoonsgegevens. Met deze gegevens ga ik zorgvuldig om. Voor gegevensverwerking en
-                                    -opslag maak ik uitsluitend gebruik van diensten die voldoen aan de AVG en waarmee
-                                    ik een verwerkersovereenkomst (DPA) heb gesloten. In deze privacyverklaring lees je
-                                    welke gegevens ik verzamel, waarom, hoe ik daarmee omga en wat jouw rechten zijn.
+                                    Bij het boeken van een reis, het plannen van een gesprek of inschrijven voor de
+                                    nieuwsbrief verzamelt Omdat We Reizen persoonsgegevens. Met deze gegevens wordt
+                                    zorgvuldig omgegaan. Voor gegevensverwerking en -opslag gebruikt Omdat We Reizen
+                                    diensten die voldoen aan de AVG en waarmee een verwerkersovereenkomst (DPA) is
+                                    gesloten. De enige uitzondering is Google Meet, dat voor videogesprekken wordt
+                                    gebruikt (zie punt 3). In deze privacyverklaring lees je welke gegevens worden
+                                    verzameld, waarom, hoe daarmee wordt omgegaan en wat jouw rechten zijn.
                                 </p>
                             </div>
 
@@ -68,7 +70,7 @@ const specialRequestsRetentionLabel = computed(() =>
                             <section class="mb-8">
                                 <h2
                                     class="text-2xl font-bold text-brand-text mb-4 border-b-2 border-brand-primary/20 pb-2">
-                                    1. Wie ben ik?
+                                    1. Wie is Omdat We Reizen?
                                 </h2>
                                 <p class="text-brand-text/80 leading-relaxed mb-4">
                                     Deze privacyverklaring is van toepassing op de reisorganisatie Omdat We Reizen,
@@ -87,14 +89,14 @@ const specialRequestsRetentionLabel = computed(() =>
                             <section class="mb-8">
                                 <h2
                                     class="text-2xl font-bold text-brand-text mb-4 border-b-2 border-brand-primary/20 pb-2">
-                                    2. Welke gegevens verzamel ik en waarom?
+                                    2. Welke gegevens verzamelt Omdat We Reizen en waarom?
                                 </h2>
 
                                 <!-- Subsection A -->
                                 <div class="mb-6">
                                     <h3 class="text-xl font-semibold text-brand-text mb-3">A. Contactformulier</h3>
                                     <p class="text-brand-text/80 mb-3">Wanneer je het contactformulier gebruikt,
-                                        verzamel ik:</p>
+                                        verzamelt Omdat We Reizen:</p>
                                     <ul class="list-disc pl-6 mb-4 text-brand-text/80 space-y-1">
                                         <li>Naam</li>
                                         <li>E-mailadres</li>
@@ -113,7 +115,7 @@ const specialRequestsRetentionLabel = computed(() =>
                                 <div class="mb-6">
                                     <h3 class="text-xl font-semibold text-brand-text mb-3">B. Aanmelding voor
                                         nieuwsbrief</h3>
-                                    <p class="text-brand-text/80 mb-3">Bij aanmelding voor de nieuwsbrief vraag ik:</p>
+                                    <p class="text-brand-text/80 mb-3">Bij aanmelding voor de nieuwsbrief vraagt Omdat We Reizen:</p>
                                     <ul class="list-disc pl-6 mb-4 text-brand-text/80">
                                         <li>E-mailadres</li>
                                         <li>Naam (optioneel)</li>
@@ -129,7 +131,7 @@ const specialRequestsRetentionLabel = computed(() =>
                                 <!-- Subsection C -->
                                 <div class="mb-6">
                                     <h3 class="text-xl font-semibold text-brand-text mb-3">C. Reisaanvraag</h3>
-                                    <p class="text-brand-text/80 mb-3">Wanneer je een reisaanvraag indient via het aanvraagformulier, verzamel ik:</p>
+                                    <p class="text-brand-text/80 mb-3">Wanneer je een reisaanvraag indient via het aanvraagformulier, verzamelt Omdat We Reizen:</p>
                                     <ul class="list-disc pl-6 mb-4 text-brand-text/80 space-y-1">
                                         <li>Naam</li>
                                         <li>E-mailadres</li>
@@ -148,7 +150,7 @@ const specialRequestsRetentionLabel = computed(() =>
                                 <!-- Subsection D -->
                                 <div class="mb-6">
                                     <h3 class="text-xl font-semibold text-brand-text mb-3">D. Boeken van een reis</h3>
-                                    <p class="text-brand-text/80 mb-3">Wanneer je een reis boekt, verwerk ik:</p>
+                                    <p class="text-brand-text/80 mb-3">Wanneer je een reis boekt, verwerkt Omdat We Reizen:</p>
                                     <ul class="list-disc pl-6 mb-4 text-brand-text/80 space-y-1">
                                         <li>Volledige naam (voornamen en achternaam)</li>
                                         <li>Geboortedatum</li>
@@ -170,17 +172,42 @@ const specialRequestsRetentionLabel = computed(() =>
                                             art. 9 lid 2a).</p>
                                     </div>
                                 </div>
+
+                                <!-- Subsection E -->
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-semibold text-brand-text mb-3">E. Een gesprek plannen</h3>
+                                    <p class="text-brand-text/80 mb-3">Wanneer je via 'Plan een gesprek' een
+                                        kennismakingsgesprek inplant, verwerkt Omdat We Reizen via Calendly:</p>
+                                    <ul class="list-disc pl-6 mb-4 text-brand-text/80 space-y-1">
+                                        <li>Naam</li>
+                                        <li>E-mailadres</li>
+                                        <li>Gekozen datum en tijd</li>
+                                        <li>Opmerking (optioneel)</li>
+                                        <li>Telefoonnummer (alleen als je liever wordt gebeld)</li>
+                                    </ul>
+                                    <p class="text-brand-text/80 mb-3">Calendly is gevestigd in de Verenigde Staten en
+                                        is gecertificeerd onder het EU-VS Data Privacy Framework. Het gesprek zelf vindt
+                                        plaats via Google Meet. Daarvoor ontvang je een uitnodiging op het e-mailadres
+                                        dat je
+                                        opgeeft. Hoe Google met je gegevens omgaat, lees je onder punt 3.</p>
+                                    <div class="bg-brand-secondary p-3 rounded">
+                                        <p class="text-sm text-brand-text/80"><strong>Doel:</strong> om het gesprek te
+                                            plannen en te voeren.</p>
+                                        <p class="text-sm text-brand-text/80"><strong>Grondslag:</strong>
+                                            gerechtvaardigd belang (opvolging van een vrijwillig ingepland gesprek).</p>
+                                    </div>
+                                </div>
                             </section>
 
                             <!-- Section 3 -->
                             <section class="mb-8">
                                 <h2
                                     class="text-2xl font-bold text-brand-text mb-4 border-b-2 border-brand-primary/20 pb-2">
-                                    3. Met wie deel ik je gegevens?
+                                    3. Met wie deelt Omdat We Reizen je gegevens?
                                 </h2>
                                 <p class="text-brand-text/80 leading-relaxed mb-4">
-                                    Ik deel je persoonsgegevens alleen wanneer dat noodzakelijk is voor de uitvoering
-                                    van mijn diensten. Dit gebeurt met:
+                                    Omdat We Reizen deelt je persoonsgegevens alleen wanneer dat noodzakelijk is voor de
+                                    uitvoering van de dienstverlening. Dit gebeurt met:
                                 </p>
                                 <ul class="list-disc pl-6 text-brand-text/80 space-y-2 mb-6">
                                     <li>
@@ -188,8 +215,7 @@ const specialRequestsRetentionLabel = computed(() =>
                                         zover nodig om jouw reis uit te voeren.
                                     </li>
                                     <li>
-                                        <strong>STO Garant</strong> - het garantiefonds waarmee ik wettelijk verplicht
-                                        samenwerk.
+                                        <strong>STO Garant</strong> - het garantiefonds waarmee Omdat We Reizen wettelijk verplicht samenwerkt.
                                     </li>
                                     <li>
                                         <strong>Hosting- en serverpartijen</strong> - voor het veilig opslaan en
@@ -202,15 +228,16 @@ const specialRequestsRetentionLabel = computed(() =>
                                         en nieuwsbrieven.
                                     </li>
                                     <li>
-                                        <strong>Domeinnaamregistrar</strong> - voor het beheer van mijn domeinnaam en
-                                        e-maildomein.
+                                        <strong>Domeinnaamregistrar</strong> - voor het beheer van de domeinnaam en het e-maildomein van Omdat We Reizen.
+                                    </li>
+                                    <li>
+                                        <strong>Planningsdienst</strong> - voor het inplannen van gesprekken.
                                     </li>
                                 </ul>
 
                                 <p class="text-brand-text/80 leading-relaxed mb-4">
-                                    Met al deze partijen heb ik een verwerkersovereenkomst (DPA) gesloten. Hieronder
-                                    vind
-                                    je een volledig overzicht.
+                                    Reisdienstverleners en STO Garant verwerken je gegevens onder eigen verantwoordelijkheid. Met de partijen
+                                    in onderstaand overzicht heeft Omdat We Reizen een verwerkersovereenkomst (DPA) gesloten.
                                 </p>
 
                                 <!-- Verwerkersoverzicht -->
@@ -273,8 +300,36 @@ const specialRequestsRetentionLabel = computed(() =>
                                                     </a>
                                                 </td>
                                             </tr>
+                                            <tr class="bg-brand-secondary/50 hover:bg-brand-secondary">
+                                                <td class="px-4 py-3 font-medium">Calendly LLC</td>
+                                                <td class="px-4 py-3">Verenigde Staten</td>
+                                                <td class="px-4 py-3">Inplannen van gesprekken</td>
+                                                <td class="px-4 py-3">
+                                                    <a href="https://calendly.com/legal/privacy-notice"
+                                                        target="_blank" rel="noopener noreferrer"
+                                                        class="text-blue-500 hover:text-blue-800 visited:text-pink-900 underline">
+                                                        Bekijken
+                                                    </a>
+                                                </td>
+                                            </tr>
                                         </tbody>
                                     </table>
+                                </div>
+
+                                <!-- Google Meet: no processor, so not in the overview above -->
+                                <div class="mt-6 bg-brand-secondary/50 p-4 rounded-lg">
+                                    <p class="font-medium text-brand-text mb-2">Videogesprekken via Google Meet</p>
+                                    <p class="text-brand-text/80 leading-relaxed">
+                                        Een gepland gesprek vindt plaats via Google Meet. Omdat We Reizen heeft geen
+                                        verwerkersovereenkomst met Google. Google verwerkt de gegevens die daarbij nodig
+                                        zijn,
+                                        zoals je naam, je e-mailadres en gegevens over het gesprek, onder eigen
+                                        verantwoordelijkheid en volgens het
+                                        <a href="https://policies.google.com/privacy" target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="text-blue-500 hover:text-blue-800 visited:text-pink-900 underline">privacybeleid
+                                            van Google</a>.
+                                    </p>
                                 </div>
                             </section>
 
@@ -282,7 +337,7 @@ const specialRequestsRetentionLabel = computed(() =>
                             <section class="mb-8">
                                 <h2
                                     class="text-2xl font-bold text-brand-text mb-4 border-b-2 border-brand-primary/20 pb-2">
-                                    4. Hoe lang bewaar ik jouw gegevens?
+                                    4. Hoe lang bewaart Omdat We Reizen jouw gegevens?
                                 </h2>
                                 <div class="grid md:grid-cols-2 gap-4">
                                     <div class="bg-brand-secondary/50 p-4 rounded-lg">
@@ -298,7 +353,7 @@ const specialRequestsRetentionLabel = computed(() =>
                                     <div class="bg-brand-secondary/50 p-4 rounded-lg">
                                         <p class="font-medium text-brand-text">Reisaanvragen:</p>
                                         <p class="text-brand-text/80">max. {{ tripRequestsRetentionYears }} jaar na afhandeling.</p>
-                                        <p class="text-brand-text/80 mt-2">Tenzij je aanvraag leidt tot een boeking, dan geldt de wettelijk bewaar plicht van {{ bookingRetentionYears }} jaar.</p>
+                                        <p class="text-brand-text/80 mt-2">Tenzij je aanvraag leidt tot een boeking, dan geldt de wettelijke bewaarplicht van {{ bookingRetentionYears }} jaar.</p>
                                     </div>
                                     <div class="bg-brand-secondary/50 p-4 rounded-lg">
                                         <p class="font-medium text-brand-text">Boekingsgegevens:</p>
@@ -311,6 +366,11 @@ const specialRequestsRetentionLabel = computed(() =>
                                         <p class="font-medium text-brand-text">Medische/dieetgegevens:</p>
                                         <p class="text-brand-text/80">binnen {{ specialRequestsRetentionLabel }} na
                                             afloop van de reis verwijderd</p>
+                                    </div>
+                                    <div class="bg-brand-secondary/50 p-4 rounded-lg">
+                                        <p class="font-medium text-brand-text">Geplande gesprekken:</p>
+                                        <p class="text-brand-text/80">max. {{ tripRequestsRetentionYears }} jaar na het
+                                            gesprek</p>
                                     </div>
                                 </div>
                             </section>
@@ -335,7 +395,7 @@ const specialRequestsRetentionLabel = computed(() =>
                                         Je kunt deze rechten uitoefenen door contact op te nemen via
                                         <a class="text-blue-500 hover:text-blue-800 visited:text-pink-900 underline email-field"
                                             href="#" v-html="contact.mail.display"></a>.
-                                        Ik reageer binnen 30 dagen.
+                                        Omdat We Reizen reageert binnen 30 dagen.
                                     </p>
                                 </div>
                             </section>
@@ -347,7 +407,8 @@ const specialRequestsRetentionLabel = computed(() =>
                                     6. Beveiliging van jouw gegevens
                                 </h2>
                                 <p class="text-brand-text/80 leading-relaxed mb-4">
-                                    Ik neem passende technische en organisatorische maatregelen om je persoonsgegevens
+                                    Omdat We Reizen neemt passende technische en organisatorische maatregelen om je
+                                    persoonsgegevens
                                     te beschermen tegen verlies of ongeoorloofde toegang. Voorbeelden:
                                 </p>
                                 <div class="grid md:grid-cols-2 gap-4">
@@ -375,16 +436,14 @@ const specialRequestsRetentionLabel = computed(() =>
                                         <div class="w-2 h-2 bg-brand-subtle rounded-full mt-2 flex-shrink-0"></div>
                                         <div>
                                             <p class="font-medium text-brand-text">Beperkte toegang tot gegevens</p>
-                                            <p class="text-sm text-brand-text/60">alleen ik heb toegang tot
-                                                persoonsgegevens</p>
+                                            <p class="text-sm text-brand-text/60">alleen de eigenaar van Omdat We Reizen heeft toegang tot persoonsgegevens</p>
                                         </div>
                                     </div>
                                     <div class="flex items-start space-x-3 md:col-span-2">
                                         <div class="w-2 h-2 bg-brand-subtle rounded-full mt-2 flex-shrink-0"></div>
                                         <div>
                                             <p class="font-medium text-brand-text">Betrouwbare samenwerkingen</p>
-                                            <p class="text-sm text-brand-text/60">ik werk uitsluitend met externe
-                                                partijen die aantoonbaar voldoen aan de eisen van de AVG</p>
+                                            <p class="text-sm text-brand-text/60">Omdat We Reizen kiest externe partijen met zorg en deelt niet meer gegevens met hen dan nodig is</p>
                                         </div>
                                     </div>
                                 </div>
@@ -410,8 +469,18 @@ const specialRequestsRetentionLabel = computed(() =>
                                             </ul>
                                         </li>
                                         <li class="mt-2">
-                                            Ik gebruik <strong>geen</strong> analytische cookies en/of tracking cookies
+                                            Omdat We Reizen gebruikt <strong>geen</strong> analytische cookies en/of
+                                            tracking cookies
                                             van derden.
+                                        </li>
+                                        <li class="mt-2">
+                                            Klik je op 'Plan een gesprek', dan opent de agenda van Calendly. Pas dan
+                                            plaatst Calendly zijn eigen cookies. Voor cookies die niet noodzakelijk zijn
+                                            vraagt Calendly zelf om je toestemming. Lees meer in de
+                                            <a href="https://calendly.com/legal/privacy-notice" target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="text-blue-500 hover:text-blue-800 visited:text-pink-900 underline">privacyverklaring
+                                                van Calendly</a>.
                                         </li>
                                     </ul>
                                 </div>
@@ -424,7 +493,8 @@ const specialRequestsRetentionLabel = computed(() =>
                                     8. Klachten?
                                 </h2>
                                 <p class="text-brand-text/80 leading-relaxed">
-                                    Als je vindt dat ik niet correct omga met jouw gegevens, kun je een klacht
+                                    Als je vindt dat Omdat We Reizen niet correct omgaat met jouw gegevens, kun je een
+                                    klacht
                                     indienen bij de Autoriteit Persoonsgegevens via
                                     <a href="https://autoriteitpersoonsgegevens.nl" target="_blank"
                                         rel="noopener noreferrer"
@@ -439,9 +509,9 @@ const specialRequestsRetentionLabel = computed(() =>
                                     9. Wijzigingen
                                 </h2>
                                 <p class="text-brand-text/80 leading-relaxed">
-                                    Ik kan deze privacyverklaring van tijd tot tijd aanpassen en adviseer je om deze
-                                    verklaring regelmatig te raadplegen. Bij ingrijpende wijzigingen zal ik dit
-                                    duidelijk communiceren.
+                                    Omdat We Reizen kan deze privacyverklaring van tijd tot tijd aanpassen en adviseert
+                                    je om deze verklaring regelmatig te raadplegen. Bij ingrijpende wijzigingen wordt
+                                    dit duidelijk gecommuniceerd.
                                 </p>
                             </section>
 

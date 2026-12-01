@@ -29,7 +29,7 @@ import vvkrLogo from '@/../images/vvkr.webp'
                                 <div class="grid gap-4 laptop:gap-6">
 
                                     <p class="text-brand-text/80 leading-relaxed">
-                                        Ik ben aangesloten bij de Vereniging van Kleinschalige Reisorganisaties
+                                        Omdat we reizen is aangesloten bij de Vereniging van Kleinschalige Reisorganisaties
                                         (VvKR). VvKR komt op voor
                                         de belangen van kleine, vaak specialistische reisorganisaties. Via VvKR bundelen
                                         we onze krachten
@@ -67,10 +67,10 @@ import vvkrLogo from '@/../images/vvkr.webp'
                             <section class="mb-8">
                                 <h2
                                     class="text-2xl font-bold text-brand-text mb-4 border-b-2 border-brand-primary/20 pb-2">
-                                    Duurzaamheid
+                                    Duurzaamheid bij de VvKR
                                 </h2>
                                 <p class="text-brand-text/80 leading-relaxed mb-4">
-                                    De VvKR bevordeerd duurzaam ondernemen onder haar leden.
+                                    De VvKR bevordert duurzaam ondernemen onder haar leden.
                                     Zo heeft de VvKR een samenwerkingsovereenkomst met Trees for
                                     All, een Handboek Duurzaamheid voor kleinschalige reisorganisaties en zijn alle
                                     leden verplicht het Kompas Duurzaam Reizen te onderschrijven.

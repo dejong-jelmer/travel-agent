@@ -16,6 +16,8 @@
 
     $seoTitle = $seo['title'] ?? config('app.name');
     $seoDescription = $seo['description'] ?? '';
+    // Link previews may carry a title of their own (see the home page).
+    $ogTitle = $seo['og_title'] ?? $seoTitle;
     $seoType = $seo['og_type'] ?? 'website';
     $seoRobots = $seo['robots'] ?? 'noindex, follow';
     $ogLocale = config('seo.og_locales.' . app()->getLocale());
@@ -32,7 +34,7 @@
     <meta property="og:locale" content="{{ $ogLocale }}">
 @endif
 <meta property="og:url" content="{{ $canonical }}">
-<meta property="og:title" content="{{ $seoTitle }}">
+<meta property="og:title" content="{{ $ogTitle }}">
 <meta property="og:description" content="{{ $seoDescription }}">
 @isset($seo['og_image'])
     <meta property="og:image" content="{{ $seo['og_image'] }}">
@@ -49,7 +51,7 @@
 @endisset
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ $seoTitle }}">
+<meta name="twitter:title" content="{{ $ogTitle }}">
 <meta name="twitter:description" content="{{ $seoDescription }}">
 @isset($seo['og_image'])
     <meta name="twitter:image" content="{{ $seo['og_image'] }}">
