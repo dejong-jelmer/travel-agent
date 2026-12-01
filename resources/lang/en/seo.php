@@ -35,7 +35,7 @@ return [
 
     'guarantee' => [
         'title' => 'STO Garant - your travel sum protected',
-        'description' => 'If you book with me, your money is protected via STO Garant. Read how this guarantee scheme works and what it means for you.',
+        'description' => 'As the law requires for every package holiday, your travel sum is protected via STO Garant. Read how this guarantee scheme works and what it means for you.',
 
     ],
 

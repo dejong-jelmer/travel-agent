@@ -23,11 +23,11 @@ return [
     ],
     'vvkr' => [
         'title' => 'Aangesloten bij de VvKR',
-        'description' => 'Persoonlijk reizen met zekerheid. Omdat We Reizen is lid van de Vereniging van Kleinschalige Reisorganisaties (VvKR). Lees wat dat voor jouw reis betekent.',
+        'description' => 'Omdat We Reizen is lid van de Vereniging van Kleinschalige Reisorganisaties (VvKR). Lees wat dat betekent en wat je van mij mag verwachten',
     ],
     'guarantee' => [
         'title' => 'Je reissom beschermd via STO Garant',
-        'description' => 'Boek je bij mij, dan is je geld beschermd via STO Garant. Lees hoe deze garantieregeling werkt en wat het voor jou betekent.',
+        'description' => 'Zoals de wet voorschrijft voor elke pakketreis, is je reissom beschermd via STO Garant. Lees hoe deze garantieregeling werkt en wat het voor jou betekent.',
     ],
     'sustainability' => [
         'title' => 'Mijn keuzes: trein, kleinschalig en lokaal',

@@ -50,7 +50,7 @@ const points = [
                     aria-label="VvKR - Vereniging van Kleinschalige Reisorganisaties"
                     class="block transition hover:scale-110 ease-in-out duration-300">
                     <!-- Decorative: the link's aria-label names it -->
-                    <img :src="vvkrLogo" width="240" height="149" alt="" class="h-8 w-auto" aria-hidden="true">
+                    <img :src="vvkrLogo" width="240" height="149" alt="" class="h-8 w-auto min-w-10" aria-hidden="true">
                 </a>
                 <a href="https://www.sto-garant.nl/" target="_blank" rel="noopener noreferrer"
                     aria-label="STO Garant"

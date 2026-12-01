@@ -152,11 +152,6 @@ const year = new Date().getFullYear();
                             class="inline-block text-brand-link underline transition hover:text-brand-link/75">
                             {{ $t('footer.guarantee') }}
                         </Link>
-                        &nbsp;<span>&middot;</span>&nbsp;
-                        <Link :href="route('sustainability')"
-                            class="inline-block text-brand-link underline transition hover:text-brand-link/75">
-                            {{ $t('footer.sustainability') }}
-                        </Link>
                     </p>
                 </div>
             </div>

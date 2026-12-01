@@ -7,7 +7,7 @@
                         <!-- Header -->
                         <header class="bg-brand-primary text-white px-6 py-8">
                             <h1 class="text-3xl font-bold mb-2">Reizen met aandacht</h1>
-                            <p class="text-white/80">Mijn keuzes voor mens en omgeving</p>
+                            <p class="text-white/80">Mijn keuzes: trein, kleinschalig en lokaal</p>
                         </header>
                         <!-- Content -->
                         <div class="px-6 py-8">

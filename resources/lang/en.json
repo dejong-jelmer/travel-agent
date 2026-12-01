@@ -56,7 +56,7 @@
         "title_show": "Blog",
         "blog_seo": {
             "title": "Blog",
-            "description": "Read my blog about sustainable rail travel in Europe."
+            "description": "Read my stories about train journeys through Europe."
         },
         "index": {
             "title": "Blog",
@@ -171,7 +171,7 @@
         "heading": "How I put a trip together",
         "usp-1": {
             "title": "The place sets the journey",
-            "description": "I choose destinations and routes with enough to discover to build a whole trip around: a city, a region, or a line that ties places together. The train gets you there comfortably and sustainably - what you find once you arrive is what it's all about."
+            "description": "I choose destinations that are worth a trip: a city, a region or a line that connects cities. The train takes you there. What you find there is what it's all about."
         },
         "usp-2": {
             "title": "Staying for character",
@@ -1129,7 +1129,7 @@
             },
             "protected": {
                 "title": "Protected by STO-Garant",
-                "line": "The travel sum you pay is kept safe."
+                "line": "As the law requires for every package holiday, the travel sum you pay is kept safe."
             },
             "contact": {
                 "title": "One point of contact",

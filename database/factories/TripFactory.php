@@ -28,7 +28,7 @@ class TripFactory extends Factory
         ['title' => 'Romantische treinrit door de Alpen', 'description' => 'Met adembenemende uitzichten over de bergpassen'],
         ['title' => 'Historische kastelen', 'description' => 'Bezoek unieke UNESCO werelderfgoed locaties'],
         ['title' => 'Lokale culinaire ervaringen', 'description' => 'Inclusief wijnproeverijen bij kleine producenten'],
-        ['title' => 'Duurzaam reizen per trein', 'description' => null],
+        ['title' => 'Met de trein door Europa', 'description' => null],
     ];
 
     /**
