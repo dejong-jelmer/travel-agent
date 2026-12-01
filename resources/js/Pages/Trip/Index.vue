@@ -9,9 +9,10 @@ const props = defineProps({
 <template>
     <Layout>
         <section class="max-w-6xl mx-auto px-4 py-12 laptop:py-20 text-center">
-            <SectionHeader>
-                {{ $t('trips.title') }}
+            <SectionHeader as="h1" class="!mb-2">
+                {{ $t('trips.heading') }}
             </SectionHeader>
+            <p class="text-brand-light mb-6">{{ $t('trips.title') }}</p>
 
             <!-- The cards of a row come into view one after the other (three columns from laptop on). The first card is
                  in view on every screen, so its image is not lazy loaded. -->
