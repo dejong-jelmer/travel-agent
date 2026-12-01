@@ -6,6 +6,7 @@ use App\Models\BlogPost;
 use App\Models\Trip;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
+use RuntimeException;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 
@@ -69,10 +70,20 @@ class SitemapBuilder
      * When a static page last changed: the modification time of its page component. A deploy pulls from Git, which
      * only touches the files that changed, so the time moves with each change to the page itself. Text that lives
      * in the translation files only does not move it.
+     *
+     * @throws RuntimeException when the component does not exist, so a wrong entry in STATIC_PAGES cannot end up
+     *                          in the sitemap as a lastmod in 1970
      */
     private function pageLastModified(string $component): CarbonInterface
     {
-        return Carbon::createFromTimestamp((int) filemtime(resource_path("js/Pages/{$component}.vue")), config('app.timezone'));
+        $path = resource_path("js/Pages/{$component}.vue");
+        $modified = is_file($path) ? filemtime($path) : false;
+
+        if ($modified === false) {
+            throw new RuntimeException("Sitemap page component {$component} not found at {$path}.");
+        }
+
+        return Carbon::createFromTimestamp($modified, config('app.timezone'));
     }
 
     /**
