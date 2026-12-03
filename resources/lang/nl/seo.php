@@ -5,16 +5,16 @@ return [
     'og_image_alt' => 'Zonovergoten perron onder een historische stationsoverkapping met klok en vertrekborden',
 
     // description of the organization in the TravelAgency schema; keep it in sync with public/*/site.webmanifest
-    'organization_description' => 'Treinreizen door Europa met een verhaal. Persoonlijk samengesteld, volledig geregeld.',
+    'organization_description' => 'Treinreizen door Europa voor ontdekkers. Persoonlijk, doordacht, zorgeloos.',
 
     'home' => [
         // shown after the brand name (see HomeController::home)
-        'title' => 'Treinreizen door Europa met een verhaal',
+        'title' => 'Treinreizen door Europa voor ontdekkers',
         'og_title' => 'Meer mens. Omdat we reizen.',
         'description' => 'Treinreizen voor nieuwsgierige mensen die willen ontdekken wat een plek bijzonder maakt. Ik stel je reis samen en regel de treinen en overnachtingen.',
     ],
     'trips' => [
-        'title' => 'Treinreizen door Europa',
+        'title' => 'Alle treinreizen door Europa',
         'description' => 'Wat wil jij ontdekken? Elke reis heeft een eigen verhaal. Ik stel hem voor je samen en regel de treinen en overnachtingen.',
     ],
     'about' => [
