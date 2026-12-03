@@ -7,6 +7,7 @@ import heroImage from '@/../images/hero-poster.webp';
 import heroImagePortrait from '@/../images/hero-poster-portrait.webp';
 import screens from '@/screens.js';
 import { ArrowDown } from '@lucide/vue';
+import MessageMenu from '@/Components/Molecules/MessageMenu.vue';
 
 const { t } = useI18n();
 
@@ -75,31 +76,32 @@ onBeforeUnmount(() => window.removeEventListener('load', startVideo))
                      tracking-wider), so the vw sizes keep it inside the px-6 padding; the title only wraps as a fallback -->
                 <h1
                     class="text-brand-secondary font-poppins font-bold text-[clamp(1.25rem,8vw,2.25rem)]/[1.1] tablet:text-5xl laptop:text-[clamp(2.5rem,5vw,3.75rem)]/none select-none text-left text-balance [text-shadow:_0_0_16px_rgb(0_0_0_/_0.55),_0_1px_3px_rgb(0_0_0_/_0.6)]">
-                    <span v-bind="reveal(50)" :class="visible ? 'opacity-100' : 'opacity-0'"
+                    <span v-bind="reveal(10)" :class="visible ? 'opacity-100' : 'opacity-0'"
                         class="block laptop:inline transition-opacity duration-[1200ms] ease-in-out tracking-wider">{{
                             t('hero.title') }}</span>
                     <span class="hidden laptop:inline">&nbsp;</span>
-                    <span v-bind="reveal(1000)" :class="visible ? 'opacity-100' : 'opacity-0'"
+                    <span v-bind="reveal(100)" :class="visible ? 'opacity-100' : 'opacity-0'"
                         class="drop-shadow-2xl block laptop:inline transition-opacity duration-[1200ms] ease-in-out tracking-wider">{{
                             t('hero.sub_title') }}</span>
                 </h1>
-                <p v-bind="reveal(1950)" :class="visible ? 'opacity-100' : 'opacity-0'"
+                <p v-bind="reveal(250)" :class="visible ? 'opacity-100' : 'opacity-0'"
                     class="text-brand-secondary font-poppins font-normal text-xl laptop:text-3xl max-w-xl laptop:max-w-4xl text-left text-balance tracking-wide transition-opacity duration-[1200ms] ease-in-out [text-shadow:_0_0_16px_rgb(0_0_0_/_0.55),_0_1px_3px_rgb(0_0_0_/_0.6)]">
                     {{ t('hero.tagline') }}
                 </p>
                 <!-- Stacked and full width on phones, side by side from tablet on -->
-                <div v-bind="reveal(2400)" :class="visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
+                <div v-bind="reveal(500)" :class="visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
                     class="transition-all duration-[1200ms] ease-out w-full tablet:w-auto flex flex-col tablet:flex-row gap-4">
                     <a href="#reizen"
                         class="inline-flex items-center justify-center bg-brand-accent hover:bg-brand-accent/90 text-white font-poppins font-bold text-base laptop:text-xl px-7 py-3 rounded-full shadow-lg">
                         {{ t('hero.cta') }}
                         <ArrowDown class="h-4" />
                     </a>
-                    <!-- The border takes the place of 2px of padding, so both buttons are the same size -->
-                    <CalendlyLink
-                        class="inline-flex items-center justify-center border-2 border-white hover:bg-white/10 text-white font-poppins font-bold text-base laptop:text-xl px-[26px] py-[10px] rounded-full transition-colors">
-                        {{ t('hero.cta_secondary') }}
-                    </CalendlyLink>
+                    <!-- A message or a call. The border takes the place of 2px of padding, so both buttons are the same
+                         size. The menu opens upward: the hero clips what sticks out below it. -->
+                    <MessageMenu placement="top"
+                        button-class="w-full inline-flex items-center justify-center border-2 border-white hover:bg-white/10 text-white font-poppins font-bold text-base laptop:text-xl px-[26px] py-[10px] rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                        {{ t('socials.message_button') }}
+                    </MessageMenu>
                 </div>
             </div>
         </div>

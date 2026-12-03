@@ -1,22 +1,28 @@
 // Composables/useAntiSpamLinks.js
+
+/**
+ * The e-mail address from its anti-spam form (AntiSpamEmailService::forMailtoLink()), or null when it does not decode.
+ */
+const decodeEmail = function (encodedEmail) {
+    try {
+        const encoded = encodedEmail.replace(/(..)/g, '%$1');
+        const decoded = decodeURIComponent(encoded);
+        const reversed = decoded.split('').reverse().join('');
+        const parts = reversed.split("!");
+
+        if (parts.length !== 3) return null;
+        return `${parts[2]}@${parts[0]}.${parts[1]}`;
+    } catch (e) {
+        console.error("Fout bij decoderen e-mail:", e);
+        return null;
+    }
+}
+
 const emailLinks = function initEmailLinks(encodedEmail, selector) {
     const emailElements = document.querySelectorAll(`a${selector}`);
     const events = ['mouseover', 'focus', 'touchstart', 'click'];
 
-    const decodeEmailAddress = () => {
-        try {
-            const encoded = encodedEmail.replace(/(..)/g, '%$1');
-            const decoded = decodeURIComponent(encoded);
-            const reversed = decoded.split('').reverse().join('');
-            const parts = reversed.split("!");
-
-            if (parts.length !== 3) return;
-            return `${parts[2]}@${parts[0]}.${parts[1]}`;
-        } catch (e) {
-            console.error("Fout bij decoderen e-mail:", e);
-            return null;
-        }
-    };
+    const decodeEmailAddress = () => decodeEmail(encodedEmail);
 
     emailElements.forEach(el => {
         const handler = (e) => {
@@ -75,6 +81,7 @@ function formatPhone(tel) {
 
 
 export {
+    decodeEmail,
     emailLinks,
     phoneLinks
 }

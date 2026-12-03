@@ -47,10 +47,14 @@ const steps = ['choose', 'request', 'travel'];
                     class="inline-flex items-center justify-center bg-brand-accent hover:bg-brand-accent/90 text-white font-poppins font-bold text-base laptop:text-xl px-7 py-3 rounded-full shadow-lg">
                     {{ t('how_it_works.cta') }}
                 </a>
-                <CalendlyLink
-                    class="inline-flex items-center justify-center border-2 border-brand-primary hover:bg-brand-primary/10 text-brand-primary font-poppins font-bold text-base laptop:text-xl px-[26px] py-[10px] rounded-full transition-colors">
-                    {{ t('how_it_works.cta_secondary') }}
-                </CalendlyLink>
+                <!-- A message or a call. The border takes the place of 2px of padding, so both buttons are the same
+                size. The menu opens upward, as the button sits at the end of the section, low in the window. -->
+                <MessageMenu
+                    placement="top"
+                    button-class="w-full inline-flex items-center justify-center border-2 border-brand-primary hover:bg-brand-primary/10 text-brand-primary font-poppins font-bold text-base laptop:text-xl px-[26px] py-[10px] rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                >
+                    {{ t("socials.message_button") }}
+                </MessageMenu>
             </div>
 
         </div>

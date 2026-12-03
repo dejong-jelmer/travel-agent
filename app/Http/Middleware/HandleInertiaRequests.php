@@ -84,6 +84,8 @@ class HandleInertiaRequests extends Middleware
                 'seo' => config('seo'),
                 'images' => config('images'),
             ],
+            // The links to Instagram, LinkedIn and the WhatsApp chat (config/socials.php), see useSocials.js
+            'socials' => config('socials'),
             'contact' => [
                 'fullName' => function () use ($contactService) {
                     return $contactService->getContact('full_name');

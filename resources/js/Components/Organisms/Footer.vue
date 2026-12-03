@@ -105,6 +105,8 @@ const year = new Date().getFullYear();
                                 </address>
                             </li>
                         </ul>
+                        <!-- Pulled left by the padding around the icons, so they line up with the icons above -->
+                        <SocialLinks class="mt-6 -ml-2.5 text-white" />
                     </div>
                     <div class="w-full justify-start">
                         <p class="mt-8 text-lg font-medium text-white">{{ $t('footer.registered') }}</p>

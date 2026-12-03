@@ -2,10 +2,10 @@
 
 use Carbon\Carbon;
 
-$date = Carbon::parse('2026-11-30');
+$date = Carbon::parse('2026-12-03');
 
 return [
-    'version' => '1.2',
+    'version' => '1.3',
     'updated' => $date->locale('nl')->isoFormat('MMMM YYYY'),
     'newsletter' => [
         'subscription' => [

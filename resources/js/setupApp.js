@@ -13,12 +13,12 @@ import reveal from './Directives/reveal.js'
 // when they are first rendered, which keeps them out of the bundle every visitor downloads. A component that a public
 // page starts to use belongs in this list: left out, it still works, but hydrates only once its own chunk has loaded.
 const EAGER_COMPONENTS = import.meta.glob([
-    './Components/Atoms/{Button,CallButton,DecorativeLine,DefaultLink,FormFeedback,HighlightIcon,KeyFactIcon,Label,MailButton,Pill,ResponsiveImage,ScrollIndicator,SectionHeader}.vue',
-    './Components/Molecules/{BaseCard,Card,Checkbox,Input,MobileMenu,Modal,NavDropdown,NavLink,Newsletter,PageBreadcrumbs,PriceBadge,PullQuote,QuoteBlock,Select,TextArea,USP}.vue',
+    './Components/Atoms/{Button,CallButton,DecorativeLine,DefaultLink,FormFeedback,HighlightIcon,KeyFactIcon,Label,MailButton,MessageButton,Pill,ResponsiveImage,ScrollIndicator,SectionHeader}.vue',
+    './Components/Molecules/{BaseCard,Card,Checkbox,Input,MessageMenu,MobileMenu,Modal,NavDropdown,NavLink,Newsletter,PageBreadcrumbs,PriceBadge,PullQuote,QuoteBlock,Select,SocialLinks,TextArea,USP}.vue',
     './Components/Organisms/{Footer,HomeHero,HomeTestimonials,HorizontalSlider,Nav,PageHero,TestimonialSlider,Topbar,TripCard,TripDepartures,TripHero,TripHighlights,TripItems,TripItinerary,TripKeyFacts,TripPlanCard,TripStorySection,TripTestimonials,TripTravelInfo,Trust}.vue',
     './Components/Organisms/Forms/{ContactForm,TripRequestForm}.vue',
     './Templates/{Layout,NewsletterTemplate}.vue',
-    './Icons/{Logo,LogoWhite,Sto,StoSmall}.vue',
+    './Icons/{InstagramIcon,LinkedInIcon,Logo,LogoWhite,Sto,StoSmall}.vue',
 ], { eager: true })
 
 export const resolvePage = name => {
