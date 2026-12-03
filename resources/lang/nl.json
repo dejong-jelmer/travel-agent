@@ -918,8 +918,7 @@
         "title": "Meer mens.",
         "sub_title": "Omdat we reizen.",
         "tagline": "Treinreizen voor nieuwsgierige mensen die willen ontdekken wat een plek bijzonder maakt.",
-        "cta": "Bekijk de reizen",
-        "cta_secondary": "Plan een gesprek"
+        "cta": "Bekijk de reizen"
     },
     "footer": {
         "contact": "Contact",
@@ -1062,7 +1061,9 @@
         ],
         "meet": "Vertel me waar je nieuwsgierig naar bent. Dan kijken we samen welke reis bij je past.",
         "meet_cta": "Plan een gesprek",
-        "meet_cta_secondary": "Bekijk de reizen"
+        "meet_cta_secondary": "Bekijk de reizen",
+        "follow_instagram": "Volg mij op Instagram",
+        "linkedin": "Mijn profiel op LinkedIn"
     },
     "contact": {
         "hero_tagline": "Nieuwsgierig naar een reis? Of gewoon een vraag? Ik hoor het graag."
@@ -1958,5 +1959,21 @@
                 "interest": "{count} wacht op een vrije plek | {count} wachten op een vrije plek"
             }
         }
+    },
+    "socials": {
+        "list_label": "Omdat We Reizen op social media",
+        "whatsapp_label": "Stuur me een berichtje via WhatsApp",
+        "instagram_label": "Volg Omdat We Reizen op Instagram",
+        "linkedin_label": "Volg mij op LinkedIn",
+        "message_button": "Stel een vraag",
+        "options_heading": "Kies hoe je me bereikt",
+        "options": {
+            "whatsapp": "WhatsApp",
+            "signal": "Signal",
+            "sms": "Sms",
+            "meeting": "Plan een gesprek"
+        },
+        "trip_question": "Stel een vraag over deze reis",
+        "trip_message": "Hoi, ik heb een vraag over de reis {trip}."
     }
 }

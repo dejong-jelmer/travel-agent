@@ -1,0 +1,77 @@
+<script setup>
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue'
+import { CalendarDays, MessageSquareText } from '@lucide/vue'
+import { useSocials } from '@/Composables/useSocials.js'
+import WhatsAppIcon from '@/Icons/WhatsAppIcon.vue'
+import SignalIcon from '@/Icons/SignalIcon.vue'
+import CalendlyLink from '@/Components/Atoms/CalendlyLink.vue'
+
+// A button that opens a small menu to reach me: a message by WhatsApp, Signal or SMS (config/socials.php), or a call
+// planned in Calendly. The default slot is the content of the button. WhatsApp and SMS start with the message filled
+// in; Signal takes no message in its links. SMS is hidden on devices with a mouse, where an sms link mostly does
+// nothing; that is done in CSS rather than script, so the server-rendered HTML is the same on every device. A message
+// option that is not set is left out; planning a call is always there.
+const props = defineProps({
+    // The message filled in in the chat, or null for an empty chat
+    message: { type: String, default: null },
+    // Where the menu opens: below the button, or above it where there is no room below (the bottom of the window,
+    // a card that clips its content)
+    placement: { type: String, default: 'bottom', validator: (value) => ['top', 'bottom'].includes(value) },
+    // Which edge of the button the menu lines up with
+    align: { type: String, default: 'left', validator: (value) => ['left', 'right'].includes(value) },
+    buttonClass: { type: [String, Array, Object], default: '' },
+    // The accessible name of the button, for a button whose text is hidden on some screens
+    buttonLabel: { type: String, default: null },
+})
+
+const { t } = useI18n()
+const { signal, whatsAppUrl, smsUrl } = useSocials()
+
+const options = computed(() => [
+    { key: 'whatsapp', label: t('socials.options.whatsapp'), href: whatsAppUrl(props.message), icon: WhatsAppIcon, newTab: true },
+    { key: 'signal', label: t('socials.options.signal'), href: signal, icon: SignalIcon, newTab: true },
+    { key: 'sms', label: t('socials.options.sms'), href: smsUrl(props.message), icon: MessageSquareText, newTab: false, touchOnly: true },
+].filter(option => option.href))
+
+const optionClass = 'flex items-center gap-3 min-h-[44px] rounded-lg px-3 text-sm font-medium text-brand-text hover:bg-brand-secondary focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-primary'
+</script>
+
+<template>
+    <Popover class="relative">
+        <PopoverButton :class="buttonClass" :aria-label="buttonLabel ?? undefined">
+            <slot></slot>
+        </PopoverButton>
+
+        <transition enter-active-class="motion-safe:transition motion-safe:duration-150 motion-safe:ease-out"
+            enter-from-class="opacity-0 motion-safe:translate-y-1"
+            leave-active-class="motion-safe:transition motion-safe:duration-100 motion-safe:ease-in"
+            leave-to-class="opacity-0">
+            <PopoverPanel v-slot="{ close }" data-testid="message-menu"
+                class="absolute z-50 w-56 rounded-xl bg-white p-1.5 text-left shadow-lg ring-1 ring-brand-primary/15"
+                :class="[placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2', align === 'right' ? 'right-0' : 'left-0']">
+                <p class="px-3 pt-1.5 pb-1 text-xs font-medium text-brand-light">{{ t('socials.options_heading') }}</p>
+                <ul>
+                    <li v-for="option in options" :key="option.key"
+                        :class="{ '[@media(hover:hover)_and_(pointer:fine)]:hidden': option.touchOnly }">
+                        <!-- An sms link opens in the messages app; a new tab would stay behind empty -->
+                        <a :href="option.href" :target="option.newTab ? '_blank' : undefined"
+                            :rel="option.newTab ? 'noopener noreferrer' : undefined" :data-testid="`message-${option.key}`"
+                            :class="optionClass" @click="close()">
+                            <component :is="option.icon" class="w-5 h-5 shrink-0 text-brand-primary" aria-hidden="true" />
+                            {{ option.label }}
+                        </a>
+                    </li>
+                    <!-- Set apart from the messages by a line -->
+                    <li :class="{ 'mt-1 pt-1 border-t border-brand-primary/10': options.length }">
+                        <CalendlyLink data-testid="message-meeting" :class="optionClass" @click="close()">
+                            <CalendarDays class="w-5 h-5 shrink-0 text-brand-primary" aria-hidden="true" />
+                            {{ t('socials.options.meeting') }}
+                        </CalendlyLink>
+                    </li>
+                </ul>
+            </PopoverPanel>
+        </transition>
+    </Popover>
+</template>

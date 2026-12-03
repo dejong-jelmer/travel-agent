@@ -1,11 +1,19 @@
 <script setup>
-import { Phone, ShieldCheck } from '@lucide/vue';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { MessageCircle, ShieldCheck } from '@lucide/vue';
 import portrait from '@/../images/me_thumb.webp';
+import MessageMenu from '@/Components/Molecules/MessageMenu.vue';
 
 // A group trip is requested on a fixed departure at a fixed price, so it gets texts of its own
 const props = defineProps({
     isGroupTrip: { type: Boolean, default: false },
+    // Filled in in the message, so the chat starts with the trip it is about
+    tripName: { type: String, default: null },
 });
+
+const { t } = useI18n();
+const tripMessage = computed(() => (props.tripName ? t('socials.trip_message', { trip: props.tripName }) : null));
 
 // request: an individual trip opens the request form. chooseDeparture: a group trip is requested per departure, so
 // the button takes the visitor to the departures; it passes the click so the page can scroll there itself.
@@ -28,7 +36,7 @@ defineEmits(['request', 'chooseDeparture']);
                 <p class="text-base text-brand-text leading-relaxed">
                     {{ isGroupTrip ? $t('trip_show.inquiry.explanation_group') : $t('trip_show.inquiry.explanation') }}
                 </p>
-                <!-- Request button with the phone number next to it -->
+                <!-- Request button -->
                 <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
                     <Button v-if="isGroupTrip" href="#departure-dates" data-testid="choose-departure"
                         class="flex justify-center items-center" @click="$emit('chooseDeparture', $event)">
@@ -37,11 +45,15 @@ defineEmits(['request', 'chooseDeparture']);
                     <Button v-else @click="$emit('request')" class="flex justify-center items-center">
                         {{ $t('trip_show.inquiry.cta_make_request') }}
                     </Button>
-                    <span class="flex items-center gap-2 text-brand-primary">
-                        <Phone class="w-4 h-4 flex-shrink-0" />
-                        <!-- Filled with the decoded phone number by Layout (anti-spam) -->
-                        <a href="#" class="tel-field font-semibold text-brand-primary"></a>
-                    </span>
+                </div>
+
+                <!-- A question by message, with the trip filled in, or a call -->
+                <div data-testid="trip-question" class="text-base">
+                    <MessageMenu :message="tripMessage"
+                        button-class="inline-flex items-center gap-1.5 min-h-[44px] font-semibold text-brand-primary underline underline-offset-4 hover:no-underline rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
+                        <MessageCircle class="w-5 h-5 shrink-0" aria-hidden="true" />
+                        {{ $t('socials.trip_question') }}
+                    </MessageMenu>
                 </div>
 
                 <!-- How a request works -->

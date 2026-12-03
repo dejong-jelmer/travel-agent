@@ -918,8 +918,7 @@
         "title": "More human.",
         "sub_title": "Because we travel",
         "tagline": "Train journeys for curious people who want to discover what makes a place special.",
-        "cta": "View the trips",
-        "cta_secondary": "Plan a conversation"
+        "cta": "View the trips"
     },
     "footer": {
         "contact": "Contact",
@@ -1063,7 +1062,9 @@
         ],
         "meet": "Tell me what you are curious about. Then we'll look together at which journey suits you.",
         "meet_cta": "Plan a call",
-        "meet_cta_secondary": "View the journeys"
+        "meet_cta_secondary": "View the journeys",
+        "follow_instagram": "Follow me on Instagram",
+        "linkedin": "My LinkedIn profile"
     },
     "contact": {
         "hero_tagline": "Curious about a route? Or just a question? I'd love to hear from you."
@@ -1961,5 +1962,21 @@
                 "interest": "{count} waiting for a free place | {count} waiting for a free place"
             }
         }
+    },
+    "socials": {
+        "list_label": "Omdat We Reizen on social media",
+        "whatsapp_label": "Send me a message on WhatsApp",
+        "instagram_label": "Follow Omdat We Reizen on Instagram",
+        "linkedin_label": "Follow me on LinkedIn",
+        "message_button": "Ask a question",
+        "options_heading": "Choose how to reach me",
+        "options": {
+            "whatsapp": "WhatsApp",
+            "signal": "Signal",
+            "sms": "Text message",
+            "meeting": "Schedule a call"
+        },
+        "trip_question": "Ask a question about this trip",
+        "trip_message": "Hi, I have a question about the trip {trip}."
     }
 }
