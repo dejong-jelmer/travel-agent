@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { mount } from "@vue/test-utils";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { mount, flushPromises } from "@vue/test-utils";
 
 const page = { props: {} };
 vi.mock("@inertiajs/vue3", () => ({
@@ -108,7 +108,7 @@ describe("MessageMenu", () => {
         expect(options.email.text()).toBe("Stuur een e-mail");
         // The address stays out of the page until the click, see the anti-spam links
         expect(options.email.attributes("href")).toBe("#");
-        expect(options["contact-form"].text()).toBe("Gebruik het contactformulier");
+        expect(options["contact-form"].text()).toBe("Contactformulier");
         expect(options["contact-form"].attributes("href")).toBe("#contact");
         expect(options.meeting.text()).toBe("Plan een gesprek");
         expect(options.meeting.attributes("href")).toBe("https://calendly.com/jelmer-omdatwereizen/new-meeting?a1=Hoi%20Jelmer");
@@ -138,6 +138,74 @@ describe("MessageMenu", () => {
 
         page.props = {};
         expect(Object.keys(await openMenu(mountMenu()))).toEqual(["email", "contact-form", "meeting"]);
+    });
+
+    describe("the address below the e-mail option", () => {
+        // The anti-spam forms of AntiSpamEmailService: "domain!tld!local" reversed as hex, and spans with a decoy
+        const link = [..."omdatwereizen!nl!info"].reverse().map((c) => c.charCodeAt(0).toString(16)).join("");
+        const display = '<span class="txt">info</span><span class="data">&#64;</span><span class="info">omdatwereizen</span>'
+            + '<span class="text" aria-hidden="true">-info</span><span class="content">&#46;nl</span>';
+
+        const openWithAddress = async () => {
+            page.props.contact = { mail: { link, display } };
+            const wrapper = mountMenu();
+            await openMenu(wrapper);
+
+            return wrapper;
+        };
+
+        afterEach(() => {
+            delete navigator.clipboard;
+            vi.useRealTimers();
+        });
+
+        it("shows the address in its anti-spam form, with the decoy hidden, and leaves it out without one", async () => {
+            const address = (await openWithAddress()).get('[data-testid="message-email-address"]');
+
+            expect(address.attributes("aria-label")).toBe("Kopieer het e-mailadres");
+            const shown = address.get("span.break-all");
+            expect(shown.findAll("span")).toHaveLength(5);
+            expect(shown.classes()).toContain("[&>span:nth-child(4)]:hidden");
+
+            page.props.contact = {};
+            const withoutAddress = mountMenu();
+            await openMenu(withoutAddress);
+            expect(withoutAddress.find('[data-testid="message-email-address"]').exists()).toBe(false);
+        });
+
+        it("copies the decoded address on a click and says so for a moment", async () => {
+            vi.useFakeTimers();
+            const writeText = vi.fn().mockResolvedValue();
+            Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+            const wrapper = await openWithAddress();
+            const address = wrapper.get('[data-testid="message-email-address"]');
+
+            await address.trigger("click");
+            await flushPromises();
+
+            expect(writeText).toHaveBeenCalledWith("info@omdatwereizen.nl");
+            // The confirmation takes the place of the address for a moment
+            expect(address.text()).toBe("Gekopieerd");
+            expect(wrapper.get('[aria-live="polite"]').text()).toBe("Gekopieerd");
+
+            vi.advanceTimersByTime(2000);
+            await flushPromises();
+            expect(address.text()).not.toContain("Gekopieerd");
+            expect(address.text()).toContain("omdatwereizen");
+        });
+
+        it("falls back to the copy command where the Clipboard API is missing, as on http", async () => {
+            Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true });
+            document.execCommand = vi.fn().mockReturnValue(true);
+            const wrapper = await openWithAddress();
+
+            await wrapper.get('[data-testid="message-email-address"]').trigger("click");
+            await flushPromises();
+
+            expect(document.execCommand).toHaveBeenCalledWith("copy");
+            expect(wrapper.get('[data-testid="message-email-address"]').text()).toContain("Gekopieerd");
+            expect(document.querySelector("textarea")).toBeNull();
+        });
     });
 
     it("leads the contact form option to the url it is given, such as one that fills in the trip", async () => {

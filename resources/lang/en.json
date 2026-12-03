@@ -1971,9 +1971,11 @@
             "signal": "Signal",
             "sms": "Text message",
             "email": "Send an e-mail",
-            "contact_form": "Use the contact form",
+            "contact_form": "Contact form",
             "meeting": "Schedule a call"
         },
+        "copy_email": "Copy the e-mail address",
+        "email_copied": "Copied",
         "trip_question": "Ask a question about this trip",
         "trip_message": "I have a question about {trip}:",
         "departure_message": "I have a question about {trip}, {period}:",

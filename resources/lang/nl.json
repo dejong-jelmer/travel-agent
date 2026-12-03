@@ -1968,9 +1968,11 @@
             "signal": "Signal",
             "sms": "Sms",
             "email": "Stuur een e-mail",
-            "contact_form": "Gebruik het contactformulier",
+            "contact_form": "Contactformulier",
             "meeting": "Plan een gesprek"
         },
+        "copy_email": "Kopieer het e-mailadres",
+        "email_copied": "Gekopieerd",
         "trip_question": "Stel een vraag over deze reis",
         "trip_message": "Ik heb een vraag over {trip}:",
         "departure_message": "Ik heb een vraag over {trip}, {period}:",

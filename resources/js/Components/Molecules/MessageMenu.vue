@@ -1,9 +1,9 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Link, usePage } from '@inertiajs/vue3'
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue'
-import { AtSign, CalendarDays, MessageSquareText, NotebookPen } from '@lucide/vue'
+import { AtSign, CalendarDays, Check, Copy, MessageSquareText, NotebookPen } from '@lucide/vue'
 import { useSocials } from '@/Composables/useSocials.js'
 import { decodeEmail } from '@/Composables/useAntiSpamLinks.js'
 import WhatsAppIcon from '@/Icons/WhatsAppIcon.vue'
@@ -38,7 +38,10 @@ const props = defineProps({
 
 const { t } = useI18n()
 const { signal, whatsAppUrl, smsUrl } = useSocials()
-const encodedEmail = usePage()?.props?.contact?.mail?.link ?? null
+const contactMail = usePage()?.props?.contact?.mail ?? {}
+const encodedEmail = contactMail.link ?? null
+// The address for display, as HTML spans that keep it from harvesters (AntiSpamEmailService::forDisplay())
+const emailDisplay = contactMail.display ?? null
 
 const options = computed(() => [
     { key: 'whatsapp', label: t('socials.options.whatsapp'), href: whatsAppUrl(props.message), icon: WhatsAppIcon, newTab: true },
@@ -54,6 +57,38 @@ function sendEmail(close) {
 
     window.location.href = props.message ? `mailto:${email}?body=${encodeURIComponent(props.message)}` : `mailto:${email}`
 }
+
+// Puts the decoded address on the clipboard, for a visitor whose mailto links do nothing. The Clipboard API only
+// exists on https; elsewhere (the local http site) the copy command on a hidden field does the same.
+const copied = ref(false)
+let copiedTimer = null
+
+async function copyEmail() {
+    const email = encodedEmail && decodeEmail(encodedEmail)
+    if (!email) return
+
+    try {
+        if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(email)
+        } else {
+            const field = Object.assign(document.createElement('textarea'), { value: email, readOnly: true })
+            field.style.cssText = 'position:fixed;opacity:0'
+            document.body.append(field)
+            field.select()
+            const done = document.execCommand('copy')
+            field.remove()
+            if (!done) return
+        }
+    } catch {
+        return
+    }
+
+    copied.value = true
+    clearTimeout(copiedTimer)
+    copiedTimer = setTimeout(() => { copied.value = false }, 2000)
+}
+
+onBeforeUnmount(() => clearTimeout(copiedTimer))
 
 const alignClass = { left: 'left-0 w-64', right: 'right-0 w-64', stretch: 'inset-x-0' }[props.align]
 
@@ -95,6 +130,24 @@ const groupClass = 'mt-1 pt-1 border-t border-brand-primary/10'
                             <AtSign :class="iconClass" aria-hidden="true" />
                             {{ t('socials.options.email') }}
                         </a>
+                        <!-- The address for where a mailto link does nothing: a click copies it. Shown in its anti-spam
+                             form, with the decoy fourth span hidden as in the other e-mail links (app.css). Laid out as an
+                             option, so the address lines up with the text above it. -->
+                        <button v-if="emailDisplay" type="button" data-testid="message-email-address"
+                            :aria-label="t('socials.copy_email')"
+                            class="-mt-2 mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-1 text-left text-xs text-brand-light hover:text-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-primary"
+                            @click="copyEmail">
+                            <!-- The copy icon in the icon column, below the @, so the address has all the width beside it -->
+                            <span class="flex w-5 shrink-0 justify-center" aria-hidden="true">
+                                <Check v-if="copied" class="h-3.5 w-3.5 text-brand-primary" />
+                                <Copy v-else class="h-3.5 w-3.5" />
+                            </span>
+                            <!-- While copied the confirmation takes the place of the address, so the line keeps its width -->
+                            <span v-if="copied" class="font-medium text-brand-primary" aria-hidden="true">{{ t('socials.email_copied') }}</span>
+                            <span v-else class="break-all [&>span:nth-child(4)]:hidden" v-html="emailDisplay"></span>
+                        </button>
+                        <!-- Read out once the address is copied -->
+                        <span class="sr-only" aria-live="polite">{{ copied ? t('socials.email_copied') : '' }}</span>
                     </li>
                     <li>
                         <a v-if="contactFormUrl.startsWith('#')" :href="contactFormUrl" data-testid="message-contact-form"
