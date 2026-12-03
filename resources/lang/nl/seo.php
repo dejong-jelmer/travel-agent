@@ -2,7 +2,7 @@
 
 return [
     // alt text of the default Open Graph image (config seo.default_og_image)
-    'og_image_alt' => 'Zonovergoten perron onder een historische stationsoverkapping met klok en vertrekborden',
+    'og_image_alt' => 'Zonsopkomst op perron onder een historische stationsoverkapping',
 
     // description of the organization in the TravelAgency schema; keep it in sync with public/*/site.webmanifest
     'organization_description' => 'Treinreizen door Europa voor ontdekkers. Persoonlijk, doordacht, zorgeloos.',
