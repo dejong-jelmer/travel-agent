@@ -1,8 +1,10 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
-import { ChevronRight, ChevronDown, Building2, House, MessageCircle, Route, Users } from '@lucide/vue';
+import { ChevronRight, ChevronDown, MessageCircle, Route, Users } from '@lucide/vue';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
 import { useI18n } from 'vue-i18n'
+import HistoricTown from '@/Icons/HistoricTownIcon.vue';
+import HistoricCity from '@/Icons/HistoricCityIcon.vue';
 
 const props = defineProps({
     trip: {
@@ -181,8 +183,8 @@ const hasKeyFacts = computed(() => props.trip.key_facts?.length > 0)
 // individual trip, see Trip::formatDisplay()), then the type. The format comes first, as on the trip card. The icons are keyed by the enum values of TripType and
 // TripFormat; a value missing here is shown without an icon.
 const TRAIT_ICONS = {
-    city_trip: Building2,
-    single_base: House,
+    city_trip: HistoricCity,
+    single_base: HistoricTown,
     tour: Route,
     group: Users,
 }
