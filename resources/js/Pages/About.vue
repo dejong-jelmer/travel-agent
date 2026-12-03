@@ -5,8 +5,10 @@ import heroImage from '@/../images/about.webp'
 import heroImage960 from '@/../images/about-960.webp'
 import heroImage1440 from '@/../images/about-1440.webp'
 import meImage from '@/../images/me.webp'
+import { useSocials } from '@/Composables/useSocials.js'
 
 const { t, tm } = useI18n()
+const { instagram, linkedin } = useSocials()
 
 // The hero in the shape of an uploaded image with its variants, so PageHero renders it with a srcset
 const hero = {
@@ -80,6 +82,19 @@ const missionStatement = tm('about.promise_statement')
                             <p v-for="(paragraph, i) in myStory" :key="i"
                                 class="text-sm laptop:text-base text-brand-text leading-relaxed">
                                 {{ paragraph }}
+                            </p>
+                            <!-- Where to follow me -->
+                            <p v-if="instagram || linkedin" class="flex flex-wrap items-center gap-x-6 text-sm laptop:text-base">
+                                <a v-if="instagram" :href="instagram" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-2 min-h-[44px] font-semibold text-brand-primary underline-offset-4 hover:underline rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
+                                    <InstagramIcon class="w-5 h-5 shrink-0" />
+                                    {{ t('about.follow_instagram') }}
+                                </a>
+                                <a v-if="linkedin" :href="linkedin" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-2 min-h-[44px] font-semibold text-brand-primary underline-offset-4 hover:underline rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
+                                    <LinkedInIcon class="w-5 h-5 shrink-0" />
+                                    {{ t('about.linkedin') }}
+                                </a>
                             </p>
                         </div>
                     </div>

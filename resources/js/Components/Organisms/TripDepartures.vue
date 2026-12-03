@@ -1,8 +1,9 @@
 <script setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { ArrowRight, CalendarDays, ShieldCheck } from '@lucide/vue';
+import { ArrowRight, CalendarDays, MessageCircle, ShieldCheck } from '@lucide/vue';
 import { formatCents } from '@/Support/money.js';
+import MessageMenu from '@/Components/Molecules/MessageMenu.vue';
 
 // The departures of a group trip a visitor can request a place on, each with its dates, price and how certain it is.
 const props = defineProps({
@@ -12,6 +13,8 @@ const props = defineProps({
     departures: { type: Array, default: () => [] },
     // Shape: { total, items: { [setting key]: cents } }, what a booking pays once on top of the price per person
     fees: { type: Object, default: () => ({ total: 0, items: {} }) },
+    // Filled in in the message of a question about a departure, with its period
+    tripName: { type: String, default: null },
 });
 
 // The departure a visitor asks a place on; for a full one that is interest in a place that comes free
@@ -27,6 +30,33 @@ const day = (value, options) => new Intl.DateTimeFormat(locale.value, options).f
 const period = (departure) => `${day(departure.departs_on, { weekday: 'short', day: 'numeric', month: 'long' })} – ${day(departure.returns_on, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}`;
 const longDate = (value) => day(value, { day: 'numeric', month: 'long', year: 'numeric' });
 const money = (cents) => formatCents(cents, locale.value).replace(/,00$/, '');
+
+// "9–11 april 2027", "30 april – 2 mei 2027" or "30 december 2026 – 2 januari 2027": the period in one short go
+function shortPeriod({ departs_on: start, returns_on: end }) {
+    const [from, to] = [toDate(start), toDate(end)];
+    if (start === end) return longDate(start);
+    if (from.getFullYear() !== to.getFullYear()) return `${longDate(start)} – ${longDate(end)}`;
+    if (from.getMonth() !== to.getMonth()) return `${day(start, { day: 'numeric', month: 'long' })} – ${longDate(end)}`;
+
+    return `${from.getDate()}–${longDate(end)}`;
+}
+
+// The start of a question about a departure, for the visitor to finish: the trip and the period, with what is
+// uncertain or scarce about it. One sentence, ending on a colon and a space so the visitor types on from there. The
+// space is added here: vue-i18n trims it off a plural form.
+function departureMessage(departure) {
+    if (!props.tripName) return null;
+
+    const values = { trip: props.tripName, period: shortPeriod(departure) };
+    if (!departure.is_guaranteed) {
+        return `${t('socials.departure_message_minimum', { ...values, min: departure.min_participants })} `;
+    }
+    if (departure.availability === 'few_seats') {
+        return `${t('socials.departure_message_seats', { ...values, count: departure.seats_left }, departure.seats_left)} `;
+    }
+
+    return `${t('socials.departure_message', values)} `;
+}
 
 // The date tile: "vr – zo", "5–7", and the month with the year in full ("februari 2027") and short ("feb 2027").
 // A departure across months names both months short; across years both years too.
@@ -116,8 +146,10 @@ const feeItems = computed(() => Object.entries(props.fees.items ?? {})
                         </span>
                     </p>
 
-                    <!-- How certain the departure is: guaranteed, or from how many participants and by when -->
-                    <div class="col-span-2 row-start-2 space-y-1.5 [@container(min-width:40rem)]:col-span-1 [@container(min-width:40rem)]:col-start-2 [@container(min-width:40rem)]:self-start">
+                    <!-- How certain the departure is: guaranteed, or from how many participants and by when. In a wide row
+                         its last line shares a baseline with the question beside it, which keeps this block at the top
+                         of its row. -->
+                    <div class="col-span-2 row-start-2 space-y-1.5 [@container(min-width:40rem)]:col-span-1 [@container(min-width:40rem)]:col-start-2 [@container(min-width:40rem)]:[align-self:last_baseline]">
                         <p v-if="departure.is_guaranteed" data-testid="guaranteed"
                             class="inline-flex items-center gap-1.5 rounded-full bg-[#e6f0dc] px-3 py-1 text-sm font-medium text-[#36581f]">
                             <ShieldCheck class="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -138,7 +170,9 @@ const feeItems = computed(() => Object.entries(props.fees.items ?? {})
                         </p>
                     </div>
 
-                    <div :class="{ 'border-t border-brand-earth/60 pt-[14px] [@container(min-width:40rem)]:border-t-0 [@container(min-width:40rem)]:pt-0': departure.availability !== 'full' }"
+                    <!-- A wide row places the request button and the question in the grid itself (contents): the button
+                         beside the price, the question beside the last line of the status -->
+                    <div :class="{ 'border-t border-brand-earth/60 pt-[14px] [@container(min-width:40rem)]:contents': departure.availability !== 'full' }"
                         class="col-span-2 row-start-3 [@container(min-width:40rem)]:col-span-1 [@container(min-width:40rem)]:col-start-3 [@container(min-width:40rem)]:row-start-1 [@container(min-width:40rem)]:row-span-2 [@container(min-width:40rem)]:self-center">
                         <div v-if="departure.availability === 'full'"
                             class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 [@container(min-width:40rem)]:flex-col [@container(min-width:40rem)]:items-end [@container(min-width:40rem)]:text-right">
@@ -153,7 +187,7 @@ const feeItems = computed(() => Object.entries(props.fees.items ?? {})
                         </div>
                         <!-- Styled as the "Bekijk reis" link of the trip cards (TripCard.vue) -->
                         <button v-else type="button" data-testid="request"
-                            class="group flex min-h-12 w-full items-center justify-between gap-3 whitespace-nowrap rounded-full text-base font-semibold text-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary [@container(min-width:40rem)]:w-auto"
+                            class="group flex min-h-12 w-full items-center justify-between gap-3 whitespace-nowrap rounded-full text-base font-semibold text-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary [@container(min-width:40rem)]:col-start-3 [@container(min-width:40rem)]:row-start-1 [@container(min-width:40rem)]:w-auto [@container(min-width:40rem)]:self-end"
                             @click="$emit('request', departure)">
                             {{ $t('trip_show.departures.cta') }}
                             <!-- Moves a little to the right while hovering, unless the visitor prefers reduced motion -->
@@ -162,6 +196,15 @@ const feeItems = computed(() => Object.entries(props.fees.items ?? {})
                                 <ArrowRight class="h-4 w-4" />
                             </span>
                         </button>
+                        <!-- A question about this departure: small below the button, in a wide row on the baseline of the
+                             last line of the status -->
+                        <MessageMenu v-if="departure.availability !== 'full'" :message="departureMessage(departure)"
+                            :reference="`departure-${departure.id}`" align="right" :data-testid="`departure-question-${departure.id}`"
+                            class="mt-1 text-left [@container(min-width:40rem)]:col-start-3 [@container(min-width:40rem)]:row-start-2 [@container(min-width:40rem)]:mt-0 [@container(min-width:40rem)]:[align-self:last_baseline]"
+                            button-class="inline-flex items-center gap-1.5 rounded-sm text-sm text-brand-light underline-offset-2 hover:text-brand-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
+                            <MessageCircle class="h-4 w-4 shrink-0" aria-hidden="true" />
+                            {{ $t('socials.message_button') }}
+                        </MessageMenu>
                     </div>
                 </li>
             </ul>

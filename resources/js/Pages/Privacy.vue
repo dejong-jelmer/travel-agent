@@ -56,12 +56,13 @@ const specialRequestsRetentionLabel = computed(() =>
                             <!-- Introduction -->
                             <div class="mb-8">
                                 <p class="text-brand-text/80 leading-relaxed">
-                                    Bij het boeken van een reis, het plannen van een gesprek of inschrijven voor de
-                                    nieuwsbrief verzamelt Omdat We Reizen persoonsgegevens. Met deze gegevens wordt
-                                    zorgvuldig omgegaan. Voor gegevensverwerking en -opslag gebruikt Omdat We Reizen
-                                    diensten die voldoen aan de AVG en waarmee een verwerkersovereenkomst (DPA) is
-                                    gesloten. De enige uitzondering is Google Meet, dat voor videogesprekken wordt
-                                    gebruikt (zie punt 3). In deze privacyverklaring lees je welke gegevens worden
+                                    Bij het boeken van een reis, het plannen van een gesprek, het sturen van een bericht
+                                    of inschrijven voor de nieuwsbrief verzamelt Omdat We Reizen persoonsgegevens. Met
+                                    deze gegevens wordt zorgvuldig omgegaan. Voor gegevensverwerking en -opslag gebruikt
+                                    Omdat We Reizen diensten die voldoen aan de AVG en waarmee een verwerkersovereenkomst
+                                    (DPA) is gesloten. De uitzonderingen zijn Google Meet, dat voor videogesprekken wordt
+                                    gebruikt, en de berichtendienst die je zelf kiest als je een bericht stuurt via
+                                    WhatsApp, Signal of sms (zie punt 3). In deze privacyverklaring lees je welke gegevens worden
                                     verzameld, waarom, hoe daarmee wordt omgegaan en wat jouw rechten zijn.
                                 </p>
                             </div>
@@ -176,8 +177,9 @@ const specialRequestsRetentionLabel = computed(() =>
                                 <!-- Subsection E -->
                                 <div class="mb-6">
                                     <h3 class="text-xl font-semibold text-brand-text mb-3">E. Een gesprek plannen</h3>
-                                    <p class="text-brand-text/80 mb-3">Wanneer je via 'Plan een gesprek' een
-                                        kennismakingsgesprek inplant, verwerkt Omdat We Reizen via Calendly:</p>
+                                    <p class="text-brand-text/80 mb-3">Wanneer je via 'Plan een gesprek' (onder 'Stel
+                                        een vraag') een kennismakingsgesprek inplant, verwerkt Omdat We Reizen via
+                                        Calendly:</p>
                                     <ul class="list-disc pl-6 mb-4 text-brand-text/80 space-y-1">
                                         <li>Naam</li>
                                         <li>E-mailadres</li>
@@ -195,6 +197,55 @@ const specialRequestsRetentionLabel = computed(() =>
                                             plannen en te voeren.</p>
                                         <p class="text-sm text-brand-text/80"><strong>Grondslag:</strong>
                                             gerechtvaardigd belang (opvolging van een vrijwillig ingepland gesprek).</p>
+                                    </div>
+                                </div>
+
+                                <!-- Subsection F -->
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-semibold text-brand-text mb-3">F. Een bericht sturen via
+                                        WhatsApp, Signal of sms</h3>
+                                    <p class="text-brand-text/80 mb-3">Wanneer je via 'Stel een vraag' kiest voor
+                                        WhatsApp, Signal of sms, opent die app op je eigen apparaat. Stuur je een bericht,
+                                        dan ontvangt Omdat We Reizen:</p>
+                                    <ul class="list-disc pl-6 mb-4 text-brand-text/80 space-y-1">
+                                        <li>Telefoonnummer</li>
+                                        <li>Naam en profielfoto, voor zover je die in de app hebt ingesteld</li>
+                                        <li>Berichtinhoud, met datum en tijd</li>
+                                    </ul>
+                                    <p class="text-brand-text/80 mb-3">Bij WhatsApp en sms staat de naam van de reis al
+                                        in je bericht als je vanaf een reispagina begint; je kunt die tekst aanpassen of
+                                        weghalen voordat je verstuurt. De website zelf slaat niets op van je keuze of je
+                                        bericht. Welke gegevens de app of je telecomaanbieder verwerkt, lees je onder
+                                        punt 3. Wil je dat liever niet, gebruik dan het contactformulier of e-mail.</p>
+                                    <div class="bg-brand-secondary p-3 rounded">
+                                        <p class="text-sm text-brand-text/80"><strong>Doel:</strong> om je vraag te
+                                            kunnen beantwoorden.</p>
+                                        <p class="text-sm text-brand-text/80"><strong>Grondslag:</strong>
+                                            gerechtvaardigd belang (klantcontact).</p>
+                                    </div>
+                                </div>
+
+                                <!-- Subsection G -->
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-semibold text-brand-text mb-3">G. Bezoekersstatistieken</h3>
+                                    <p class="text-brand-text/80 mb-3">Om te zien hoe de website wordt gebruikt, telt
+                                        Omdat We Reizen bezoeken met Umami. Umami draait op de eigen server van Omdat We
+                                        Reizen; er gaan geen gegevens naar andere partijen. Bij
+                                        een bezoek worden vastgelegd:</p>
+                                    <ul class="list-disc pl-6 mb-4 text-brand-text/80 space-y-1">
+                                        <li>De bezochte pagina's en de pagina waar je vandaan kwam</li>
+                                        <li>Browser, besturingssysteem, type apparaat, schermgrootte en taal</li>
+                                        <li>Het land van waaruit je de site bezoekt</li>
+                                    </ul>
+                                    <p class="text-brand-text/80 mb-3">Umami plaatst geen cookies en slaat je IP-adres
+                                        niet op. Het IP-adres wordt alleen gebruikt om het land te bepalen en om bezoeken
+                                        te tellen met een anonieme code, die regelmatig wordt vernieuwd. Zo zijn de
+                                        statistieken niet tot jou als persoon te herleiden.</p>
+                                    <div class="bg-brand-secondary p-3 rounded">
+                                        <p class="text-sm text-brand-text/80"><strong>Doel:</strong> om de website te
+                                            verbeteren.</p>
+                                        <p class="text-sm text-brand-text/80"><strong>Grondslag:</strong>
+                                            gerechtvaardigd belang (inzicht in het gebruik van de website).</p>
                                     </div>
                                 </div>
                             </section>
@@ -233,10 +284,14 @@ const specialRequestsRetentionLabel = computed(() =>
                                     <li>
                                         <strong>Planningsdienst</strong> - voor het inplannen van gesprekken.
                                     </li>
+                                    <li>
+                                        <strong>Berichtendiensten</strong> - WhatsApp, Signal of je telecomaanbieder,
+                                        alleen als je zelf kiest om op die manier een bericht te sturen.
+                                    </li>
                                 </ul>
 
                                 <p class="text-brand-text/80 leading-relaxed mb-4">
-                                    Reisdienstverleners en STO Garant verwerken je gegevens onder eigen verantwoordelijkheid. Met de partijen
+                                    Reisdienstverleners, STO Garant en de berichtendiensten verwerken je gegevens onder eigen verantwoordelijkheid. Met de partijen
                                     in onderstaand overzicht heeft Omdat We Reizen een verwerkersovereenkomst (DPA) gesloten.
                                 </p>
 
@@ -255,7 +310,7 @@ const specialRequestsRetentionLabel = computed(() =>
                                             <tr class="bg-brand-secondary/50 hover:bg-brand-secondary">
                                                 <td class="px-4 py-3 font-medium">Hetzner Online GmbH</td>
                                                 <td class="px-4 py-3">Duitsland</td>
-                                                <td class="px-4 py-3">Hosting website en boekingsomgeving</td>
+                                                <td class="px-4 py-3">Hosting website, boekingsomgeving en bezoekersstatistieken</td>
                                                 <td class="px-4 py-3">
                                                     <a href="https://hetzner.com/legal/privacy-policy" target="_blank"
                                                         rel="noopener noreferrer"
@@ -331,6 +386,41 @@ const specialRequestsRetentionLabel = computed(() =>
                                             van Google</a>.
                                     </p>
                                 </div>
+
+                                <!-- Messaging services: no processors either, so not in the overview above -->
+                                <div class="mt-4 bg-brand-secondary/50 p-4 rounded-lg">
+                                    <p class="font-medium text-brand-text mb-2">Berichten via WhatsApp, Signal of sms</p>
+                                    <p class="text-brand-text/80 leading-relaxed">
+                                        Stuur je een bericht via WhatsApp, Signal of sms, dan gebruik je een dienst die je
+                                        zelf kiest. Omdat We Reizen heeft met deze diensten geen
+                                        verwerkersovereenkomst. Zij verwerken je gegevens onder eigen
+                                        verantwoordelijkheid:
+                                    </p>
+                                    <ul class="list-disc pl-6 mt-2 text-brand-text/80 space-y-1">
+                                        <li>
+                                            <strong>WhatsApp</strong> (WhatsApp Ireland Ltd., onderdeel van Meta) -
+                                            berichten zijn end-to-end versleuteld; WhatsApp verwerkt wel gegevens over
+                                            het gebruik, zoals wie met wie contact heeft. Zie het
+                                            <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="text-blue-500 hover:text-blue-800 visited:text-pink-900 underline">privacybeleid
+                                                van WhatsApp</a>.
+                                        </li>
+                                        <li>
+                                            <strong>Signal</strong> (Signal Technology Foundation, Verenigde Staten) -
+                                            berichten zijn end-to-end versleuteld en Signal bewaart zo min mogelijk
+                                            gegevens. Zie het
+                                            <a href="https://signal.org/legal/#privacy-policy" target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="text-blue-500 hover:text-blue-800 visited:text-pink-900 underline">privacybeleid
+                                                van Signal</a>.
+                                        </li>
+                                        <li>
+                                            <strong>Sms</strong> - een sms gaat via je eigen telecomaanbieder en die van
+                                            Omdat We Reizen, en is niet end-to-end versleuteld.
+                                        </li>
+                                    </ul>
+                                </div>
                             </section>
 
                             <!-- Section 4 -->
@@ -371,6 +461,12 @@ const specialRequestsRetentionLabel = computed(() =>
                                         <p class="font-medium text-brand-text">Geplande gesprekken:</p>
                                         <p class="text-brand-text/80">max. {{ tripRequestsRetentionYears }} jaar na het
                                             gesprek</p>
+                                    </div>
+                                    <div class="bg-brand-secondary/50 p-4 rounded-lg">
+                                        <p class="font-medium text-brand-text">Berichten via WhatsApp, Signal of sms:</p>
+                                        <p class="text-brand-text/80">max. {{ tripRequestsRetentionYears }} jaar na
+                                            afhandeling; daarna verwijdert Omdat We Reizen het gesprek en je contactgegevens
+                                            van de telefoon</p>
                                     </div>
                                 </div>
                             </section>
@@ -471,16 +567,23 @@ const specialRequestsRetentionLabel = computed(() =>
                                         <li class="mt-2">
                                             Omdat We Reizen gebruikt <strong>geen</strong> analytische cookies en/of
                                             tracking cookies
-                                            van derden.
+                                            van derden. De bezoekersstatistieken (zie punt 2G) werken zonder cookies.
                                         </li>
                                         <li class="mt-2">
-                                            Klik je op 'Plan een gesprek', dan opent de agenda van Calendly. Pas dan
+                                            Kies je onder 'Stel een vraag' voor 'Plan een gesprek', dan opent de agenda
+                                            van Calendly. Pas dan
                                             plaatst Calendly zijn eigen cookies. Voor cookies die niet noodzakelijk zijn
                                             vraagt Calendly zelf om je toestemming. Lees meer in de
                                             <a href="https://calendly.com/legal/privacy-notice" target="_blank"
                                                 rel="noopener noreferrer"
                                                 class="text-blue-500 hover:text-blue-800 visited:text-pink-900 underline">privacyverklaring
                                                 van Calendly</a>.
+                                        </li>
+                                        <li class="mt-2">
+                                            De links naar WhatsApp, Signal, Instagram en LinkedIn zijn gewone links: de
+                                            website laadt niets van deze diensten en plaatst geen cookies voor hen. Pas
+                                            als je erop klikt, kom je bij die dienst en gelden zijn eigen privacy- en
+                                            cookiebeleid.
                                         </li>
                                     </ul>
                                 </div>

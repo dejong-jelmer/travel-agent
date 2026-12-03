@@ -219,7 +219,7 @@
             "success": "Thank you! Your message has been sent successfully.",
             "privacy": "Your data will only be used to respond to your message. Read more in the {link}.",
             "privacy_link": "privacy policy",
-            "trip_inquiry_prefix": "I'm interested in the trip: {trip}.",
+            "trip_inquiry_prefix": "I'm interested in the trip {trip}:",
             "trip_inquiry_period": "My preferred period is {period}."
         },
         "trip": {
@@ -918,8 +918,7 @@
         "title": "More human.",
         "sub_title": "Because we travel",
         "tagline": "Train journeys for curious people who want to discover what makes a place special.",
-        "cta": "View the trips",
-        "cta_secondary": "Plan a conversation"
+        "cta": "View the trips"
     },
     "footer": {
         "contact": "Contact",
@@ -1063,7 +1062,9 @@
         ],
         "meet": "Tell me what you are curious about. Then we'll look together at which journey suits you.",
         "meet_cta": "Plan a call",
-        "meet_cta_secondary": "View the journeys"
+        "meet_cta_secondary": "View the journeys",
+        "follow_instagram": "Follow me on Instagram",
+        "linkedin": "My LinkedIn profile"
     },
     "contact": {
         "hero_tagline": "Curious about a route? Or just a question? I'd love to hear from you."
@@ -1094,7 +1095,6 @@
         "eyebrow": "How it works",
         "heading": "On your way in three steps",
         "cta": "View the trips",
-        "cta_secondary": "Plan a conversation",
         "steps": {
             "choose": {
                 "title": "Choose your trip",
@@ -1191,9 +1191,6 @@
             "cta_send_message": "Send a message",
             "preferred_period_label": "Preferred period (optional)",
             "preferred_period_placeholder": "E.g. September 2026",
-            "direct_contact_label": "Or reach out directly:",
-            "direct_contact_form": "Or ask a question about this trip",
-            "send_email": "Send an email",
             "explanation_group": "Choose a departure date and make a request. I will contact you afterwards.",
             "expected_group": "Departure dates to follow",
             "prices_group_1": "The price is per person and belongs to the departure. Each booking pays booking costs and the contributions to the guarantee and emergency funds on top.",
@@ -1961,5 +1958,28 @@
                 "interest": "{count} waiting for a free place | {count} waiting for a free place"
             }
         }
+    },
+    "socials": {
+        "list_label": "Omdat We Reizen on social media",
+        "whatsapp_label": "Send me a message on WhatsApp",
+        "instagram_label": "Follow Omdat We Reizen on Instagram",
+        "linkedin_label": "Follow me on LinkedIn",
+        "message_button": "Ask a question",
+        "options_heading": "Choose how to reach me",
+        "options": {
+            "whatsapp": "WhatsApp",
+            "signal": "Signal",
+            "sms": "Text message",
+            "email": "Send an e-mail",
+            "contact_form": "Contact form",
+            "meeting": "Schedule a call"
+        },
+        "copy_email": "Copy the e-mail address",
+        "email_copied": "Copied",
+        "trip_question": "Ask a question about this trip",
+        "trip_message": "I have a question about {trip}:",
+        "departure_message": "I have a question about {trip}, {period}:",
+        "departure_message_minimum": "I have a question about {trip}, {period} (goes ahead from {min} participants):",
+        "departure_message_seats": "I have a question about {trip}, {period} ({count} place left): | I have a question about {trip}, {period} ({count} places left):"
     }
 }

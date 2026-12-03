@@ -3,6 +3,8 @@
 import { useI18n } from 'vue-i18n';
 import portrait480 from '@/../images/me-480.webp';
 import portrait960 from '@/../images/me-960.webp';
+import { MessageCircle } from '@lucide/vue';
+import MessageMenu from '@/Components/Molecules/MessageMenu.vue';
 
 const { t } = useI18n();
 
@@ -57,9 +59,17 @@ const portrait = {
                             <span class="font-semibold text-brand-text">{{ t('about.founder.name') }}</span>
                             <span class="text-brand-light"> · {{ t('about_trust.founder_role') }}</span>
                         </p>
-                        <DefaultLink :href="route('about')" class="inline-block mt-6">
-                            {{ t('about_trust.about_link') }} →
-                        </DefaultLink>
+                        <!-- The link to my story, with a quiet way to send me a message next to it -->
+                        <div class="mt-6 flex flex-wrap items-center justify-center tablet:justify-start gap-x-5 gap-y-3">
+                            <DefaultLink :href="route('about')" class="inline-block">
+                                {{ t('about_trust.about_link') }} →
+                            </DefaultLink>
+                            <MessageMenu
+                                button-class="inline-flex items-center gap-1.5 rounded-full border border-brand-primary/25 px-3 py-1 text-sm text-brand-light hover:text-brand-primary hover:border-brand-primary/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
+                                <MessageCircle class="w-4 h-4 shrink-0" aria-hidden="true" />
+                                {{ t('socials.message_button') }}
+                            </MessageMenu>
+                        </div>
                     </div>
                 </div>
                 <!-- Next to the introduction from laptop on, so it comes into view a little later -->
