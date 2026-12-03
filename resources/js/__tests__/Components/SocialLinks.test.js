@@ -4,6 +4,7 @@ import { mount } from "@vue/test-utils";
 const page = { props: {} };
 vi.mock("@inertiajs/vue3", () => ({
     usePage: () => page,
+    Link: { props: ["href"], template: '<a :href="href"><slot /></a>' },
 }));
 
 import SocialLinks from "@/Components/Molecules/SocialLinks.vue";
@@ -11,6 +12,7 @@ import MessageMenu from "@/Components/Molecules/MessageMenu.vue";
 import MessageButton from "@/Components/Atoms/MessageButton.vue";
 import TripPlanCard from "@/Components/Organisms/TripPlanCard.vue";
 import Trust from "@/Components/Organisms/Trust.vue";
+import TripDepartures from "@/Components/Organisms/TripDepartures.vue";
 import { useSocials } from "@/Composables/useSocials.js";
 
 const SOCIALS = {
@@ -93,18 +95,23 @@ describe("SocialLinks", () => {
 describe("MessageMenu", () => {
     const mountMenu = (props = {}) => mount(MessageMenu, { props, slots: { default: "Stel een vraag" } });
 
-    it("offers WhatsApp, Signal, SMS and a call once opened, with the message filled in where the app takes one", async () => {
+    it("offers the message apps, e-mail, the contact form and a call once opened, with the message filled in where it fits", async () => {
         const wrapper = mountMenu({ message: "Hoi Jelmer" });
         expect(wrapper.find('[data-testid="message-menu"]').exists()).toBe(false);
 
         const options = await openMenu(wrapper);
 
-        expect(Object.keys(options)).toEqual(["whatsapp", "signal", "sms", "meeting"]);
+        expect(Object.keys(options)).toEqual(["whatsapp", "signal", "sms", "email", "contact-form", "meeting"]);
         expect(options.whatsapp.attributes("href")).toBe("https://wa.me/31614995867?text=Hoi%20Jelmer");
         expect(options.signal.attributes("href")).toBe(SOCIALS.signal);
         expect(options.sms.attributes("href")).toBe("sms:+31614995867?&body=Hoi%20Jelmer");
+        expect(options.email.text()).toBe("Stuur een e-mail");
+        // The address stays out of the page until the click, see the anti-spam links
+        expect(options.email.attributes("href")).toBe("#");
+        expect(options["contact-form"].text()).toBe("Gebruik het contactformulier");
+        expect(options["contact-form"].attributes("href")).toBe("#contact");
         expect(options.meeting.text()).toBe("Plan een gesprek");
-        expect(options.meeting.attributes("href")).toBe("https://calendly.com/jelmer-omdatwereizen/new-meeting");
+        expect(options.meeting.attributes("href")).toBe("https://calendly.com/jelmer-omdatwereizen/new-meeting?a1=Hoi%20Jelmer");
         expect(wrapper.get('[data-testid="message-menu"]').text()).toContain("Kies hoe je me bereikt");
     });
 
@@ -125,12 +132,18 @@ describe("MessageMenu", () => {
         expect(options.whatsapp.element.parentElement.className).toBe("");
     });
 
-    it("leaves out a message option that is not set, but always offers a call", async () => {
+    it("leaves out a message app that is not set, but always offers e-mail, the contact form and a call", async () => {
         page.props.socials.signal = null;
-        expect(Object.keys(await openMenu(mountMenu()))).toEqual(["whatsapp", "sms", "meeting"]);
+        expect(Object.keys(await openMenu(mountMenu()))).toEqual(["whatsapp", "sms", "email", "contact-form", "meeting"]);
 
         page.props = {};
-        expect(Object.keys(await openMenu(mountMenu()))).toEqual(["meeting"]);
+        expect(Object.keys(await openMenu(mountMenu()))).toEqual(["email", "contact-form", "meeting"]);
+    });
+
+    it("leads the contact form option to the url it is given, such as one that fills in the trip", async () => {
+        const options = await openMenu(mountMenu({ contactFormUrl: "?reis=verona#contact" }));
+
+        expect(options["contact-form"].attributes("href")).toBe("?reis=verona#contact");
     });
 
     it("opens above the button when asked", async () => {
@@ -200,7 +213,7 @@ describe("TripPlanCard", () => {
         const options = await openMenu(question);
         expect(options.whatsapp.attributes("href")).toBe(
             "https://wa.me/31614995867?text=" +
-                encodeURIComponent("Hoi, ik heb een vraag over de reis De Vézère-vallei & Bordeaux."),
+                encodeURIComponent("Ik heb een vraag over De Vézère-vallei & Bordeaux: "),
         );
     });
 });
@@ -218,5 +231,56 @@ describe("Trust", () => {
         expect(wrapper.get("button[aria-expanded]").text()).toContain("Stel een vraag");
         const options = await openMenu(wrapper);
         expect(options.whatsapp.attributes("href")).toBe(SOCIALS.whatsapp);
+        expect(options.meeting.attributes("href")).toBe("https://calendly.com/jelmer-omdatwereizen/new-meeting");
+    });
+});
+
+describe("TripDepartures", () => {
+    const departure = (attributes = {}) => ({
+        id: 7, departs_on: "2027-06-20", returns_on: "2027-06-26", duration_in_days: 7, price_per_person: 129500,
+        single_supplement: null, availability: "available", seats_left: null, is_guaranteed: true, min_participants: 6,
+        decision_date: null, ...attributes,
+    });
+
+    const mountList = (departures) => mount(TripDepartures, { props: { tripName: "Verona", departures } });
+
+    // The message of the question about the first departure, decoded from its WhatsApp link
+    const messageOf = async (wrapper) => {
+        const options = await openMenu(wrapper.get('[data-testid="departure-question-7"]'));
+
+        return decodeURIComponent(options.whatsapp.attributes("href").split("?text=")[1]);
+    };
+
+    it("offers a question about each departure that can be requested, and sends the departure along to Calendly", async () => {
+        const wrapper = mountList([departure(), departure({ id: 8, availability: "full" })]);
+        const question = wrapper.get('[data-testid="departure-question-7"]');
+
+        expect(question.text()).toBe("Stel een vraag");
+        expect(wrapper.find('[data-testid="departure-question-8"]').exists()).toBe(false);
+        const options = await openMenu(question);
+        const message = encodeURIComponent("Ik heb een vraag over Verona, 20–26 juni 2027: ");
+        expect(options.whatsapp.attributes("href")).toBe(`https://wa.me/31614995867?text=${message}`);
+        expect(options.meeting.attributes("href")).toBe(
+            `https://calendly.com/jelmer-omdatwereizen/new-meeting?a1=${message}&utm_content=departure-7`,
+        );
+    });
+
+    it("starts the question with what is uncertain about a departure that is not guaranteed yet", async () => {
+        expect(await messageOf(mountList([departure({ is_guaranteed: false, min_participants: 4 })])))
+            .toBe("Ik heb een vraag over Verona, 20–26 juni 2027 (gaat door vanaf 4 deelnemers): ");
+    });
+
+    it("starts the question with the seats left of a guaranteed departure that is almost full", async () => {
+        expect(await messageOf(mountList([departure({ availability: "few_seats", seats_left: 2 })])))
+            .toBe("Ik heb een vraag over Verona, 20–26 juni 2027 (nog 2 plaatsen): ");
+        expect(await messageOf(mountList([departure({ availability: "few_seats", seats_left: 1 })])))
+            .toBe("Ik heb een vraag over Verona, 20–26 juni 2027 (nog 1 plaats): ");
+    });
+
+    it("writes a period across months or years in full", async () => {
+        expect(await messageOf(mountList([departure({ departs_on: "2027-04-30", returns_on: "2027-05-02" })])))
+            .toBe("Ik heb een vraag over Verona, 30 april – 2 mei 2027: ");
+        expect(await messageOf(mountList([departure({ departs_on: "2026-12-30", returns_on: "2027-01-02" })])))
+            .toBe("Ik heb een vraag over Verona, 30 december 2026 – 2 januari 2027: ");
     });
 });

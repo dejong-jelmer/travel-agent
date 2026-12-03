@@ -219,7 +219,7 @@
             "success": "Bedankt! Je bericht is succesvol verstuurd.",
             "privacy": "Je gegevens worden uitsluitend gebruikt om je bericht te beantwoorden. Lees meer in de {link}.",
             "privacy_link": "privacyverklaring",
-            "trip_inquiry_prefix": "Ik heb interesse in de reis: {trip}.",
+            "trip_inquiry_prefix": "Ik heb interesse in de reis {trip}:",
             "trip_inquiry_period": "Mijn voorkeur gaat uit naar {period}."
         },
         "trip": {
@@ -1093,7 +1093,6 @@
         "eyebrow": "Zo gaat het",
         "heading": "In drie stappen op reis",
         "cta": "Bekijk de reizen",
-        "cta_secondary": "Plan een gesprek",
         "steps": {
             "choose": {
                 "title": "Kies je reis",
@@ -1189,9 +1188,6 @@
             "cta_send_message": "Stel een vraag",
             "preferred_period_label": "Voorkeursperiode (optioneel)",
             "preferred_period_placeholder": "Bijv. september 2026",
-            "direct_contact_label": "Of neem direct contact op:",
-            "direct_contact_form": "Of stel een vraag over deze reis",
-            "send_email": "Stuur een e-mail",
             "explanation_group": "Kies een vertrekdatum en doe een aanvraag. Ik neem daarna contact met je op.",
             "expected_group": "Vertrekdata volgen",
             "prices_group_1": "De prijs geldt per persoon en hoort bij het vertrek. Per boeking komen er boekingskosten en de bijdragen aan het garantie- en calamiteitenfonds bij.",
@@ -1971,9 +1967,14 @@
             "whatsapp": "WhatsApp",
             "signal": "Signal",
             "sms": "Sms",
+            "email": "Stuur een e-mail",
+            "contact_form": "Gebruik het contactformulier",
             "meeting": "Plan een gesprek"
         },
         "trip_question": "Stel een vraag over deze reis",
-        "trip_message": "Hoi, ik heb een vraag over de reis {trip}."
+        "trip_message": "Ik heb een vraag over {trip}:",
+        "departure_message": "Ik heb een vraag over {trip}, {period}:",
+        "departure_message_minimum": "Ik heb een vraag over {trip}, {period} (gaat door vanaf {min} deelnemers):",
+        "departure_message_seats": "Ik heb een vraag over {trip}, {period} (nog {count} plaats): | Ik heb een vraag over {trip}, {period} (nog {count} plaatsen):"
     }
 }

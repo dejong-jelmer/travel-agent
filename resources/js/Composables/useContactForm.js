@@ -11,13 +11,17 @@ export function useContactForm() {
 
     // From the page url rather than window.location, which does not exist during server-side rendering. The base only
     // makes the relative url parseable.
-    const urlParams = new URL(usePage().url, 'http://localhost').searchParams
+    const page = usePage()
+    const urlParams = new URL(page.url, 'http://localhost').searchParams
     const tripSlug = urlParams.get('reis') || ''
     const period = urlParams.get('periode') || ''
+    // The trip page links here with its own slug, so the trip on the page gives the name; any other slug stays as it is
+    const pageTrip = page.props.trip
+    const tripName = pageTrip?.slug === tripSlug ? pageTrip.name : tripSlug
 
     function buildInitialMessage() {
         if (!tripSlug) return ''
-        let msg = t('forms.contact.trip_inquiry_prefix', { trip: tripSlug })
+        let msg = t('forms.contact.trip_inquiry_prefix', { trip: tripName })
         if (period) {
             msg += ' ' + t('forms.contact.trip_inquiry_period', { period: period })
         }

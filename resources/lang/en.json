@@ -219,7 +219,7 @@
             "success": "Thank you! Your message has been sent successfully.",
             "privacy": "Your data will only be used to respond to your message. Read more in the {link}.",
             "privacy_link": "privacy policy",
-            "trip_inquiry_prefix": "I'm interested in the trip: {trip}.",
+            "trip_inquiry_prefix": "I'm interested in the trip {trip}:",
             "trip_inquiry_period": "My preferred period is {period}."
         },
         "trip": {
@@ -1095,7 +1095,6 @@
         "eyebrow": "How it works",
         "heading": "On your way in three steps",
         "cta": "View the trips",
-        "cta_secondary": "Plan a conversation",
         "steps": {
             "choose": {
                 "title": "Choose your trip",
@@ -1192,9 +1191,6 @@
             "cta_send_message": "Send a message",
             "preferred_period_label": "Preferred period (optional)",
             "preferred_period_placeholder": "E.g. September 2026",
-            "direct_contact_label": "Or reach out directly:",
-            "direct_contact_form": "Or ask a question about this trip",
-            "send_email": "Send an email",
             "explanation_group": "Choose a departure date and make a request. I will contact you afterwards.",
             "expected_group": "Departure dates to follow",
             "prices_group_1": "The price is per person and belongs to the departure. Each booking pays booking costs and the contributions to the guarantee and emergency funds on top.",
@@ -1974,9 +1970,14 @@
             "whatsapp": "WhatsApp",
             "signal": "Signal",
             "sms": "Text message",
+            "email": "Send an e-mail",
+            "contact_form": "Use the contact form",
             "meeting": "Schedule a call"
         },
         "trip_question": "Ask a question about this trip",
-        "trip_message": "Hi, I have a question about the trip {trip}."
+        "trip_message": "I have a question about {trip}:",
+        "departure_message": "I have a question about {trip}, {period}:",
+        "departure_message_minimum": "I have a question about {trip}, {period} (goes ahead from {min} participants):",
+        "departure_message_seats": "I have a question about {trip}, {period} ({count} place left): | I have a question about {trip}, {period} ({count} places left):"
     }
 }

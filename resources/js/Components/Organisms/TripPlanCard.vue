@@ -13,7 +13,8 @@ const props = defineProps({
 });
 
 const { t } = useI18n();
-const tripMessage = computed(() => (props.tripName ? t('socials.trip_message', { trip: props.tripName }) : null));
+// The start of the question, ending on a space so the visitor types on after the colon
+const tripMessage = computed(() => (props.tripName ? `${t('socials.trip_message', { trip: props.tripName })} ` : null));
 
 // request: an individual trip opens the request form. chooseDeparture: a group trip is requested per departure, so
 // the button takes the visitor to the departures; it passes the click so the page can scroll there itself.

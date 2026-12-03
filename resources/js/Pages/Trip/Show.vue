@@ -1,8 +1,7 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
-import { ChevronRight, ChevronDown, AtSign, CircleQuestionMark, Building2, House, MessageCircle, Route, Users } from '@lucide/vue';
+import { ChevronRight, ChevronDown, Building2, House, MessageCircle, Route, Users } from '@lucide/vue';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
-import { Link } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
@@ -211,8 +210,8 @@ const storySections = computed(() => {
     })
 })
 
-// A message sent from this page starts with the trip filled in
-const tripMessage = computed(() => t('socials.trip_message', { trip: props.trip.name }))
+// A message sent from this page starts with the trip filled in, ending on a space so the visitor types on after the colon
+const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.trip.name })} `)
 
 const contactUrl = computed(() => {
     const params = new URLSearchParams({ reis: props.trip.slug })
@@ -279,7 +278,7 @@ const contactUrl = computed(() => {
                     </div>
 
                     <!-- The departures of a group trip: after the story, before the day-by-day itinerary -->
-                    <TripDepartures v-if="isGroupTrip" v-reveal :departures="departures" :fees="departureFees"
+                    <TripDepartures v-if="isGroupTrip" v-reveal :departures="departures" :fees="departureFees" :trip-name="trip.name"
                         @request="requestDeparture" />
 
                     <!-- Itinerary -->
@@ -421,31 +420,14 @@ const contactUrl = computed(() => {
 
                                 <!-- Direct contact -->
                                 <div class="border-t border-brand-accent/20 pt-4">
-                                    <p class="text-sm text-brand-light mb-3">
-                                        {{ t('trip_show.inquiry.direct_contact_label') }}
-                                    </p>
-                                    <div class="space-y-2 items-center flex-shrink-0">
-                                        <!-- Opens upward: the card clips what sticks out below it -->
-                                        <MessageMenu :message="tripMessage" placement="top"
-                                            button-class="flex items-center gap-2 text-sm text-brand-text hover:text-brand-primary hover:underline transition-colors rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
-                                            <MessageCircle class="w-4 h-4 text-brand-primary flex-shrink-0" aria-hidden="true" />
-                                            {{ t('socials.message_button') }}
-                                        </MessageMenu>
-                                        <a href="#"
-                                            class="email-field has-icon flex items-center gap-2 text-sm text-brand-text hover:text-brand-primary hover:underline transition-colors">
-                                            <AtSign class="w-4 h-4 text-brand-primary flex-shrink-0" />
-                                            {{ t('trip_show.inquiry.send_email') }}
-                                        </a>
-                                        <span class="flex items-center gap-2">
-                                            <CircleQuestionMark class="w-4 h-4 text-brand-primary flex-shrink-0" />
-
-                                            <Link :href="contactUrl"
-                                                class="flex flex-wrap items-center text-sm text-brand-text hover:text-brand-primary hover:underline transition-colors">
-                                                {{ t('trip_show.inquiry.direct_contact_form') }}
-                                            </Link>
-
-                                        </span>
-                                    </div>
+                                    <!-- All ways to reach me in one menu, the contact form with the trip filled in. Opens
+                                         upward and as wide as the card: the card clips what sticks out. -->
+                                    <MessageMenu :message="tripMessage" :contact-form-url="contactUrl" placement="top"
+                                        align="stretch"
+                                        button-class="flex items-center gap-2 text-sm text-brand-text hover:text-brand-primary hover:underline transition-colors rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
+                                        <MessageCircle class="w-4 h-4 text-brand-primary flex-shrink-0" aria-hidden="true" />
+                                        {{ t('socials.trip_question') }}
+                                    </MessageMenu>
                                 </div>
                             </div>
                         </BaseCard>

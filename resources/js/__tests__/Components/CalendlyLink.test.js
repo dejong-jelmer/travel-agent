@@ -6,10 +6,10 @@ const CALENDLY_URL = 'https://calendly.com/jelmer-omdatwereizen/new-meeting';
 let appended;
 
 // A fresh module for every test, as the widget loads once per page
-const mountLink = async () => {
+const mountLink = async (props = {}) => {
     const { default: CalendlyLink } = await import("@/Components/Atoms/CalendlyLink.vue");
 
-    return mount(CalendlyLink, { slots: { default: 'Plan een gesprek' } });
+    return mount(CalendlyLink, { props, slots: { default: 'Plan een gesprek' } });
 };
 
 const script = () => appended.find((element) => element.tagName === 'SCRIPT');
@@ -48,6 +48,26 @@ describe("CalendlyLink", () => {
         await flushPromises();
 
         expect(window.Calendly.initPopupWidget).toHaveBeenCalledWith({ url: CALENDLY_URL });
+    });
+
+    it("fills in the answer to the first question of the form, in the link and in the popup", async () => {
+        const answered = `${CALENDLY_URL}?a1=${encodeURIComponent('Een vraag over Verona & meer')}`;
+        const wrapper = await mountLink({ answer: 'Een vraag over Verona & meer' });
+
+        expect(wrapper.find('a').attributes('href')).toBe(answered);
+        await wrapper.find('a').trigger('click');
+        script().onload();
+        await flushPromises();
+
+        expect(window.Calendly.initPopupWidget).toHaveBeenCalledWith({ url: answered });
+    });
+
+    it("sends what the booking is about along as utm_content, after the answer", async () => {
+        const link = (await mountLink({ answer: 'Hoi', reference: 'departure-7' })).find('a');
+
+        expect(link.attributes('href')).toBe(`${CALENDLY_URL}?a1=Hoi&utm_content=departure-7`);
+        expect((await mountLink({ reference: 'departure-7' })).find('a').attributes('href'))
+            .toBe(`${CALENDLY_URL}?utm_content=departure-7`);
     });
 
     it("loads the widget only once", async () => {
