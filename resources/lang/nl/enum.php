@@ -17,7 +17,7 @@ return [
     ],
     'trip_type_descriptions' => [
         'city_trip' => 'Je verblijft in één stad en ontdekt haar op je eigen tempo, te voet of met het openbaar vervoer.',
-        'single_base' => 'Je verblijft op één plek en verkent van daaruit de omgeving in.',
+        'single_base' => 'Je verblijft op één plek en verkent van daaruit de omgeving.',
         'tour' => 'Je reist van plek naar plek en slaapt onderweg op verschillende adressen.',
     ],
     'trip_formats' => [
