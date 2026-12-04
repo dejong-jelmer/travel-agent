@@ -59,6 +59,8 @@ class Trip extends Model
 
     public const MAX_HIGHLIGHT_LABEL_LENGTH = 24;
 
+    public const MAX_HIGHLIGHTS_TITLE_LENGTH = 80;
+
     protected $perPage = 10;
 
     protected array $formattedDates = [
@@ -79,6 +81,7 @@ class Trip extends Model
         'transport',
         'featured',
         'published_at',
+        'highlights_title',
         'highlights',
         'key_facts',
         'practical_info',
@@ -578,6 +581,25 @@ class Trip extends Model
         return Attribute::make(
             get: fn () => $this->format->isShownToVisitors() ? $this->format->toDisplay() : null
         );
+    }
+
+    /**
+     * The heading shown above the highlights: the trip's own highlights_title, or else the default heading. Unlike
+     * meta_title, the stored value keeps its own attribute, so the admin form never saves the default as its own.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     */
+    protected function highlightsHeading(): Attribute
+    {
+        return Attribute::get(fn () => $this->highlights_title ?: self::defaultHighlightsHeading());
+    }
+
+    /**
+     * The heading above the highlights of a trip without its own highlights_title.
+     */
+    public static function defaultHighlightsHeading(): string
+    {
+        return __('trip.highlights_heading_default');
     }
 
     /**

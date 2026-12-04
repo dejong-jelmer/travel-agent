@@ -21,6 +21,7 @@ class TripValidationRules
     {
         return [
             'name' => ['required', 'string', 'max:255'],
+            'highlights_title' => ['nullable', 'string', 'max:'.Trip::MAX_HIGHLIGHTS_TITLE_LENGTH],
             'highlights' => ['nullable', 'array'],
             'highlights.*.title' => ['nullable', 'string', 'max:255', 'distinct:ignore_case', 'required_with:highlights.*.description,highlights.*.label'],
             'highlights.*.description' => ['nullable', 'string', 'max:500'],

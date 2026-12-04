@@ -9,6 +9,7 @@ const props = defineProps({
     priceLabelOptions: Object,
     keyFactIconOptions: Array,
     highlightCategoryOptions: Array,
+    highlightsHeadingDefault: String,
     heroFocusOptions: Array,
     tripTypeOptions: Array,
     tripFormatOptions: Array,
@@ -65,6 +66,7 @@ function submit() {
             :price-label-options="priceLabelOptions"
             :key-fact-icon-options="keyFactIconOptions"
             :highlight-category-options="highlightCategoryOptions"
+            :highlights-heading-default="highlightsHeadingDefault"
             :hero-focus-options="heroFocusOptions"
             :trip-type-options="tripTypeOptions"
             :trip-format-options="tripFormatOptions"

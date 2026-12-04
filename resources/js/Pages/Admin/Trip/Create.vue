@@ -8,6 +8,7 @@ const props = defineProps({
     priceLabelOptions: Object,
     keyFactIconOptions: Array,
     highlightCategoryOptions: Array,
+    highlightsHeadingDefault: String,
     heroFocusOptions: Array,
     tripTypeOptions: Array,
     tripFormatOptions: Array,
@@ -40,6 +41,7 @@ const form = useForm({
     images: [],
     featured: false,
     published_at: new Date(),
+    highlights_title: "",
     highlights: [],
     key_facts: [],
     items: [],
@@ -65,6 +67,7 @@ function submit() {
             :price-label-options="priceLabelOptions"
             :key-fact-icon-options="keyFactIconOptions"
             :highlight-category-options="highlightCategoryOptions"
+            :highlights-heading-default="highlightsHeadingDefault"
             :hero-focus-options="heroFocusOptions"
             :trip-type-options="tripTypeOptions"
             :trip-format-options="tripFormatOptions"

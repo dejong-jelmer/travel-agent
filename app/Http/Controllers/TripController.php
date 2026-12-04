@@ -73,14 +73,16 @@ class TripController extends Controller
 
         return Inertia::render('Trip/Show', [
             'title' => $seo['title'],
-            // The description is only sent split into sections, the highlights and the itinerary only ready for
-            // display, so none of them goes along twice
-            'trip' => $trip->makeHidden(['description', 'highlights', 'itineraries', 'visibleDepartures'])->append(['type_display', 'format_display']),
+            // The description is only sent split into sections, the highlights, their heading and the itinerary only
+            // ready for display, so none of them goes along twice
+            'trip' => $trip->makeHidden(['description', 'highlights', 'highlights_title', 'itineraries', 'visibleDepartures'])->append(['type_display', 'format_display']),
             // The departures of a group trip that can still be requested; empty for an individual trip
             'departures' => $departures,
             'departureFees' => $this->departures->feesPerBooking(),
             'descriptionSections' => $this->descriptionSections($trip),
             'highlights' => $this->highlights($trip),
+            // Always filled: the trip's own heading or the default one
+            'highlightsHeading' => $trip->highlights_heading,
             'itinerary' => $this->itineraries->forDisplay($trip),
             'testimonials' => $this->testimonials($trip),
             'stories' => $this->stories($trip),

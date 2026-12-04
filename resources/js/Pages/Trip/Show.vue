@@ -22,6 +22,11 @@ const props = defineProps({
         type: Array,
         default: () => []
     },
+    // The heading above the highlights: the trip's own or the default one, always filled by the server
+    highlightsHeading: {
+        type: String,
+        required: true
+    },
     // Shape: [{ id, type, day_from, day_to, title, description, accommodation_label, remark, image }], the itinerary
     // ready for display, see TripItinerary
     itinerary: {
@@ -288,7 +293,7 @@ const contactUrl = computed(() => {
                     <TripItinerary :items="itinerary" />
 
                     <!-- Highlights -->
-                    <TripHighlights :highlights="highlights" />
+                    <TripHighlights :highlights="highlights" :heading="highlightsHeading" />
 
                     <!-- Inclusions & Exclusions -->
                     <TripItems v-reveal :trip-items="tripItems" />

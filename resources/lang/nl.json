@@ -341,6 +341,10 @@
                     "confirm": "Toevoegen",
                     "cancel": "Annuleren"
                 },
+                "highlights_title": {
+                    "label": "Kop boven highlights",
+                    "help": "Laat leeg voor de standaardkop: {heading}"
+                },
                 "highlights": {
                     "label": "Hoogtepunten",
                     "title": {
@@ -1177,7 +1181,6 @@
             "small_personal": "Kleinschalig & persoonlijk",
             "carefree_travel": "Zorgeloos op reis"
         },
-        "highlights_heading": "Wat er te zien en te doen is",
         "testimonials_label": "Ervaringen",
         "key_facts_heading": "Je reis in het kort",
         "trip_items_heading": "Wat zit erbij",

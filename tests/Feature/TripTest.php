@@ -480,6 +480,43 @@ class TripTest extends TestCase
         $response->assertSessionHasErrors('highlights.0.title');
     }
 
+    // Highlights title validation tests
+    public function test_trip_update_saves_a_highlights_title_of_the_maximum_length(): void
+    {
+        $trip = Trip::factory()->create();
+        $title = str_repeat('a', Trip::MAX_HIGHLIGHTS_TITLE_LENGTH);
+        $payload = $this->generateTripUpdatePayload($trip, ['highlights_title' => $title]);
+
+        $response = $this->post(route('admin.trips.update', $trip), $payload);
+
+        $response->assertSessionHasNoErrors();
+        $this->assertSame($title, $trip->fresh()->highlights_title);
+    }
+
+    public function test_trip_update_rejects_a_highlights_title_that_is_too_long(): void
+    {
+        $trip = Trip::factory()->create(['highlights_title' => 'Wat je in Verona beleeft']);
+        $payload = $this->generateTripUpdatePayload($trip, [
+            'highlights_title' => str_repeat('a', Trip::MAX_HIGHLIGHTS_TITLE_LENGTH + 1),
+        ]);
+
+        $response = $this->post(route('admin.trips.update', $trip), $payload);
+
+        $response->assertSessionHasErrors('highlights_title');
+        $this->assertSame('Wat je in Verona beleeft', $trip->fresh()->highlights_title);
+    }
+
+    public function test_trip_update_clears_the_highlights_title_when_left_empty(): void
+    {
+        $trip = Trip::factory()->create(['highlights_title' => 'Wat je in Verona beleeft']);
+        $payload = $this->generateTripUpdatePayload($trip, ['highlights_title' => '']);
+
+        $response = $this->post(route('admin.trips.update', $trip), $payload);
+
+        $response->assertSessionHasNoErrors();
+        $this->assertNull($trip->fresh()->highlights_title);
+    }
+
     // Subtitle and description section tests
     public function test_trip_show_passes_subtitle_and_description_sections_as_props(): void
     {
@@ -688,6 +725,36 @@ class TripTest extends TestCase
             fn (AssertableInertia $page) => $page
                 ->component('Trip/Show')
                 ->where('highlights', [])
+        );
+    }
+
+    // Highlights heading display tests
+    public function test_trip_show_passes_the_own_highlights_title_as_heading(): void
+    {
+        $trip = Trip::factory()->create(['highlights_title' => 'Wat je in Verona beleeft']);
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Trip/Show')
+                ->missing('trip.highlights_title')
+                ->where('highlightsHeading', 'Wat je in Verona beleeft')
+        );
+    }
+
+    public function test_trip_show_passes_the_default_heading_without_highlights_title(): void
+    {
+        $trip = Trip::factory()->create(['highlights_title' => null]);
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Trip/Show')
+                ->where('highlightsHeading', 'Wat je er kunt ontdekken')
         );
     }
 

@@ -341,6 +341,10 @@
                     "confirm": "Add",
                     "cancel": "Cancel"
                 },
+                "highlights_title": {
+                    "label": "Heading above highlights",
+                    "help": "Leave empty for the default heading: {heading}"
+                },
                 "highlights": {
                     "label": "Highlights",
                     "title": {
@@ -1180,7 +1184,6 @@
             "small_personal": "Small & personal",
             "carefree_travel": "Carefree travel"
         },
-        "highlights_heading": "What you'll see",
         "testimonials_label": "Testimonials",
         "key_facts_heading": "Your trip at a glance",
         "trip_items_heading": "What's included",

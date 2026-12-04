@@ -4,13 +4,15 @@ defineProps({
     // category, icon and label null without a category. A trip without highlights passes an empty list and the
     // section is not shown.
     highlights: { type: Array, default: () => [] },
+    // The trip's own heading or the default one, always filled by the server
+    heading: { type: String, required: true },
 });
 </script>
 
 <template>
     <section v-if="highlights?.length" aria-labelledby="trip-highlights-heading">
         <h2 id="trip-highlights-heading" class="text-[26px] font-semibold text-brand-primary mb-4">
-            {{ $t('trip_show.highlights_heading') }}
+            {{ heading }}
         </h2>
 
         <!-- Two columns from tablet up, stacked on phones. The second tile of a row comes into view a little later. -->

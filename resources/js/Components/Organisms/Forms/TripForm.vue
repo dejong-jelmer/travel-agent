@@ -52,6 +52,8 @@ const props = defineProps({
         default: () => []
     },
     practicalSections: Object,
+    // The heading above the highlights of a trip without its own, named in the help text of highlights_title
+    highlightsHeadingDefault: String,
 });
 
 const destinationOptions = computed(() => (
@@ -299,6 +301,14 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                         :feedback="form.errors.guide_section" />
                                     <p class="mt-2 text-xs text-gray-700/30">
                                         {{ t('forms.trip.fields.guide_section.help') }}
+                                    </p>
+                                </div>
+                                <div>
+                                    <Input type="text" name="highlights_title"
+                                        :label="t('forms.trip.fields.highlights_title.label')"
+                                        v-model="form.highlights_title" :feedback="form.errors.highlights_title" />
+                                    <p class="mt-2 text-xs text-gray-700/30">
+                                        {{ t('forms.trip.fields.highlights_title.help', { heading: highlightsHeadingDefault }) }}
                                     </p>
                                 </div>
                                 <div>
