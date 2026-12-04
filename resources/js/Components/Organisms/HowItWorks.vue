@@ -11,12 +11,7 @@ const steps = ['choose', 'request', 'travel'];
         <div class="max-w-screen-wide laptop:max-w-screen-desktop mx-auto">
 
             <div v-reveal>
-                <div class="flex items-center gap-3 mb-5">
-                    <span class="block w-10 h-0.5 bg-brand-accent"></span>
-                    <p class="text-xs font-semibold tracking-[0.22em] uppercase text-brand-accent">
-                        {{ t('how_it_works.eyebrow') }}
-                    </p>
-                </div>
+                <Eyebrow class="mb-5">{{ t('how_it_works.eyebrow') }}</Eyebrow>
                 <h2 class="font-poppins text-3xl laptop:text-4xl text-brand-primary leading-tight mb-10">
                     {{ t('how_it_works.heading') }}
                 </h2>

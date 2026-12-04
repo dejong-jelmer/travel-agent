@@ -1195,14 +1195,12 @@
         },
         "extra_trip_info": {
             "title": "Hoe verloopt een aanvraag?",
-            "steps-1": "Je dient een aanvraag in via het formulier op deze pagina",
-            "steps-2": "Ik neem contact met je op om je wensen door te nemen",
-            "steps-3": "Je ontvangt een persoonlijk reisvoorstel",
-            "steps-4": "Bij akkoord regel ik alles en zorg ik dat je tijdig alle reisdocumenten in handen hebt",
+            "steps-1": "Je vraagt via deze pagina een voorstel aan",
+            "steps-2": "Ik neem contact met je op en stuur je een persoonlijk reisvoorstel",
+            "steps-3": "Bij akkoord regel ik alles, en jij stapt in met alles in je reisplan",
             "group_steps-1": "Je kiest een vertrek en doet een aanvraag via deze pagina",
-            "group_steps-2": "Ik neem contact met je op en bevestig of er plek is",
-            "group_steps-3": "Je plek is zeker zodra ik je aanvraag bevestig",
-            "group_steps-4": "Voor vertrek ontvang je alle reisdocumenten"
+            "group_steps-2": "Ik neem contact met je op en bevestig je plek",
+            "group_steps-3": "Je stapt in, met alles geregeld in je reisplan"
         },
         "departures": {
             "title": "Vertrekdata",

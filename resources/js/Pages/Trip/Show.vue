@@ -289,15 +289,18 @@ const contactUrl = computed(() => {
                     <!-- Highlights -->
                     <TripHighlights :highlights="highlights" />
 
-                    <!-- Testimonials -->
-                    <TripTestimonials :testimonials="testimonials" />
-
                     <!-- Inclusions & Exclusions -->
                     <TripItems v-reveal :trip-items="tripItems" />
 
-                    <!-- Plan this trip -->
-                    <TripPlanCard v-reveal :is-group-trip="isGroupTrip" :trip-name="trip.name" @request="openRequest"
-                        @choose-departure="jumpToDepartures" />
+                    <!-- Testimonials: right before the guide and the plan, as the last nudge before a request -->
+                    <TripTestimonials :testimonials="testimonials" />
+
+                    <!-- Plan this trip: who arranges it, then how a request goes and the request button -->
+                    <div class="space-y-8">
+                        <TripGuide v-reveal :trip-name="trip.name" />
+                        <TripPlanSteps v-reveal :is-group-trip="isGroupTrip" @request="openRequest"
+                            @choose-departure="jumpToDepartures" />
+                    </div>
 
                     <!-- Stories that go with this trip -->
                     <RelatedStories v-reveal :stories="stories" />

@@ -36,14 +36,7 @@ const portrait = {
                     </figure>
 
                     <div>
-                        <div class="flex items-center gap-3 mb-5">
-                            <span class="block w-10 h-0.5 bg-brand-accent"></span>
-
-                            <p
-                                class="text-xs font-semibold tracking-[0.22em] uppercase text-brand-accent">
-                                {{ t('about_trust.eyebrow') }}
-                            </p>
-                        </div>
+                        <Eyebrow class="mb-5">{{ t('about_trust.eyebrow') }}</Eyebrow>
                         <!-- Stays text-3xl on laptops: the column next to the photo is only about 220px wide there -->
                         <h2 class="font-poppins text-3xl desktop:text-4xl text-brand-primary leading-tight mb-6">
                             <span class="block">{{ t('about_trust.heading_first') }}</span>

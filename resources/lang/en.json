@@ -1115,7 +1115,7 @@
         "heading_first": "A route is easy to find.",
         "heading_second": "Something special isn't.",
         "body_first": "Lists all point to the same places. And you don’t want to come home with nothing more than a checked-off list. I look for the story that connects those places.",
-        "body_second": "As a former history teacher, I love taking you to the places that fascinate me.",
+        "body_second": "As a former history teacher, I love taking you to the places that fascinate me.\nLeave the research and arranging to me.",
         "founder_role": "the person behind Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, the maker behind Omdat We Reizen",
         "about_link": "About me",
@@ -1198,14 +1198,12 @@
         },
         "extra_trip_info": {
             "title": "How does an application work?",
-            "steps-1": "You submit an application via the form on this page",
-            "steps-2": "I will contact you to discuss your wishes",
-            "steps-3": "You will receive a personalized travel proposal",
-            "steps-4": "Upon agreement, I will arrange everything and ensure that you have all travel documents in hand on time",
+            "steps-1": "You request a proposal on this page",
+            "steps-2": "I contact you and send you a personal travel proposal",
+            "steps-3": "Once you agree, I arrange everything, and you board with everything in your travel plan",
             "group_steps-1": "You choose a departure and make a request on this page",
-            "group_steps-2": "I contact you and confirm whether there is a place",
-            "group_steps-3": "Your place is certain once I confirm your request",
-            "group_steps-4": "Before departure you receive all travel documents"
+            "group_steps-2": "I contact you and confirm your place",
+            "group_steps-3": "You board, with everything arranged in your travel plan"
         },
         "departures": {
             "title": "Departure dates",
