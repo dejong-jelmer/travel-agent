@@ -71,6 +71,7 @@ class Trip extends Model
         'subtitle',
         'description',
         'journey_section',
+        'guide_section',
         'section_images',
         'hero_focus',
         'type',

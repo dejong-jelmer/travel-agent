@@ -28,6 +28,7 @@ const form = useForm({
     subtitle: "",
     description: "",
     journey_section: "",
+    guide_section: "",
     duration: "",
     type: props.tripTypeOptions?.[0]?.id ?? "",
     format: props.tripFormatOptions?.[0]?.id ?? "",

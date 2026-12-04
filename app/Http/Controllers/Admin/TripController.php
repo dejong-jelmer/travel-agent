@@ -205,7 +205,7 @@ class TripController extends Controller
     }
 
     /**
-     * Get the sections that can become the journey section for the description being edited.
+     * Get the sections that can become the journey or the guide section for the description being edited.
      */
     public function descriptionSections(TripDescriptionSectionsRequest $request): JsonResponse
     {

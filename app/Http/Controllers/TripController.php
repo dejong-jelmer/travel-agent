@@ -98,8 +98,10 @@ class TripController extends Controller
      * the stored key no longer matches a title.
      *
      * Every section after the first also gets the id of the gallery image shown next to it, or null without one.
+     * The guide section, told in the first person, is marked so the page shows who tells it; the first section and
+     * a section whose stored key no longer matches a title are never marked.
      *
-     * @return list<array{key: string, title: string|null, html: string, variant: 'light'|'dark', image_id: int|null}>
+     * @return list<array{key: string, title: string|null, html: string, variant: 'light'|'dark', guide: bool, image_id: int|null}>
      */
     private function descriptionSections(Trip $trip): array
     {
@@ -113,6 +115,7 @@ class TripController extends Controller
             return [
                 ...$section,
                 'variant' => $index > 0 && $section['key'] === $trip->journey_section ? 'dark' : 'light',
+                'guide' => $index > 0 && $section['key'] === $trip->guide_section,
                 'image_id' => in_array($imageId, $galleryIds, true) ? $imageId : null,
             ];
         }, $sections, array_keys($sections));

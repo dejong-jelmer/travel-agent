@@ -41,7 +41,7 @@ const props = defineProps({
         type: Boolean,
         default: false
     },
-    // Shape: [{ id, name }], the sections of the saved description that can become the journey section
+    // Shape: [{ id, name }], the sections of the saved description that can become the journey or the guide section
     journeySectionOptions: {
         type: Array,
         default: () => []
@@ -117,10 +117,10 @@ const keyFactFields = computed(() => [
     },
 ])
 
-// The sections that can become the journey section follow the H2 headings in the editor: the content parser on the
-// server splits the description, so the keys match the ones the trip page and the validation use
+// The sections that can become the journey or the guide section follow the H2 headings in the editor: the content
+// parser on the server splits the description, so the keys match the ones the trip page and the validation use
 const sectionOptions = ref(props.journeySectionOptions)
-const journeySectionSelectOptions = computed(() => [
+const sectionSelectOptions = computed(() => [
     { id: '', name: t('forms.trip.fields.journey_section.none') },
     ...sectionOptions.value,
 ])
@@ -138,8 +138,10 @@ const refreshSectionOptions = debounce((description) => {
             sectionOptions.value = options
 
             // A renamed or removed heading is no longer a section, so the choice falls back to none
-            if (props.form.journey_section && !options.some(option => option.id === props.form.journey_section)) {
-                props.form.journey_section = ''
+            for (const field of ['journey_section', 'guide_section']) {
+                if (props.form[field] && !options.some(option => option.id === props.form[field])) {
+                    props.form[field] = ''
+                }
             }
         })
         .catch((error) => console.error(error))
@@ -284,10 +286,19 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                 <div>
                                     <Select name="journey_section" v-model="form.journey_section"
                                         :label="t('forms.trip.fields.journey_section.label')"
-                                        :options="journeySectionSelectOptions"
+                                        :options="sectionSelectOptions"
                                         :feedback="form.errors.journey_section" />
                                     <p class="mt-2 text-xs text-gray-700/30">
                                         {{ t('forms.trip.fields.journey_section.help') }}
+                                    </p>
+                                </div>
+                                <div>
+                                    <Select name="guide_section" v-model="form.guide_section"
+                                        :label="t('forms.trip.fields.guide_section.label')"
+                                        :options="sectionSelectOptions"
+                                        :feedback="form.errors.guide_section" />
+                                    <p class="mt-2 text-xs text-gray-700/30">
+                                        {{ t('forms.trip.fields.guide_section.help') }}
                                     </p>
                                 </div>
                                 <div>

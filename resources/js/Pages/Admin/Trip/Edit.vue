@@ -30,6 +30,7 @@ const form = useForm({
     ...props.trip,
     destinations: props.trip.destinations?.map(destination => destination.id) ?? [],
     journey_section: props.trip.journey_section ?? "",
+    guide_section: props.trip.guide_section ?? "",
     // Spread into an object: PHP sends a trip without section photos as an empty array
     section_images: { ...props.trip.section_images },
     heroImage: props.trip.hero_image?.public_url ?? null,

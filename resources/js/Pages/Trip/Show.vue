@@ -275,7 +275,8 @@ const contactUrl = computed(() => {
                     <!-- Other description sections, a card each -->
                     <div v-if="storySections.length" class="space-y-8">
                         <TripStorySection v-for="section in storySections" :key="section.key" :section="section"
-                            :variant="section.variant" :image="section.image" :image-alt="section.imageAlt"
+                            :variant="section.variant" :guide="section.guide" :question-message="tripMessage"
+                            :image="section.image" :image-alt="section.imageAlt"
                             :image-side="section.imageSide" />
                     </div>
 
