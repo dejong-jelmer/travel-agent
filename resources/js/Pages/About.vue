@@ -66,11 +66,11 @@ const missionStatement = tm('about.promise_statement')
                         <div v-reveal class="w-full laptop:w-3/5 space-y-5">
                             <!-- The intro, a little larger. The line breaks in its first paragraph are deliberate -->
                             <div class="space-y-5 mb-12">
-                                <h2 class="font-poppins font-normal text-3xl laptop:text-4xl text-brand-primary leading-tight">
+                                <h2 class="font-poppins font-normal text-xl laptop:text-2xl text-brand-primary leading-tight">
                                     {{ t('about.intro_heading') }}
                                 </h2>
                                 <p v-for="(paragraph, i) in intro" :key="i"
-                                    class="text-base laptop:text-lg text-brand-text leading-relaxed whitespace-pre-line">{{
+                                    class="text-sm laptop:text-base text-brand-text leading-relaxed whitespace-pre-line">{{
                                         paragraph }}</p>
                             </div>
                             <div class="flex items-center gap-2 mb-6">
