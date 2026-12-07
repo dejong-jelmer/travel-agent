@@ -11,7 +11,7 @@ return [
         // shown after the brand name (see HomeController::home)
         'title' => 'Treinreizen door Europa voor ontdekkers',
         'og_title' => 'Meer mens. Omdat we reizen.',
-        'description' => 'Treinreizen voor nieuwsgierige mensen die willen ontdekken wat een plek bijzonder maakt. Ik stel je reis samen en regel de treinen en overnachtingen.',
+        'description' => 'Treinreizen door Europa voor nieuwsgierige reizigers die meer zoeken dan een afvinklijstje. Karaktervolle reizen, volledig geregeld.',
     ],
     'trips' => [
         'title' => 'Alle treinreizen door Europa',

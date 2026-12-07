@@ -1,17 +1,18 @@
 <?php
 
 // The phone number for WhatsApp and SMS, in international format without plus sign or leading zeros
-$phone = '31614995867';
+$phone = env('SOC_PHONE', 00);
+// Other links
+$linkedIn = env('SOC_LINKEDIN', '');
+$insta = env('SOC_INSTA', '');
+$signal = env('SOC_SIGNAL', '');
 
 // The social profiles of the site, in one place: shared with every page (HandleInertiaRequests) and listed as sameAs
 // in the organization's schema (HasPageMetadata::getJsonLd())
 return [
-    'instagram' => 'https://www.instagram.com/omdat_we_reizen',
-    'linkedin' => 'https://www.linkedin.com/in/jelmer-de-jong-48a031419',
+    'instagram' => "https://www.instagram.com/{$insta}",
+    'linkedin' => "https://www.linkedin.com/in/{$linkedIn}",
     'whatsapp' => "https://wa.me/{$phone}",
     'sms' => "sms:+{$phone}",
-    // The username link from the Signal app (Settings > Profile > Username > QR code or link > Copy link), of the form
-    // https://signal.me/#eu/... It cannot be built from the username, as Signal encrypts it, and it changes when the
-    // username does. Null leaves Signal out of the options.
-    'signal' => 'https://signal.me/#eu/lZK-V44JBx0I6Xl5D-fYOCNHJLKob7Z772qpcoi_JWwHb4vwgpZAyoVprMC_FKEa',
+    'signal' => "https://signal.me/#eu/{$signal}",
 ];
