@@ -5,21 +5,21 @@ return [
     'og_image_alt' => 'Zonsopkomst op perron onder een historische stationsoverkapping',
 
     // description of the organization in the TravelAgency schema; keep it in sync with public/*/site.webmanifest
-    'organization_description' => 'Treinreizen door Europa voor ontdekkers. Persoonlijk, doordacht, zorgeloos.',
+    'organization_description' => 'Treinreizen door Europa voor nieuwsgierige reizigers die meer zoeken dan een afvinklijstje. Karaktervolle reizen, volledig verzorgd.',
 
     'home' => [
         // shown after the brand name (see HomeController::home)
         'title' => 'Treinreizen door Europa voor ontdekkers',
         'og_title' => 'Meer mens. Omdat we reizen.',
-        'description' => 'Treinreizen door Europa voor nieuwsgierige reizigers die meer zoeken dan een afvinklijstje. Karaktervolle reizen, volledig geregeld.',
+        'description' => 'Treinreizen door Europa voor nieuwsgierige reizigers die meer zoeken dan een afvinklijstje. Karaktervolle reizen, volledig verzorgd.',
     ],
     'trips' => [
         'title' => 'Alle treinreizen door Europa',
-        'description' => 'Wat wil jij ontdekken? Elke reis heeft een eigen verhaal. Ik stel hem voor je samen en regel de treinen en overnachtingen.',
+        'description' => 'Wat wil jij ontdekken? Elke reis heeft een eigen verhaal. Karaktervolle reizen, volledig verzorgd.',
     ],
     'about' => [
         'title' => 'Over mij: Jelmer de Jong',
-        'description' => 'Ik ben Jelmer de Jong, voormalig geschiedenisdocent. Ik stel treinreizen samen naar plekken met een verhaal. Lees waarom, en hoe ik dat doe.',
+        'description' => 'Ik ben Jelmer de Jong, voormalig geschiedenisdocent. Ik ontwikkel karaktervolle treinreizen door Europa. Lees waarom, en hoe ik dat doe.',
     ],
     'vvkr' => [
         'title' => 'Aangesloten bij de VvKR',
