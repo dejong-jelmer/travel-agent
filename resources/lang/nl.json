@@ -20,8 +20,7 @@
         "children": "Kind | Kinderen"
     },
     "nav": {
-        "trips": "Reizen",
-        "all_trips": "De reizen",
+        "trips": "De treinreizen",
         "contact": "Contact",
         "about": "Over mij",
         "blog": "Mijn verhalen",
@@ -96,7 +95,13 @@
         "travel_day": "Reisdag",
         "accommodation": "Overnachting",
         "accommodation_text": "Je verblijft in",
-        "transport": "Vervoer"
+        "transport": "Vervoer",
+        "expand_all": "Alles uitklappen",
+        "collapse_all": "Alles inklappen"
+    },
+    "trip_highlights": {
+        "show_more": "Toon nog {count}",
+        "show_less": "Toon minder"
     },
     "itinerary": {
         "day": "Dag",
@@ -709,8 +714,8 @@
                     "subtitle": "Zoekmachine optimalisatie"
                 },
                 "trips": {
-                    "title": "Gerelateerde reizen",
-                    "subtitle": "De reizen die bij dit verhaal passen. Ze staan onder het verhaal, en het verhaal staat op hun reispagina."
+                    "title": "Gerelateerde treinreizen",
+                    "subtitle": "De treinreizen die bij dit verhaal passen. Ze staan onder het verhaal, en het verhaal staat op hun reispagina."
                 }
             },
             "fields": {
@@ -926,7 +931,7 @@
         "title": "Meer mens.",
         "sub_title": "Omdat we reizen.",
         "tagline": "Treinreizen door Europa voor nieuwsgierige reizigers die meer zoeken dan een afvinklijstje.",
-        "cta": "Bekijk de reizen"
+        "cta": "Bekijk de treinreizen"
     },
     "footer": {
         "contact": "Contact",
@@ -1029,7 +1034,7 @@
     "about": {
         "hero": {
             "title": "Over mij",
-            "sub_title": "Het verhaal achter de reizen"
+            "sub_title": "Het verhaal achter de treinreizen"
         },
         "image_alt": "Historische (trein)reizen in Europa",
         "pullquote": "Reizen die je raken. Verhalen die bijblijven.",
@@ -1069,7 +1074,7 @@
         ],
         "meet": "Vertel me waar je nieuwsgierig naar bent. Dan kijken we samen welke reis bij je past.",
         "meet_cta": "Plan een gesprek",
-        "meet_cta_secondary": "Bekijk de reizen",
+        "meet_cta_secondary": "Bekijk de treinreizen",
         "follow_instagram": "Volg mij op Instagram",
         "linkedin": "Mijn profiel op LinkedIn"
     },
@@ -1077,8 +1082,8 @@
         "hero_tagline": "Nieuwsgierig naar een reis? Of gewoon een vraag? Ik hoor het graag."
     },
     "home": {
-        "our_trips_heading": "De reizen",
-        "all_trips_link": "Ontdek alle reizen",
+        "our_trips_heading": "De treinreizen",
+        "all_trips_link": "Ontdek alle treinreizen",
         "contact_cta": {
             "eyebrow": "Contact",
             "heading": "Heb je een vraag?",
@@ -1100,7 +1105,7 @@
     "how_it_works": {
         "eyebrow": "Zo gaat het",
         "heading": "In drie stappen op reis",
-        "cta": "Bekijk de reizen",
+        "cta": "Bekijk de treinreizen",
         "steps": {
             "choose": {
                 "title": "Kies je reis",
@@ -1930,7 +1935,7 @@
                 "upcoming_empty": "Geen andere komende vertrekken.",
                 "past": "Afgerond en geannuleerd",
                 "empty": "Er zijn nog geen vertrekken. Voeg ze toe bij een groepsreis.",
-                "to_trips": "Naar de reizen"
+                "to_trips": "Naar de treinreizen"
             },
             "show": {
                 "title": "Deelnemerslijst",

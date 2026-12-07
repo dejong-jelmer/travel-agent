@@ -20,8 +20,7 @@
         "children": "Child | Children"
     },
     "nav": {
-        "trips": "Trips",
-        "all_trips": "All trips",
+        "trips": "The train trips",
         "contact": "Contact",
         "about": "About me",
         "blog": "Blog",
@@ -96,7 +95,13 @@
         "travel_day": "Travel day",
         "accommodation": "Accommodation",
         "accommodation_text": "You will stay at",
-        "transport": "Transport"
+        "transport": "Transport",
+        "expand_all": "Expand all",
+        "collapse_all": "Collapse all"
+    },
+    "trip_highlights": {
+        "show_more": "Show {count} more",
+        "show_less": "Show less"
     },
     "itinerary": {
         "day": "Day",
