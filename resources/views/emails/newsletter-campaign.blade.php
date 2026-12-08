@@ -25,7 +25,7 @@
 
     {{-- Featured trips (optional) --}}
     @if (!empty($featuredTrips) && count($featuredTrips) > 0)
-        @include('emails.partials.heading', ['text' => count($featuredTrips) === 1 ? 'De reis' : 'De reizen'])
+        @include('emails.partials.heading', ['text' => count($featuredTrips) === 1 ? 'De treinreis' : 'De treinreizen'])
 
         @foreach ($featuredTrips as $trip)
             @php

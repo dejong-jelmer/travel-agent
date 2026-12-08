@@ -20,7 +20,7 @@
 {!! $content !!}
 @if (!empty($featuredTrips) && count($featuredTrips) > 0)
 
-== {!! count($featuredTrips) === 1 ? 'De reis' : 'De reizen' !!} ==
+== {!! count($featuredTrips) === 1 ? 'De treinreis' : 'De treinreizen' !!} ==
 @foreach ($featuredTrips as $trip)
 
 {!! $trip->name !!}

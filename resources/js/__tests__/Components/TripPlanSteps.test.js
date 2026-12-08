@@ -1,28 +1,35 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "@vue/test-utils";
-import TripPlanCard from "@/Components/Organisms/TripPlanCard.vue";
+import TripPlanSteps from "@/Components/Organisms/TripPlanSteps.vue";
 
-const mountCard = (props = {}) => mount(TripPlanCard, {
+const mountCard = (props = {}) => mount(TripPlanSteps, {
     props,
     global: { stubs: { BaseCard: { template: "<section><slot /></section>" }, Button: { template: "<button><slot /></button>" } } },
 });
 
-describe("TripPlanCard", () => {
-    it("keeps the texts of an individual trip", () => {
-        const text = mountCard().text();
+describe("TripPlanSteps", () => {
+    it("tells in three steps how a request for an individual trip goes, and what the price holds", () => {
+        const wrapper = mountCard();
 
-        expect(text).toContain("Je ontvangt een persoonlijk reisvoorstel");
-        expect(text).toContain("De getoonde prijs is een vanaf prijs per persoon");
+        expect(wrapper.findAll("ol li")).toHaveLength(3);
+        expect(wrapper.text()).toContain("Ik neem contact met je op en stuur je een persoonlijk reisvoorstel");
+        expect(wrapper.text()).toContain("De getoonde prijs is een vanaf prijs per persoon");
     });
 
-    it("tells how a request for a group trip goes and what the price holds", () => {
+    it("tells in three steps how a request for a group trip goes and what the price holds", () => {
         const wrapper = mountCard({ isGroupTrip: true });
         const text = wrapper.text();
 
-        expect(text).toContain("Kies een vertrekdatum en doe een aanvraag.");
-        expect(text).toContain("Je plek is zeker zodra ik je aanvraag bevestig");
+        expect(wrapper.findAll("ol li")).toHaveLength(3);
+        expect(text).toContain("Ik neem contact met je op en bevestig je plek");
         expect(text).not.toContain("persoonlijk reisvoorstel");
         expect(wrapper.find('[data-testid="group-prices"]').text()).toContain("garantie- en calamiteitenfonds");
+    });
+
+    it("puts the request button after the steps", () => {
+        const html = mountCard().html();
+
+        expect(html.indexOf("</ol>")).toBeLessThan(html.indexOf("Vraag voorstel aan"));
     });
 
     it("opens the request form of an individual trip", async () => {

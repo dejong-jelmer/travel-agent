@@ -30,16 +30,67 @@ class SocialLinksTest extends TestCase
             );
     }
 
-    public function test_whatsapp_and_sms_use_the_same_number_in_the_form_each_expects(): void
+    public function test_the_links_are_built_from_the_env_values_in_the_form_each_expects(): void
     {
-        $this->assertMatchesRegularExpression('#^https://wa\.me/[1-9]\d+$#', config('socials.whatsapp'));
-        $this->assertSame('sms:+'.substr(config('socials.whatsapp'), strlen('https://wa.me/')), config('socials.sms'));
+        $socials = $this->socialsWithEnv([
+            'SOC_PHONE' => '31600000000',
+            'SOC_INSTA' => 'example',
+            'SOC_LINKEDIN' => 'example-123',
+            'SOC_SIGNAL' => 'abc-DEF_123',
+        ]);
+
+        $this->assertSame([
+            'instagram' => 'https://www.instagram.com/example',
+            'linkedin' => 'https://www.linkedin.com/in/example-123',
+            'whatsapp' => 'https://wa.me/31600000000',
+            'sms' => 'sms:+31600000000',
+            'signal' => 'https://signal.me/#eu/abc-DEF_123',
+        ], $socials);
     }
 
-    public function test_the_signal_link_is_a_username_link_when_set(): void
+    public function test_a_link_whose_env_value_is_not_set_is_null(): void
     {
-        $signal = config('socials.signal');
+        $socials = $this->socialsWithEnv([
+            'SOC_PHONE' => '',
+            'SOC_INSTA' => '',
+            'SOC_LINKEDIN' => '',
+            'SOC_SIGNAL' => '',
+        ]);
 
-        $this->assertTrue($signal === null || str_starts_with($signal, 'https://signal.me/#eu/'));
+        $this->assertSame([
+            'instagram' => null,
+            'linkedin' => null,
+            'whatsapp' => null,
+            'sms' => null,
+            'signal' => null,
+        ], $socials);
+    }
+
+    /**
+     * Reads config/socials.php with the given env values. They go in $_SERVER, which env() reads first, and the
+     * previous values come back afterwards.
+     *
+     * @param  array<string, string>  $values
+     * @return array<string, string|null>
+     */
+    private function socialsWithEnv(array $values): array
+    {
+        $previous = array_map(fn (string $key) => $_SERVER[$key] ?? null, array_combine(array_keys($values), array_keys($values)));
+
+        try {
+            foreach ($values as $key => $value) {
+                $_SERVER[$key] = $value;
+            }
+
+            return require config_path('socials.php');
+        } finally {
+            foreach ($previous as $key => $value) {
+                if ($value === null) {
+                    unset($_SERVER[$key]);
+                } else {
+                    $_SERVER[$key] = $value;
+                }
+            }
+        }
     }
 }

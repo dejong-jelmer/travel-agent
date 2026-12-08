@@ -70,6 +70,9 @@ return [
         'other' => 'Bezienswaardigheid',
     ],
 
+    // Heading above the highlights of a trip without its own highlights_title
+    'highlights_heading_default' => 'Wat je er kunt ontdekken',
+
     // Items
     'item' => [
         'type' => [

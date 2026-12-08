@@ -20,8 +20,7 @@
         "children": "Kind | Kinderen"
     },
     "nav": {
-        "trips": "Reizen",
-        "all_trips": "De reizen",
+        "trips": "De treinreizen",
         "contact": "Contact",
         "about": "Over mij",
         "blog": "Mijn verhalen",
@@ -96,7 +95,13 @@
         "travel_day": "Reisdag",
         "accommodation": "Overnachting",
         "accommodation_text": "Je verblijft in",
-        "transport": "Vervoer"
+        "transport": "Vervoer",
+        "expand_all": "Alles uitklappen",
+        "collapse_all": "Alles inklappen"
+    },
+    "trip_highlights": {
+        "show_more": "Toon nog {count}",
+        "show_less": "Toon minder"
     },
     "itinerary": {
         "day": "Dag",
@@ -341,6 +346,10 @@
                     "confirm": "Toevoegen",
                     "cancel": "Annuleren"
                 },
+                "highlights_title": {
+                    "label": "Kop boven highlights",
+                    "help": "Laat leeg voor de standaardkop: {heading}"
+                },
                 "highlights": {
                     "label": "Hoogtepunten",
                     "title": {
@@ -379,6 +388,10 @@
                     "label": "Sectie over de reis",
                     "none": "Geen",
                     "help": "Deze sectie van de beschrijving krijgt op de reispagina een donkere kaart. De keuzes zijn de H2-koppen in de beschrijving, behalve de eerste: die staat altijd in de bovenste kaart."
+                },
+                "guide_section": {
+                    "label": "Sectie in de ik-vorm",
+                    "help": "Deze sectie van de beschrijving eindigt op de reispagina met je foto en naam, zodat de lezer weet wie er vertelt, en een knop om een vraag te stellen. De keuzes zijn dezelfde als bij de sectie over de reis."
                 },
                 "section_images": {
                     "label": "Foto's bij de beschrijving",
@@ -701,8 +714,8 @@
                     "subtitle": "Zoekmachine optimalisatie"
                 },
                 "trips": {
-                    "title": "Gerelateerde reizen",
-                    "subtitle": "De reizen die bij dit verhaal passen. Ze staan onder het verhaal, en het verhaal staat op hun reispagina."
+                    "title": "Gerelateerde treinreizen",
+                    "subtitle": "De treinreizen die bij dit verhaal passen. Ze staan onder het verhaal, en het verhaal staat op hun reispagina."
                 }
             },
             "fields": {
@@ -917,8 +930,8 @@
     "hero": {
         "title": "Meer mens.",
         "sub_title": "Omdat we reizen.",
-        "tagline": "Treinreizen voor nieuwsgierige mensen die willen ontdekken wat een plek bijzonder maakt.",
-        "cta": "Bekijk de reizen"
+        "tagline": "Treinreizen door Europa voor nieuwsgierige reizigers die meer zoeken dan een afvinklijstje.",
+        "cta": "Bekijk de treinreizen"
     },
     "footer": {
         "contact": "Contact",
@@ -1021,7 +1034,7 @@
     "about": {
         "hero": {
             "title": "Over mij",
-            "sub_title": "Het verhaal achter de reizen"
+            "sub_title": "Het verhaal achter de treinreizen"
         },
         "image_alt": "Historische (trein)reizen in Europa",
         "pullquote": "Reizen die je raken. Verhalen die bijblijven.",
@@ -1037,7 +1050,7 @@
         "intro_heading": "Je kunt overal heen.",
         "intro": [
             "Met een paar klikken heb je een bestemming vol hoogtepunten.\nMaar je wilt niet alleen ergens geweest zijn. Je wilt begrijpen waar je bent.",
-            "Die nieuwsgierigheid ken ik. Die zit er al in zolang ik me kan herinneren."
+            "Die nieuwsgierigheid ken ik. Ik heb hem al zolang ik me kan herinneren."
         ],
         "my_story": [
             "Als mijn vader op reis ging voor zijn werk, keerde ik mijn spaarpot om. Had ik al genoeg voor een ticket? Of ik probeerde in zijn koffer te passen, in de hoop mee te kunnen naar die plekken waar hij souvenirs en vreemde munten van meebracht.",
@@ -1061,7 +1074,7 @@
         ],
         "meet": "Vertel me waar je nieuwsgierig naar bent. Dan kijken we samen welke reis bij je past.",
         "meet_cta": "Plan een gesprek",
-        "meet_cta_secondary": "Bekijk de reizen",
+        "meet_cta_secondary": "Bekijk de treinreizen",
         "follow_instagram": "Volg mij op Instagram",
         "linkedin": "Mijn profiel op LinkedIn"
     },
@@ -1069,8 +1082,8 @@
         "hero_tagline": "Nieuwsgierig naar een reis? Of gewoon een vraag? Ik hoor het graag."
     },
     "home": {
-        "our_trips_heading": "De reizen",
-        "all_trips_link": "Ontdek alle reizen",
+        "our_trips_heading": "De treinreizen",
+        "all_trips_link": "Ontdek alle treinreizen",
         "contact_cta": {
             "eyebrow": "Contact",
             "heading": "Heb je een vraag?",
@@ -1092,7 +1105,7 @@
     "how_it_works": {
         "eyebrow": "Zo gaat het",
         "heading": "In drie stappen op reis",
-        "cta": "Bekijk de reizen",
+        "cta": "Bekijk de treinreizen",
         "steps": {
             "choose": {
                 "title": "Kies je reis",
@@ -1112,8 +1125,8 @@
         "eyebrow": "Je gids",
         "heading_first": "Een bestemming is zo gevonden.",
         "heading_second": "Iets bijzonders niet.",
-        "body_first": "Lijstjes wijzen allemaal naar dezelfde plekken. En je wilt niet thuiskomen met alleen een rij vinkjes. Ik zoek het verhaal achter die plekken, en wat ze met elkaar verbindt.",
-        "body_second": "Als voormalig geschiedenisdocent neem ik je graag mee naar de plekken die mij fascineren.\nHet uitzoeken en regelen laat je aan mij over.",
+        "body_first": "Lijstjes wijzen allemaal naar dezelfde plekken. Maar je zou niet thuis hoeven te komen met alleen een rij vinkjes. Met Omdat We Reizen hoeft dat ook niet meer. Ik zoek het verhaal achter die plekken, en wat ze met elkaar verbindt.",
+        "body_second": "Met ruim tien jaar ervaring als geschiedenisdocent neem ik je mee naar plekken die je niet meer loslaten. Jij staat er straks zelf en ziet waarom ze ertoe doen. Het uitzoeken en regelen laat je aan mij over.",
         "founder_role": "de persoon achter Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, de maker van Omdat We Reizen",
         "about_link": "Over mij",
@@ -1173,7 +1186,6 @@
             "small_personal": "Kleinschalig & persoonlijk",
             "carefree_travel": "Zorgeloos op reis"
         },
-        "highlights_heading": "Wat er te zien en te doen is",
         "testimonials_label": "Ervaringen",
         "key_facts_heading": "Je reis in het kort",
         "trip_items_heading": "Wat zit erbij",
@@ -1195,14 +1207,12 @@
         },
         "extra_trip_info": {
             "title": "Hoe verloopt een aanvraag?",
-            "steps-1": "Je dient een aanvraag in via het formulier op deze pagina",
-            "steps-2": "Ik neem contact met je op om je wensen door te nemen",
-            "steps-3": "Je ontvangt een persoonlijk reisvoorstel",
-            "steps-4": "Bij akkoord regel ik alles en zorg ik dat je tijdig alle reisdocumenten in handen hebt",
+            "steps-1": "Je vraagt via deze pagina een voorstel aan",
+            "steps-2": "Ik neem contact met je op en stuur je een persoonlijk reisvoorstel",
+            "steps-3": "Bij akkoord regel ik alles, en jij stapt in met alles in je reisplan",
             "group_steps-1": "Je kiest een vertrek en doet een aanvraag via deze pagina",
-            "group_steps-2": "Ik neem contact met je op en bevestig of er plek is",
-            "group_steps-3": "Je plek is zeker zodra ik je aanvraag bevestig",
-            "group_steps-4": "Voor vertrek ontvang je alle reisdocumenten"
+            "group_steps-2": "Ik neem contact met je op en bevestig je plek",
+            "group_steps-3": "Je stapt in, met alles geregeld in je reisplan"
         },
         "departures": {
             "title": "Vertrekdata",
@@ -1925,7 +1935,7 @@
                 "upcoming_empty": "Geen andere komende vertrekken.",
                 "past": "Afgerond en geannuleerd",
                 "empty": "Er zijn nog geen vertrekken. Voeg ze toe bij een groepsreis.",
-                "to_trips": "Naar de reizen"
+                "to_trips": "Naar de treinreizen"
             },
             "show": {
                 "title": "Deelnemerslijst",

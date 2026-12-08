@@ -23,17 +23,6 @@ onMounted(() => {
 });
 onBeforeUnmount(() => window.removeEventListener('scroll', updateScrolled));
 
-const navCountries = computed(() => page.props.navCountries ?? []);
-
-// Dropdown items: "All trips" first, then one entry per country
-const tripItems = computed(() => [
-    { label: t('nav.all_trips'), href: route('trips.index') },
-    ...navCountries.value.map(c => ({
-        label: c.name,
-        href: `${route('trips.index')}?land=${c.code}`,
-    })),
-]);
-
 // "More" dropdown: legal/informational links (mirrors the footer)
 const moreItems = computed(() => [
     { label: t('footer.conditions'), href: route('terms') },

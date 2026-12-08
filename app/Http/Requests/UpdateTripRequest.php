@@ -77,7 +77,7 @@ class UpdateTripRequest extends FormRequest
 
         return array_merge(
             TripValidationRules::basic(),
-            TripValidationRules::journeySection($this->input('description')),
+            TripValidationRules::storySections($this->input('description')),
             TripValidationRules::sectionImages($trip),
             TripValidationRules::keyFacts(),
             TripValidationRules::prices(),
