@@ -1,14 +1,37 @@
 <script setup>
-import { BedDouble, Info, MoonStar, TrainFront } from '@lucide/vue';
+import { computed, ref, useId } from 'vue';
+import { BedDouble, ChevronDown, Info, MoonStar, TrainFront } from '@lucide/vue';
 import { useI18n } from 'vue-i18n';
 
-defineProps({
+const props = defineProps({
     // Shape: [{ id, type, day_from, day_to, title, description, accommodation_label, remark, image }], see
     // ItineraryService::forDisplay. A trip without itinerary passes an empty list and the section is not shown.
     items: { type: Array, default: () => [] },
 });
 
 const { t } = useI18n();
+
+// Every day starts collapsed to its header (label, title, accommodation). The text and photo of a collapsed day stay
+// in the page, only hidden with v-show, so search engines still read them. Several days can be open at once.
+const openIds = ref(new Set());
+const bodyIdPrefix = useId();
+
+const bodyId = (item) => `${bodyIdPrefix}-${item.id}`;
+const isOpen = (item) => openIds.value.has(item.id);
+
+const toggle = (item) => {
+    if (isOpen(item)) {
+        openIds.value.delete(item.id);
+    } else {
+        openIds.value.add(item.id);
+    }
+};
+
+const allOpen = computed(() => props.items.length > 0 && props.items.every(isOpen));
+
+const toggleAll = () => {
+    openIds.value = allOpen.value ? new Set() : new Set(props.items.map((item) => item.id));
+};
 
 const isTravelDay = (item) => item.type !== 'stay';
 
@@ -32,6 +55,13 @@ const imageSizes = '(min-width: 1071px) 220px, (min-width: 900px) calc(66.7vw - 
     <BaseCard v-if="items?.length" aria-labelledby="trip-itinerary-heading">
         <SectionHeader id="trip-itinerary-heading">{{ $t('trip_show.itinerary_heading') }}</SectionHeader>
 
+        <div class="flex justify-end -mt-2 mb-4">
+            <button type="button" data-testid="itinerary-toggle-all" @click="toggleAll"
+                class="text-sm font-semibold text-brand-primary underline-offset-4 hover:underline rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
+                {{ allOpen ? $t('trip_itinerary.collapse_all') : $t('trip_itinerary.expand_all') }}
+            </button>
+        </div>
+
         <ol>
             <li v-for="(item, index) in items" :key="item.id"
                 class="grid grid-cols-[32px_minmax(0,1fr)] tablet:grid-cols-[44px_minmax(0,1fr)] gap-x-5">
@@ -54,36 +84,54 @@ const imageSizes = '(min-width: 1071px) 220px, (min-width: 900px) calc(66.7vw - 
                 <!-- The space below an item sits inside it, so the rail line runs on to the next marker -->
                 <div class="min-w-0 [container-type:inline-size]"
                     :class="{ 'pb-8 tablet:pb-9': index < items.length - 1 }">
-                    <p class="text-[12.5px] uppercase tracking-[0.14em] text-brand-primary/85">
-                        {{ label(item) }}
-                    </p>
-                    <h3 class="mt-1 text-[21px] leading-snug font-semibold text-brand-primary">
-                        {{ item.title }}
+                    <!-- The whole header toggles the day: a button inside the heading, as a heading cannot sit inside a
+                         button. It holds only phrasing content, hence spans styled as blocks. -->
+                    <h3>
+                        <button type="button" :aria-expanded="isOpen(item)" :aria-controls="bodyId(item)"
+                            @click="toggle(item)"
+                            class="flex w-full items-start gap-3 text-left rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary">
+                            <span class="block flex-1 min-w-0">
+                                <span class="block text-[12.5px] uppercase tracking-[0.14em] text-brand-primary/85">
+                                    {{ label(item) }}
+                                </span>
+                                <span class="block mt-1 text-[21px] leading-snug font-semibold text-brand-primary">
+                                    {{ item.title }}
+                                </span>
+                                <!-- mt-[3px] centres the 16px icon on the first line of text -->
+                                <span v-if="item.accommodation_label"
+                                    class="flex items-start gap-2 mt-1.5 text-[14px] tablet:text-[14.5px] leading-[1.5] font-normal text-brand-primary/85">
+                                    <BedDouble class="w-4 h-4 mt-[3px] flex-shrink-0" aria-hidden="true" />
+                                    <span>{{ item.accommodation_label }}</span>
+                                </span>
+                            </span>
+                            <!-- Level with the first line of the title, turned over while the day is open -->
+                            <ChevronDown aria-hidden="true"
+                                class="w-5 h-5 mt-7 flex-shrink-0 text-brand-primary transition-transform duration-[250ms] motion-reduce:transition-none"
+                                :class="{ 'rotate-180': isOpen(item) }" />
+                        </button>
                     </h3>
-                    <!-- mt-[3px] centres the 16px icon on the first line of text -->
-                    <p v-if="item.accommodation_label"
-                        class="flex items-start gap-2 mt-1.5 text-[14px] tablet:text-[14.5px] leading-[1.5] text-brand-primary/85">
-                        <BedDouble class="w-4 h-4 mt-[3px] flex-shrink-0" aria-hidden="true" />
-                        <span>{{ item.accommodation_label }}</span>
-                    </p>
 
-                    <!-- Photo above the text, or to the right of it once the column has room for both -->
-                    <div
-                        class="flex flex-col gap-4 mt-4 [@container(min-width:520px)]:flex-row [@container(min-width:520px)]:items-start [@container(min-width:520px)]:gap-6">
-                        <ResponsiveImage v-if="item.image" :image="item.image" :sizes="imageSizes" :alt="item.image.alt || item.title"
-                            loading="lazy"
-                            class="w-full aspect-[16/10] flex-shrink-0 object-cover rounded-xl [@container(min-width:520px)]:order-last [@container(min-width:520px)]:w-[220px] [@container(min-width:520px)]:aspect-[4/3]" />
-                        <div class="flex-1 min-w-0">
-                            <p class="text-[16.5px] leading-[1.75] text-brand-text">
-                                {{ item.description }}
-                            </p>
-                            <p v-if="item.remark"
-                                class="flex items-start gap-2 mt-[14px] text-[14px] tablet:text-[14.5px] leading-[1.5] text-brand-primary/85">
-                                <Info class="w-4 h-4 mt-[3px] flex-shrink-0" aria-hidden="true" />
-                                <span>{{ item.remark }}</span>
-                            </p>
+                    <!-- Photo above the text, or to the right of it once the column has room for both. Fades in when
+                         the day opens; collapsing is instant. -->
+                    <Transition enter-active-class="transition-opacity duration-[250ms] ease-out motion-reduce:transition-none"
+                        enter-from-class="opacity-0">
+                        <div v-show="isOpen(item)" :id="bodyId(item)"
+                            class="flex flex-col gap-4 mt-4 [@container(min-width:520px)]:flex-row [@container(min-width:520px)]:items-start [@container(min-width:520px)]:gap-6">
+                            <ResponsiveImage v-if="item.image" :image="item.image" :sizes="imageSizes" :alt="item.image.alt || item.title"
+                                loading="lazy"
+                                class="w-full aspect-[16/10] flex-shrink-0 object-cover rounded-xl [@container(min-width:520px)]:order-last [@container(min-width:520px)]:w-[220px] [@container(min-width:520px)]:aspect-[4/3]" />
+                            <div class="flex-1 min-w-0">
+                                <p class="text-[16.5px] leading-[1.75] text-brand-text">
+                                    {{ item.description }}
+                                </p>
+                                <p v-if="item.remark"
+                                    class="flex items-start gap-2 mt-[14px] text-[14px] tablet:text-[14.5px] leading-[1.5] text-brand-primary/85">
+                                    <Info class="w-4 h-4 mt-[3px] flex-shrink-0" aria-hidden="true" />
+                                    <span>{{ item.remark }}</span>
+                                </p>
+                            </div>
                         </div>
-                    </div>
+                    </Transition>
                 </div>
             </li>
         </ol>

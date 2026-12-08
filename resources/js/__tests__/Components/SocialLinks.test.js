@@ -10,7 +10,7 @@ vi.mock("@inertiajs/vue3", () => ({
 import SocialLinks from "@/Components/Molecules/SocialLinks.vue";
 import MessageMenu from "@/Components/Molecules/MessageMenu.vue";
 import MessageButton from "@/Components/Atoms/MessageButton.vue";
-import TripPlanCard from "@/Components/Organisms/TripPlanCard.vue";
+import TripGuide from "@/Components/Organisms/TripGuide.vue";
 import Trust from "@/Components/Organisms/Trust.vue";
 import TripDepartures from "@/Components/Organisms/TripDepartures.vue";
 import { useSocials } from "@/Composables/useSocials.js";
@@ -267,8 +267,8 @@ describe("MessageButton", () => {
     });
 });
 
-describe("TripPlanCard", () => {
-    const mountCard = () => mount(TripPlanCard, {
+describe("TripGuide", () => {
+    const mountCard = () => mount(TripGuide, {
         props: { tripName: "De Vézère-vallei & Bordeaux" },
         global: { stubs: { BaseCard: { template: "<section><slot /></section>" }, Button: { template: "<button><slot /></button>" } } },
     });

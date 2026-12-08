@@ -49,12 +49,7 @@ function submit() {
             <div
                 class="grid grid-cols-1 tablet:grid-cols-[1.15fr_1fr] gap-8 laptop:gap-12 tablet:items-end mb-12">
                 <div>
-                    <div class="flex items-center gap-3 mb-5">
-                        <span class="block w-10 h-0.5 bg-brand-accent"></span>
-                        <span class="text-xs font-semibold tracking-[0.22em] uppercase text-brand-accent">
-                            {{ $t('newsletter.eyebrow') }}
-                        </span>
-                    </div>
+                    <Eyebrow class="mb-5">{{ $t('newsletter.eyebrow') }}</Eyebrow>
                     <h2
                         class="font-bold text-brand-primary leading-[1.05] tracking-[-0.01em] text-4xl tablet:text-5xl laptop:text-[56px]">
                         {{ $t('newsletter.heading') }}

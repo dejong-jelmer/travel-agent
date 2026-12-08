@@ -70,6 +70,9 @@ return [
         'other' => 'Sight',
     ],
 
+    // Heading above the highlights of a trip without its own highlights_title
+    'highlights_heading_default' => 'What you can discover there',
+
     // Items
     'item' => [
         'type' => [

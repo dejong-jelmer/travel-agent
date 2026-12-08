@@ -21,6 +21,7 @@ class TripValidationRules
     {
         return [
             'name' => ['required', 'string', 'max:255'],
+            'highlights_title' => ['nullable', 'string', 'max:'.Trip::MAX_HIGHLIGHTS_TITLE_LENGTH],
             'highlights' => ['nullable', 'array'],
             'highlights.*.title' => ['nullable', 'string', 'max:255', 'distinct:ignore_case', 'required_with:highlights.*.description,highlights.*.label'],
             'highlights.*.description' => ['nullable', 'string', 'max:500'],
@@ -33,10 +34,10 @@ class TripValidationRules
     }
 
     /**
-     * The journey section is empty or the key of a section in the submitted description. The first section opens
-     * the trip page in the top card and cannot be chosen.
+     * The journey section and the guide section are each empty or the key of a section in the submitted
+     * description. The first section opens the trip page in the top card and cannot be chosen.
      */
-    public static function journeySection(mixed $description): array
+    public static function storySections(mixed $description): array
     {
         $keys = array_column(
             app(TripContentParser::class)->storySections(is_string($description) ? $description : null),
@@ -45,6 +46,7 @@ class TripValidationRules
 
         return [
             'journey_section' => ['nullable', 'string', Rule::in($keys)],
+            'guide_section' => ['nullable', 'string', Rule::in($keys)],
         ];
     }
 
