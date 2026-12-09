@@ -63,6 +63,10 @@ return [
         'guide_section.in' => 'Choose a section from the description, or choose "None".',
         'section_images.*.integer' => 'Choose a photo from the gallery of this trip, or choose "No photo".',
         'section_images.*.in' => 'Choose a photo from the gallery of this trip, or choose "No photo".',
+        'faqs.*.question.required' => 'Enter a question, or remove this row.',
+        'faqs.*.question.max' => 'A question can contain at most :max characters.',
+        'faqs.*.answer.required' => 'Enter an answer to this question.',
+        'faqs.*.id.exists' => 'This question does not belong to this trip. Reload the page.',
 
         // Main booker
         'main_booker' => [

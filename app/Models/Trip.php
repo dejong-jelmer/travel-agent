@@ -38,6 +38,7 @@ use Illuminate\Support\Str;
  * @property Image|null $heroImage
  * @property HeroFocus|null $hero_focus
  * @property \Illuminate\Database\Eloquent\Collection<int, Itinerary> $itineraries
+ * @property \Illuminate\Database\Eloquent\Collection<int, Faq> $faqs
  * @property array<int, array{value: string, label: string}> $transport_formatted
  * @property bool|null $has_night_train
  * @property TripType $type
@@ -237,6 +238,16 @@ class Trip extends Model
     public function itineraries(): HasMany
     {
         return $this->hasMany(Itinerary::class)->orderBy('order');
+    }
+
+    /**
+     * The frequently asked questions of the trip, in the order set in the admin.
+     *
+     * @return HasMany<Faq, $this>
+     */
+    public function faqs(): HasMany
+    {
+        return $this->hasMany(Faq::class)->orderBy('order');
     }
 
     /**
@@ -753,6 +764,31 @@ class Trip extends Model
         }
 
         return $schema;
+    }
+
+    /**
+     * Build a schema.org FAQPage JSON-LD object from the trip's frequently asked questions, in the order of the trip
+     * page, or null for a trip without any: a page without visible questions gets no FAQPage.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function toFaqPageSchema(): ?array
+    {
+        if ($this->faqs->isEmpty()) {
+            return null;
+        }
+
+        return [
+            '@type' => 'FAQPage',
+            'mainEntity' => $this->faqs->map(fn (Faq $faq) => [
+                '@type' => 'Question',
+                'name' => $faq->question,
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => $faq->answer,
+                ],
+            ])->values()->all(),
+        ];
     }
 
     /**

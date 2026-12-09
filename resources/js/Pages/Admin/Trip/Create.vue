@@ -45,6 +45,7 @@ const form = useForm({
     highlights: [],
     key_facts: [],
     items: [],
+    faqs: [],
     prices: [],
     blocked_dates: { dates: [], weekdays: [] },
     practical_info: initializePracticalInfo(),

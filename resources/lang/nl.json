@@ -235,6 +235,7 @@
                 "basic": "Reis Details",
                 "media": "Media",
                 "items": "Inclusief/exclusief",
+                "faqs": "Veelgestelde vragen",
                 "practical": "Praktische info",
                 "meta": "Meta"
             },
@@ -300,6 +301,22 @@
                 "price": {
                     "label": "Prijs per persoon",
                     "placeholder": "bijv. 1499"
+                },
+                "faqs": {
+                    "label": "Veelgestelde vragen",
+                    "help": "Deze vragen staan onderaan de reispagina, in deze volgorde. Sleep een vraag aan de greep om hem te verplaatsen.",
+                    "item": "Vraag {n}",
+                    "add": "Vraag toevoegen",
+                    "empty": "Nog geen veelgestelde vraag toegevoegd",
+                    "drag": "Sleep om de volgorde te wijzigen",
+                    "question": {
+                        "label": "Vraag",
+                        "placeholder": "bijv. Hoeveel bagage kan ik meenemen in de trein?"
+                    },
+                    "answer": {
+                        "label": "Antwoord",
+                        "placeholder": "Het antwoord zoals het op de reispagina komt te staan"
+                    }
                 },
                 "prices": {
                     "season": "Seizoen {n}",
@@ -1189,6 +1206,7 @@
         "testimonials_label": "Ervaringen",
         "key_facts_heading": "Je reis in het kort",
         "trip_items_heading": "Wat zit erbij",
+        "faq_heading": "Veelgestelde vragen",
         "inquiry": {
             "title": "Plan deze reis",
             "price_from": "Richtprijs €{price},- p.p.",

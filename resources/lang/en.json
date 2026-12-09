@@ -235,6 +235,7 @@
                 "basic": "Trip Details",
                 "media": "Media",
                 "items": "Inclusive/exclusive",
+                "faqs": "Frequently asked questions",
                 "practical": "Praktische info",
                 "meta": "Meta"
             },
@@ -300,6 +301,22 @@
                 "price": {
                     "label": "Price per person",
                     "placeholder": "e.g. 1499"
+                },
+                "faqs": {
+                    "label": "Frequently asked questions",
+                    "help": "These questions are shown at the bottom of the trip page, in this order. Drag a question by its handle to move it.",
+                    "item": "Question {n}",
+                    "add": "Add question",
+                    "empty": "No frequently asked questions added yet",
+                    "drag": "Drag to change the order",
+                    "question": {
+                        "label": "Question",
+                        "placeholder": "e.g. How much luggage can I take on the train?"
+                    },
+                    "answer": {
+                        "label": "Answer",
+                        "placeholder": "The answer as it will appear on the trip page"
+                    }
                 },
                 "prices": {
                     "season": "Season {n}",
@@ -1192,6 +1209,7 @@
         "testimonials_label": "Testimonials",
         "key_facts_heading": "Your trip at a glance",
         "trip_items_heading": "What's included",
+        "faq_heading": "Frequently asked questions",
         "inquiry": {
             "title": "Plan this trip",
             "price_from": "From €{price},- p.p.",

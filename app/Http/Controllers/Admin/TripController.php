@@ -111,6 +111,8 @@ class TripController extends Controller
             // Sync trip items
             $this->tripItemService->syncTripItems($trip, $request->input('items'));
 
+            $this->syncFaqs($trip, $request->validated('faqs', []));
+
             // Sync trip prices
             $this->syncPrices($trip, $request->input('prices', []));
         });
@@ -138,7 +140,7 @@ class TripController extends Controller
     public function edit(Trip $trip): Response
     {
         return Inertia::render('Admin/Trip/Edit', [
-            'trip' => $trip->load(['heroImage', 'images', 'destinations', 'items', 'prices']),
+            'trip' => $trip->load(['heroImage', 'images', 'destinations', 'items', 'faqs', 'prices']),
             'destinations' => Destination::all(),
             'typeOptions' => ItemType::options(),
             'transportOptions' => Transport::options(),
@@ -198,6 +200,8 @@ class TripController extends Controller
             $trip->items()->delete();
             $this->tripItemService->syncTripItems($trip, $request->input('items'));
 
+            $this->syncFaqs($trip, $request->validated('faqs', []));
+
             // Sync trip prices
             $this->syncPrices($trip, $request->input('prices', []));
         });
@@ -226,6 +230,35 @@ class TripController extends Controller
             ->map(fn (array $section) => ['id' => $section['key'], 'name' => $section['title']])
             ->values()
             ->all();
+    }
+
+    /**
+     * Save the frequently asked questions in the submitted order: a row with an id updates that question, a row without
+     * one adds a question, and the questions of the trip that were left out are deleted.
+     *
+     * @param  array<int, array{id?: int|string|null, question: string, answer: string}>  $faqs
+     */
+    private function syncFaqs(Trip $trip, array $faqs): void
+    {
+        $trip->faqs()->whereNotIn('id', array_filter(array_column($faqs, 'id')))->delete();
+
+        // The validated data lists the rows with an id first, as the rule for the id adds those keys before the others:
+        // the keys still hold the submitted order
+        ksort($faqs);
+
+        foreach (array_values($faqs) as $index => $faq) {
+            $attributes = [
+                'question' => $faq['question'],
+                'answer' => $faq['answer'],
+                'order' => $index + 1,
+            ];
+
+            if (filled($faq['id'] ?? null)) {
+                $trip->faqs()->findOrFail($faq['id'])->update($attributes);
+            } else {
+                $trip->faqs()->create($attributes);
+            }
+        }
     }
 
     /**

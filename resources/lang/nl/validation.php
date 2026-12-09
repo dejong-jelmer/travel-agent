@@ -63,6 +63,10 @@ return [
         'guide_section.in' => 'Kies een sectie die in de beschrijving staat, of kies "Geen".',
         'section_images.*.integer' => 'Kies een foto uit de galerij van deze reis, of kies "Geen foto".',
         'section_images.*.in' => 'Kies een foto uit de galerij van deze reis, of kies "Geen foto".',
+        'faqs.*.question.required' => 'Vul een vraag in, of verwijder deze rij.',
+        'faqs.*.question.max' => 'Een vraag mag maximaal :max tekens bevatten.',
+        'faqs.*.answer.required' => 'Vul een antwoord in bij deze vraag.',
+        'faqs.*.id.exists' => 'Deze vraag hoort niet bij deze reis. Laad de pagina opnieuw.',
 
         // Main booker
         'main_booker' => [
