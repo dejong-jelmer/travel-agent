@@ -267,6 +267,14 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                         :class="selected
                                             ? 'border-primary-default text-primary-default'
                                             : 'border-transparent text-gray-700/50 hover:text-gray-700 hover:border-gray-300'">
+                                        {{ t('forms.trip.tabs.faqs') }}
+                                    </div>
+                                </Tab>
+                                <Tab v-slot="{ selected }" class="outline-none">
+                                    <div class="py-4 px-1 border-b-2 font-medium text-sm transition-colors cursor-pointer"
+                                        :class="selected
+                                            ? 'border-primary-default text-primary-default'
+                                            : 'border-transparent text-gray-700/50 hover:text-gray-700 hover:border-gray-300'">
                                         {{ t('forms.trip.tabs.meta') }}
                                     </div>
                                 </Tab>
@@ -343,6 +351,10 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                         v-model="form.practical_info[key]"
                                         :feedback="form.errors[`practical_info.${key}`]" />
                                 </template>
+                            </TabPanel>
+
+                            <TabPanel class="p-6">
+                                <TripFaqsManager :faqs="form.faqs" :errors="form.errors" />
                             </TabPanel>
 
                             <TabPanel class="p-6 space-y-6">

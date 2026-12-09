@@ -39,6 +39,11 @@ const props = defineProps({
         type: Array,
         default: () => []
     },
+    // Shape: [{ id, question, answer }], the frequently asked questions of the trip in their order, see TripFaq
+    faqs: {
+        type: Array,
+        default: () => []
+    },
     // Shape: see RelatedStories. The published stories that go with this trip, newest first
     stories: {
         type: Array,
@@ -307,6 +312,9 @@ const contactUrl = computed(() => {
                         <TripPlanSteps v-reveal :is-group-trip="isGroupTrip" @request="openRequest"
                             @choose-departure="jumpToDepartures" />
                     </div>
+
+                    <!-- Frequently asked questions: after the plan, as reference once the request has been pointed out -->
+                    <TripFaq :faqs="faqs" />
 
                     <!-- Stories that go with this trip -->
                     <RelatedStories v-reveal :stories="stories" />
