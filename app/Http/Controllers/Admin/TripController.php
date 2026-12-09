@@ -242,6 +242,10 @@ class TripController extends Controller
     {
         $trip->faqs()->whereNotIn('id', array_filter(array_column($faqs, 'id')))->delete();
 
+        // Loaded once: the validation ensures every submitted id is among them, and a question that did not change is
+        // not written at all
+        $existing = $trip->faqs()->get()->keyBy('id');
+
         // The keys are the submitted positions and the only source of the order: the validated data does not keep the
         // rows in that order (the rule for the id adds the rows that have one first)
         ksort($faqs);
@@ -254,7 +258,7 @@ class TripController extends Controller
             ];
 
             if (filled($faq['id'] ?? null)) {
-                $trip->faqs()->findOrFail($faq['id'])->update($attributes);
+                $existing[$faq['id']]->update($attributes);
             } else {
                 $trip->faqs()->create($attributes);
             }
