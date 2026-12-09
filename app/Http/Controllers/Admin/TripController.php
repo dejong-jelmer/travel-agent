@@ -240,14 +240,13 @@ class TripController extends Controller
      */
     private function syncFaqs(Trip $trip, array $faqs): void
     {
-        $trip->faqs()->whereNotIn('id', array_filter(array_column($faqs, 'id')))->delete();
+        $trip->faqs()->whereNotIn('id', array_filter(array_column($faqs, 'id'), fn ($id) => filled($id)))->delete();
 
-        // Loaded once: the validation ensures every submitted id is among them, and a question that did not change is
-        // not written at all
-        $existing = $trip->faqs()->get()->keyBy('id');
+        // Loaded once, so a question that did not change is not written at all. One deleted since the validation
+        // gives a 404, as a missing model does elsewhere.
+        $existing = $trip->faqs()->get();
 
-        // The keys are the submitted positions and the only source of the order: the validated data does not keep the
-        // rows in that order (the rule for the id adds the rows that have one first)
+        // Each row is keyed by its position in the form: sorted on those keys, the rows are in the submitted order
         ksort($faqs);
 
         foreach (array_values($faqs) as $index => $faq) {
@@ -258,7 +257,7 @@ class TripController extends Controller
             ];
 
             if (filled($faq['id'] ?? null)) {
-                $existing[$faq['id']]->update($attributes);
+                $existing->findOrFail($faq['id'])->update($attributes);
             } else {
                 $trip->faqs()->create($attributes);
             }
