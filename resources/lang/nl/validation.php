@@ -66,6 +66,7 @@ return [
         'faqs.*.question.required' => 'Vul een vraag in, of verwijder deze rij.',
         'faqs.*.question.max' => 'Een vraag mag maximaal :max tekens bevatten.',
         'faqs.*.answer.required' => 'Vul een antwoord in bij deze vraag.',
+        'faqs.*.answer.max' => 'Een antwoord mag maximaal :max tekens bevatten.',
         'faqs.*.id.exists' => 'Deze vraag hoort niet bij deze reis. Laad de pagina opnieuw.',
 
         // Main booker

@@ -201,6 +201,31 @@ class TripFaqTest extends TestCase
         $this->assertSame(0, $this->trip->faqs()->count());
     }
 
+    public function test_trip_update_accepts_an_answer_of_the_maximum_length(): void
+    {
+        $this->actingAsAdmin();
+        $answer = Str::repeat('a', Faq::MAX_ANSWER_LENGTH);
+
+        $this->post(route('admin.trips.update', $this->trip), $this->baseTripData([
+            'faqs' => [['question' => 'Vraag?', 'answer' => $answer]],
+        ]))->assertSessionHasNoErrors();
+
+        $this->assertSame($answer, $this->trip->faqs()->value('answer'));
+    }
+
+    public function test_trip_update_rejects_an_answer_that_is_too_long_with_its_own_message(): void
+    {
+        $this->actingAsAdmin();
+
+        $this->post(route('admin.trips.update', $this->trip), $this->baseTripData([
+            'faqs' => [['question' => 'Vraag?', 'answer' => Str::repeat('a', Faq::MAX_ANSWER_LENGTH + 1)]],
+        ]))->assertSessionHasErrors([
+            'faqs.0.answer' => str_replace(':max', (string) Faq::MAX_ANSWER_LENGTH, trans('validation.custom')['faqs.*.answer.max']),
+        ]);
+
+        $this->assertSame(0, $this->trip->faqs()->count());
+    }
+
     public function test_trip_update_rejects_a_faq_of_another_trip(): void
     {
         $this->actingAsAdmin();

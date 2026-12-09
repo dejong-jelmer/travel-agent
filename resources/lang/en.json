@@ -304,7 +304,7 @@
                 },
                 "faqs": {
                     "label": "Frequently asked questions",
-                    "help": "These questions are shown at the bottom of the trip page, in this order. Drag a question by its handle to move it.",
+                    "help": "These questions are shown at the bottom of the trip page, in this order. Drag a question by its handle to move it. A question can contain at most {question} characters, an answer at most {answer}.",
                     "item": "Question {n}",
                     "add": "Add question",
                     "empty": "No frequently asked questions added yet",

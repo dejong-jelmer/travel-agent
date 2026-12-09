@@ -19,8 +19,9 @@ const props = defineProps({
     },
 })
 
-// Keep in sync with Faq::MAX_QUESTION_LENGTH
+// Keep in sync with Faq::MAX_QUESTION_LENGTH and Faq::MAX_ANSWER_LENGTH
 const QUESTION_MAX_LENGTH = 255
+const ANSWER_MAX_LENGTH = 2000
 
 // A new question has no id to key its row on, so every row gets a key of its own for as long as the page is open
 const rowKeys = new WeakMap()
@@ -80,7 +81,7 @@ onBeforeUnmount(() => sortable?.destroy())
                 {{ t('forms.trip.fields.faqs.label') }}
             </h3>
             <p class="mt-2 text-xs text-gray-700/30">
-                {{ t('forms.trip.fields.faqs.help') }}
+                {{ t('forms.trip.fields.faqs.help', { question: QUESTION_MAX_LENGTH, answer: ANSWER_MAX_LENGTH }) }}
             </p>
         </div>
 
@@ -119,6 +120,7 @@ onBeforeUnmount(() => sortable?.destroy())
                     :placeholder="t('forms.trip.fields.faqs.answer.placeholder')"
                     :required="true"
                     :rows="4"
+                    :maxlength="ANSWER_MAX_LENGTH"
                     v-model="faq.answer"
                     :feedback="errors?.[`faqs.${index}.answer`]"
                 />

@@ -304,7 +304,7 @@
                 },
                 "faqs": {
                     "label": "Veelgestelde vragen",
-                    "help": "Deze vragen staan onderaan de reispagina, in deze volgorde. Sleep een vraag aan de greep om hem te verplaatsen.",
+                    "help": "Deze vragen staan onderaan de reispagina, in deze volgorde. Sleep een vraag aan de greep om hem te verplaatsen. Een vraag mag maximaal {question} tekens bevatten, een antwoord maximaal {answer}.",
                     "item": "Vraag {n}",
                     "add": "Vraag toevoegen",
                     "empty": "Nog geen veelgestelde vraag toegevoegd",

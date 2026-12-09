@@ -20,6 +20,8 @@ class Faq extends Model
 
     public const MAX_QUESTION_LENGTH = 255;
 
+    public const MAX_ANSWER_LENGTH = 2000;
+
     protected $fillable = [
         'question',
         'answer',

@@ -66,6 +66,7 @@ return [
         'faqs.*.question.required' => 'Enter a question, or remove this row.',
         'faqs.*.question.max' => 'A question can contain at most :max characters.',
         'faqs.*.answer.required' => 'Enter an answer to this question.',
+        'faqs.*.answer.max' => 'An answer can contain at most :max characters.',
         'faqs.*.id.exists' => 'This question does not belong to this trip. Reload the page.',
 
         // Main booker

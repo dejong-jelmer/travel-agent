@@ -207,7 +207,7 @@ class TripValidationRules
                 ? ['nullable', 'integer', 'distinct', Rule::exists(Faq::class, 'id')->where('trip_id', $trip->id)]
                 : ['prohibited'],
             'faqs.*.question' => ['required', 'string', 'max:'.Faq::MAX_QUESTION_LENGTH],
-            'faqs.*.answer' => ['required', 'string'],
+            'faqs.*.answer' => ['required', 'string', 'max:'.Faq::MAX_ANSWER_LENGTH],
         ];
     }
 
