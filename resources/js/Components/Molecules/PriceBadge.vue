@@ -8,7 +8,7 @@ const props = defineProps({
     },
     prefix: {
         type: String,
-        default: 'Vanaf'
+        default: 'Richtprijs'
     },
     expected: {
         type: Boolean,

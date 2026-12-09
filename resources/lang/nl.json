@@ -40,7 +40,7 @@
         "filter_destination": "Bestemming",
         "filter_transport": "Vervoer",
         "filter_duration": "Reisdagen",
-        "filter_price": "Vanaf prijs",
+        "filter_price": "Richtprijs",
         "filter_days_unit": "dagen",
         "empty_title": "Helaas zijn er nog geen reizen beschikbaar."
     },
@@ -826,7 +826,7 @@
             "booking_request": "boekingsaanvraag",
             "two_working_days": "twee werkdagen",
             "trip_label": "Reis",
-            "price_from": "Vanaf",
+            "price_from": "Richtprijs",
             "per_person": "p.p.",
             "choose_date": "Kies een {date} voor vertrek",
             "date": "datum",
@@ -1151,7 +1151,7 @@
     "trip_show": {
         "related_stories": "Lees ook",
         "hero": {
-            "from_price": "Vanaf €{price},-",
+            "from_price": "Richtprijs €{price},-",
             "days": "{duration} dagen",
             "per_person": "p.p.",
             "expected": "Verwacht",
@@ -1173,7 +1173,7 @@
         },
         "sidebar": {
             "trip_overview": "Reis overzicht",
-            "from": "Vanaf:",
+            "from": "Richtprijs:",
             "per_person": "p.p.",
             "duration": "Duur:",
             "days_label": "dagen",
@@ -1191,7 +1191,7 @@
         "trip_items_heading": "Wat zit erbij",
         "inquiry": {
             "title": "Plan deze reis",
-            "price_from": "Vanaf €{price},- p.p.",
+            "price_from": "Richtprijs €{price},- p.p.",
             "expected": "Prijs op aanvraag",
             "duration_label": "{duration} dagen",
             "explanation": "Ik kijk graag met je naar de beste periode en je voorkeuren.",

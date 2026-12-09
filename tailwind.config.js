@@ -91,8 +91,8 @@ export default {
                             marginTop: theme("spacing.0"),
                             marginBottom: theme("spacing.4"),
                             [`@media (min-width: ${screens.tablet})`]: {
-                                fontSize: theme("fontSize.lg")[0],
-                                lineHeight: theme("fontSize.xl")[1].lineHeight,
+                                fontSize: theme("fontSize.base")[0],
+                                lineHeight: theme("fontSize.base")[1].lineHeight,
                             },
                         },
                     },
