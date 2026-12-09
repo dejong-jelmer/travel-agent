@@ -60,7 +60,7 @@ const STEPS = 3;
                 </div>
                 <div v-else class="space-y-4 text-base text-brand-text leading-relaxed">
                     <p>
-                        De getoonde prijs is een vanaf prijs per persoon, op basis van twee personen. Inclusief btw,
+                        De getoonde prijs is een richtprijs prijs per persoon, op basis van twee personen. Inclusief btw,
                         bijdrage garantiefonds en boekingskosten. Wat je uiteindelijk betaalt hangt af van wanneer
                         je gaat en met hoeveel personen je reist.
                     </p>

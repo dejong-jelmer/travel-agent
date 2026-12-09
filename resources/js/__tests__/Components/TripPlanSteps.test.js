@@ -13,7 +13,7 @@ describe("TripPlanSteps", () => {
 
         expect(wrapper.findAll("ol li")).toHaveLength(3);
         expect(wrapper.text()).toContain("Ik neem contact met je op en stuur je een persoonlijk reisvoorstel");
-        expect(wrapper.text()).toContain("De getoonde prijs is een vanaf prijs per persoon");
+        expect(wrapper.text()).toContain("De getoonde prijs is een pichtprijs prijs per persoon");
     });
 
     it("tells in three steps how a request for a group trip goes and what the price holds", () => {
