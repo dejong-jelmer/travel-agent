@@ -242,8 +242,8 @@ class TripController extends Controller
     {
         $trip->faqs()->whereNotIn('id', array_filter(array_column($faqs, 'id')))->delete();
 
-        // The validated data lists the rows with an id first, as the rule for the id adds those keys before the others:
-        // the keys still hold the submitted order
+        // The keys are the submitted positions and the only source of the order: the validated data does not keep the
+        // rows in that order (the rule for the id adds the rows that have one first)
         ksort($faqs);
 
         foreach (array_values($faqs) as $index => $faq) {

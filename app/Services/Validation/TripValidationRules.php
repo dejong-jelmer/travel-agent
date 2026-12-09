@@ -197,13 +197,15 @@ class TripValidationRules
 
     /**
      * The frequently asked questions, in display order. A row with an id updates that question, which has to belong
-     * to the trip being saved; a new trip has none yet, so no id passes on create.
+     * to the trip being saved; a new trip has no questions yet, so on create a row cannot have an id.
      */
     public static function faqs(?Trip $trip = null): array
     {
         return [
             'faqs' => ['nullable', 'array'],
-            'faqs.*.id' => ['nullable', 'integer', 'distinct', Rule::exists(Faq::class, 'id')->where('trip_id', $trip?->id)],
+            'faqs.*.id' => $trip
+                ? ['nullable', 'integer', 'distinct', Rule::exists(Faq::class, 'id')->where('trip_id', $trip->id)]
+                : ['prohibited'],
             'faqs.*.question' => ['required', 'string', 'max:'.Faq::MAX_QUESTION_LENGTH],
             'faqs.*.answer' => ['required', 'string'],
         ];
