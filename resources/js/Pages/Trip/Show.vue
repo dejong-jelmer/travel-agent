@@ -246,7 +246,7 @@ const contactUrl = computed(() => {
 
                     <!-- First description section, key facts & gallery -->
                     <BaseCard padding="compact" aria-labelledby="trip-about-heading">
-                        <SectionHeader id="trip-about-heading">{{ t('trip_show.about_trip', { trip: trip.name }) }}</SectionHeader>
+                        <SectionHeader as="p" id="trip-about-heading">{{ t('trip_show.about_trip', { trip: trip.name }) }}</SectionHeader>
 
                         <!-- First description section and key facts: stacked on smaller screens, 60/40 from laptop up.
                              Whichever is missing leaves the other at full width. -->
