@@ -7,6 +7,7 @@ use App\Enums\Destination\TravelInfo;
 use App\Enums\Trip\PracticalInfo;
 use App\Http\Controllers\Traits\HasPageMetadata;
 use App\Models\BlogPost;
+use App\Models\Faq;
 use App\Models\Testimonial;
 use App\Models\Trip;
 use App\Services\CountryService;
@@ -53,7 +54,7 @@ class TripController extends Controller
      */
     public function show(Trip $trip): Response
     {
-        $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'itineraries.image', 'items', 'prices', 'visibleDepartures']);
+        $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'itineraries.image', 'items', 'faqs', 'prices', 'visibleDepartures']);
 
         $departures = $this->departures->forTrip($trip);
 
@@ -61,21 +62,28 @@ class TripController extends Controller
             ->add(__('trip.title_index'), route('trips.index'))
             ->add($trip->name);
 
+        $jsonLd = array_merge($trip->toTouristTripSchema($departures), [
+            'provider' => $this->travelAgencySchema(),
+        ]);
+
+        // The FAQPage only goes along when the page shows questions
+        if ($faqPage = $trip->toFaqPageSchema()) {
+            $jsonLd = ['@graph' => [$jsonLd, $faqPage]];
+        }
+
         $seo = $this->shareSeo(overrides: [
             'title' => $trip->meta_title.' | '.config('app.name'),
             'description' => $trip->meta_description,
             ...$this->ogImageSeo($this->ogImages->forImage($trip->heroImage, $trip->heroImage?->alt ?: $trip->name)),
             // Same sizes as the hero image in TripHero
             ...$this->preloadImageSeo($trip->heroImage, '100vw'),
-        ], jsonLd: array_merge($trip->toTouristTripSchema($departures), [
-            'provider' => $this->travelAgencySchema(),
-        ]), breadcrumbs: $breadcrumbs);
+        ], jsonLd: $jsonLd, breadcrumbs: $breadcrumbs);
 
         return Inertia::render('Trip/Show', [
             'title' => $seo['title'],
-            // The description is only sent split into sections, the highlights, their heading and the itinerary only
-            // ready for display, so none of them goes along twice
-            'trip' => $trip->makeHidden(['description', 'highlights', 'highlights_title', 'itineraries', 'visibleDepartures'])->append(['type_display', 'format_display']),
+            // The description is only sent split into sections, the highlights, their heading, the itinerary and the
+            // questions only ready for display, so none of them goes along twice
+            'trip' => $trip->makeHidden(['description', 'highlights', 'highlights_title', 'itineraries', 'faqs', 'visibleDepartures'])->append(['type_display', 'format_display']),
             // The departures of a group trip that can still be requested; empty for an individual trip
             'departures' => $departures,
             'departureFees' => $this->departures->feesPerBooking(),
@@ -85,6 +93,7 @@ class TripController extends Controller
             'highlightsHeading' => $trip->highlights_heading,
             'itinerary' => $this->itineraries->forDisplay($trip),
             'testimonials' => $this->testimonials($trip),
+            'faqs' => $this->faqs($trip),
             'stories' => $this->stories($trip),
             'tripItems' => TripItemService::aggregate($trip),
             'practicalSections' => PracticalInfo::labels(),
@@ -150,6 +159,24 @@ class TripController extends Controller
     {
         return $trip->testimonials()->forDisplay()->get()
             ->map(fn (Testimonial $testimonial) => $testimonial->toDisplay())
+            ->all();
+    }
+
+    /**
+     * The frequently asked questions of the trip in their order, with only what the page shows. Without questions the
+     * list is empty and the section is not shown.
+     *
+     * @return list<array{id: int, question: string, answer: string}>
+     */
+    private function faqs(Trip $trip): array
+    {
+        return $trip->faqs
+            ->map(fn (Faq $faq) => [
+                'id' => $faq->id,
+                'question' => $faq->question,
+                'answer' => $faq->answer,
+            ])
+            ->values()
             ->all();
     }
 

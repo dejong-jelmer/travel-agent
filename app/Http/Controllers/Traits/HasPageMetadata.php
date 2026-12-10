@@ -42,7 +42,8 @@ trait HasPageMetadata
      * @param  array  $overrides  Custom SEO values to override defaults
      * @param  string|null  $key  Translation key
      * @param  array|null  $jsonLd  Custom JSON-LD schema: null → generic TravelAgency
-     *                              fallback, [] → no schema, array → that exact schema
+     *                              fallback, [] → no schema, array → that exact schema,
+     *                              ['@graph' => [...]] → several nodes
      * @param  BreadcrumbTrail|null  $breadcrumbs  Trail added to the schema as a BreadcrumbList
      * @return array SEO metadata array with title, description, og_image, jsonLd
      */
@@ -51,9 +52,11 @@ trait HasPageMetadata
         $seo = $this->pageSeo($key, $overrides);
         $schema = $jsonLd ?? $this->getJsonLd();
 
-        // The BreadcrumbList sits next to the page schema in a @graph, so one script tag holds both.
+        // The BreadcrumbList sits next to the page schema in a @graph, so one script tag holds both. A page schema that
+        // is a @graph itself (several nodes, such as a trip with its FAQPage) gets the BreadcrumbList added to it.
         if ($breadcrumbs) {
-            $schema = ['@graph' => array_values(array_filter([$schema, $breadcrumbs->toSchema()]))];
+            $nodes = $schema['@graph'] ?? [$schema];
+            $schema = ['@graph' => array_values(array_filter([...$nodes, $breadcrumbs->toSchema()]))];
         }
 
         // Every schema gets the context, regardless of where it was built.

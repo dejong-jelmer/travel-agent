@@ -38,6 +38,7 @@ const form = useForm({
     hero_image_alt: props.trip.hero_image?.alt ?? '',
     images: props.trip.image_paths ?? [],
     items: props.trip.items ?? [],
+    faqs: props.trip.faqs?.map(({ id, question, answer }) => ({ id, question, answer })) ?? [],
     prices: props.trip.prices?.map(p => ({
         id: p.id,
         base_price_pp: p.base_price_pp / 100,

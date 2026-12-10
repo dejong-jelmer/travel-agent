@@ -39,6 +39,11 @@ const props = defineProps({
         type: Array,
         default: () => []
     },
+    // Shape: [{ id, question, answer }], the frequently asked questions of the trip in their order, see TripFaq
+    faqs: {
+        type: Array,
+        default: () => []
+    },
     // Shape: see RelatedStories. The published stories that go with this trip, newest first
     stories: {
         type: Array,
@@ -246,7 +251,7 @@ const contactUrl = computed(() => {
 
                     <!-- First description section, key facts & gallery -->
                     <BaseCard padding="compact" aria-labelledby="trip-about-heading">
-                        <SectionHeader id="trip-about-heading">{{ t('trip_show.about_trip', { trip: trip.name }) }}</SectionHeader>
+                        <SectionHeader as="p" id="trip-about-heading">{{ t('trip_show.about_trip', { trip: trip.name }) }}</SectionHeader>
 
                         <!-- First description section and key facts: stacked on smaller screens, 60/40 from laptop up.
                              Whichever is missing leaves the other at full width. -->
@@ -307,6 +312,9 @@ const contactUrl = computed(() => {
                         <TripPlanSteps v-reveal :is-group-trip="isGroupTrip" @request="openRequest"
                             @choose-departure="jumpToDepartures" />
                     </div>
+
+                    <!-- Frequently asked questions: after the plan, as reference once the request has been pointed out -->
+                    <TripFaq :faqs="faqs" />
 
                     <!-- Stories that go with this trip -->
                     <RelatedStories v-reveal :stories="stories" />

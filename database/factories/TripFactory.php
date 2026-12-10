@@ -9,6 +9,7 @@ use App\Enums\Trip\PracticalInfo;
 use App\Enums\Trip\PriceLabel;
 use App\Enums\Trip\TripType;
 use App\Models\Destination;
+use App\Models\Faq;
 use App\Models\Image;
 use App\Models\Itinerary;
 use App\Models\Trip;
@@ -198,6 +199,13 @@ class TripFactory extends Factory
                 ],
             ]);
         });
+    }
+
+    public function withFaqs(int $count = 3): static
+    {
+        return $this->has(
+            Faq::factory()->count($count)->withIncrementingOrder()
+        );
     }
 
     public function withPrices(): static
