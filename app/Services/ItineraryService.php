@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\Trip\ItineraryType;
 use App\Models\Image;
 use App\Models\Itinerary;
 use App\Models\Trip;
@@ -13,7 +14,8 @@ class ItineraryService
      *
      * Consecutive items with the same accommodation share one accommodation label, given to the first item of that
      * run and counting all days the run covers: an item for days 3-6 counts for 4. The other items of the run and
-     * the items without accommodation get null.
+     * the items without accommodation get null. A night train is spent on board, so its label says the traveler
+     * spends the night there, and it never shares a run with an item of another type.
      *
      * @return list<array{id: int, type: string, day_from: int, day_to: int|null, title: string, description: string, accommodation_label: string|null, remark: string|null, image: Image|null}>
      */
@@ -49,6 +51,7 @@ class ItineraryService
 
         foreach ($itineraries as $index => $itinerary) {
             $accommodation = trim((string) $itinerary->accommodation);
+            $nightTrain = $itinerary->type === ItineraryType::NightTrain;
 
             if ($accommodation === '') {
                 $runStart = null;
@@ -56,16 +59,22 @@ class ItineraryService
                 continue;
             }
 
-            if ($runStart === null || $runs[$runStart]['accommodation'] !== $accommodation) {
+            if ($runStart === null
+                || $runs[$runStart]['accommodation'] !== $accommodation
+                || $runs[$runStart]['night_train'] !== $nightTrain) {
                 $runStart = $index;
-                $runs[$runStart] = ['accommodation' => $accommodation, 'days' => 0];
+                $runs[$runStart] = ['accommodation' => $accommodation, 'night_train' => $nightTrain, 'days' => 0];
             }
 
             $runs[$runStart]['days'] += ($itinerary->day_to ?? $itinerary->day_from) - $itinerary->day_from + 1;
         }
 
         return array_map(
-            fn (array $run) => trans_choice('itinerary.accommodation_label', $run['days'], ['accommodation' => $run['accommodation']]),
+            fn (array $run) => trans_choice(
+                $run['night_train'] ? 'itinerary.night_train_accommodation_label' : 'itinerary.accommodation_label',
+                $run['days'],
+                ['accommodation' => $run['accommodation']]
+            ),
             $runs
         );
     }

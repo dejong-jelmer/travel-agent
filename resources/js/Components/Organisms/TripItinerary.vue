@@ -2,6 +2,7 @@
 import { computed, ref, useId } from 'vue';
 import { BedDouble, ChevronDown, Info, MoonStar, TrainFront } from '@lucide/vue';
 import { useI18n } from 'vue-i18n';
+import NightTrainIcon from '@/Icons/NightTrainIcon.vue';
 
 const props = defineProps({
     // Shape: [{ id, type, day_from, day_to, title, description, accommodation_label, remark, image }], see
@@ -17,6 +18,7 @@ const openIds = ref(new Set());
 const bodyIdPrefix = useId();
 
 const bodyId = (item) => `${bodyIdPrefix}-${item.id}`;
+const labelId = (item) => `${bodyIdPrefix}-${item.id}-label`;
 const isOpen = (item) => openIds.value.has(item.id);
 
 const toggle = (item) => {
@@ -84,41 +86,48 @@ const imageSizes = '(min-width: 1071px) 220px, (min-width: 900px) calc(66.7vw - 
                 <!-- The space below an item sits inside it, so the rail line runs on to the next marker -->
                 <div class="min-w-0 [container-type:inline-size]"
                     :class="{ 'pb-8 tablet:pb-9': index < items.length - 1 }">
-                    <!-- The whole header toggles the day: a button inside the heading, as a heading cannot sit inside a
-                         button. It holds only phrasing content, hence spans styled as blocks. -->
-                    <h3>
-                        <button type="button" :aria-expanded="isOpen(item)" :aria-controls="bodyId(item)"
-                            @click="toggle(item)"
-                            class="flex w-full items-start gap-3 text-left rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary">
-                            <span class="block flex-1 min-w-0">
-                                <span class="block text-[12.5px] uppercase tracking-[0.14em] text-brand-primary/85">
-                                    {{ label(item) }}
-                                </span>
-                                <span class="block mt-1 text-[21px] leading-snug font-semibold text-brand-primary">
+                    <!-- The heading holds only the day's title; the day label stands before it. The button stretches
+                         over the whole header (after:inset-0), so the label and the chevron open the day as well,
+                         and draws its focus outline around all of it. The label describes the button, so it is read
+                         with the button when tabbing through the days; aria-label or aria-labelledby would put it in
+                         the heading's name again. -->
+                    <div class="relative flex items-start gap-3">
+                        <div class="flex-1 min-w-0">
+                            <p :id="labelId(item)" class="text-[12.5px] uppercase tracking-[0.14em] text-brand-primary/85">
+                                {{ label(item) }}
+                            </p>
+                            <h3 class="mt-1 text-[21px] leading-snug font-semibold text-brand-primary">
+                                <button type="button" :aria-expanded="isOpen(item)" :aria-controls="bodyId(item)"
+                                    :aria-describedby="labelId(item)" @click="toggle(item)"
+                                    class="text-left focus-visible:outline-none after:absolute after:inset-0 after:rounded-sm focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-brand-primary">
                                     {{ item.title }}
-                                </span>
-                                <!-- mt-[3px] centres the 16px icon on the first line of text -->
-                                <span v-if="item.accommodation_label"
-                                    class="flex items-start gap-2 mt-1.5 text-[14px] tablet:text-[14.5px] leading-[1.5] font-normal text-brand-primary/85">
-                                    <BedDouble class="w-4 h-4 mt-[3px] flex-shrink-0" aria-hidden="true" />
-                                    <span>{{ item.accommodation_label }}</span>
-                                </span>
-                            </span>
-                            <!-- Level with the first line of the title, turned over while the day is open -->
-                            <ChevronDown aria-hidden="true"
-                                class="w-5 h-5 mt-7 flex-shrink-0 text-brand-primary transition-transform duration-[250ms] motion-reduce:transition-none"
-                                :class="{ 'rotate-180': isOpen(item) }" />
-                        </button>
-                    </h3>
+                                </button>
+                            </h3>
+                        </div>
+                        <ChevronDown aria-hidden="true"
+                            class="w-5 h-5 mt-7 flex-shrink-0 text-brand-primary transition-transform duration-[250ms] motion-reduce:transition-none"
+                            :class="{ 'rotate-180': isOpen(item) }" />
+                    </div>
+
+                    <!-- Outside the button: the accommodation is not part of the day's title, and a paragraph
+                         cannot sit inside a button. Padding keeps it aligned with the title above. -->
+                    <p v-if="item.accommodation_label"
+                        class="flex items-start gap-2 mt-1.5 text-[14px] tablet:text-[14.5px] leading-[1.5] text-brand-primary/85">
+                        <!-- On a night train the night is spent on board, see ItineraryService::forDisplay -->
+                        <NightTrainIcon v-if="item.type === 'night_train'" class="w-4 h-4 mt-[3px] flex-shrink-0" />
+                        <BedDouble v-else class="w-4 h-4 mt-[3px] flex-shrink-0" aria-hidden="true" />
+                        <span>{{ item.accommodation_label }}</span>
+                    </p>
 
                     <!-- Photo above the text, or to the right of it once the column has room for both. Fades in when
                          the day opens; collapsing is instant. -->
-                    <Transition enter-active-class="transition-opacity duration-[250ms] ease-out motion-reduce:transition-none"
+                    <Transition
+                        enter-active-class="transition-opacity duration-[250ms] ease-out motion-reduce:transition-none"
                         enter-from-class="opacity-0">
                         <div v-show="isOpen(item)" :id="bodyId(item)"
                             class="flex flex-col gap-4 mt-4 [@container(min-width:520px)]:flex-row [@container(min-width:520px)]:items-start [@container(min-width:520px)]:gap-6">
-                            <ResponsiveImage v-if="item.image" :image="item.image" :sizes="imageSizes" :alt="item.image.alt || item.title"
-                                loading="lazy"
+                            <ResponsiveImage v-if="item.image" :image="item.image" :sizes="imageSizes"
+                                :alt="item.image.alt || item.title" loading="lazy"
                                 class="w-full aspect-[16/10] flex-shrink-0 object-cover rounded-xl [@container(min-width:520px)]:order-last [@container(min-width:520px)]:w-[220px] [@container(min-width:520px)]:aspect-[4/3]" />
                             <div class="flex-1 min-w-0">
                                 <p class="text-[16.5px] leading-[1.75] text-brand-text">

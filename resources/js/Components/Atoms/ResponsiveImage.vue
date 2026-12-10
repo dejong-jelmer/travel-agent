@@ -16,7 +16,11 @@ const props = defineProps({
         type: String,
         required: true,
     },
-    loading: String,
+    // Lazy unless the image is in view when the page opens, such as a hero: pass 'eager' there
+    loading: {
+        type: String,
+        default: 'lazy',
+    },
     // Leaves out the image URLs, so nothing is fetched until the image is needed
     deferred: {
         type: Boolean,
@@ -35,6 +39,6 @@ const fallback = computed(() => props.image.fallback_source ?? {
 </script>
 
 <template>
-    <img :loading="loading" :sizes="srcset ? sizes : undefined" :srcset="deferred ? undefined : srcset"
+    <img :loading="loading" :decoding="loading === 'lazy' ? 'async' : undefined" :sizes="srcset ? sizes : undefined" :srcset="deferred ? undefined : srcset"
         :src="deferred ? undefined : fallback.url" :width="fallback.width" :height="fallback.height" :alt="alt" />
 </template>
