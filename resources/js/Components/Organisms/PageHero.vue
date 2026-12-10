@@ -32,7 +32,7 @@ defineProps({
         class="relative overflow-hidden flex items-end"
         :class="heightClass">
         <ResponsiveImage v-if="responsiveImage" :image="responsiveImage" :sizes="sizes" :alt="alt"
-            fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" :style="{ objectPosition: imagePosition }" />
+            loading="eager" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" :style="{ objectPosition: imagePosition }" />
         <img v-else-if="image" :src="image" :alt="alt" :width="width"
             :height="height" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover"
             :style="{ objectPosition: imagePosition }" />

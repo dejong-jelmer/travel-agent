@@ -273,7 +273,6 @@ const contactUrl = computed(() => {
                                     class="block w-full rounded-xl cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-accent"
                                     @click="openLightbox(index)">
                                     <ResponsiveImage :image="item" :sizes="gallerySizes" :deferred="!loaded"
-                                        :loading="index === 0 ? 'eager' : undefined"
                                         :alt="t('trip_show.gallery_image_alt', { trip: trip.name, position: index + 1 })"
                                         class="w-full aspect-[4/3] tablet:aspect-[4/5] object-cover rounded-xl" />
                                 </button>
