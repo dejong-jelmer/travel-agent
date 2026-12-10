@@ -2,6 +2,7 @@
 import { computed, ref, useId } from 'vue';
 import { BedDouble, ChevronDown, Info, MoonStar, TrainFront } from '@lucide/vue';
 import { useI18n } from 'vue-i18n';
+import NightTrainIcon from '@/Icons/NightTrainIcon.vue';
 
 const props = defineProps({
     // Shape: [{ id, type, day_from, day_to, title, description, accommodation_label, remark, image }], see
@@ -106,7 +107,9 @@ const imageSizes = '(min-width: 1071px) 220px, (min-width: 900px) calc(66.7vw - 
      cannot sit inside a button. Padding keeps it aligned with the title above. -->
                     <p v-if="item.accommodation_label"
                         class="flex items-start gap-2 mt-1.5 text-[14px] tablet:text-[14.5px] leading-[1.5] text-brand-primary/85">
-                        <BedDouble class="w-4 h-4 mt-[3px] flex-shrink-0" aria-hidden="true" />
+                        <!-- On a night train the night is spent on board, see ItineraryService::forDisplay -->
+                        <NightTrainIcon v-if="item.type === 'night_train'" class="w-4 h-4 mt-[3px] flex-shrink-0" />
+                        <BedDouble v-else class="w-4 h-4 mt-[3px] flex-shrink-0" aria-hidden="true" />
                         <span>{{ item.accommodation_label }}</span>
                     </p>
 

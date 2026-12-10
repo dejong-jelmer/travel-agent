@@ -1,14 +1,15 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "@vue/test-utils";
 import TripItinerary from "@/Components/Organisms/TripItinerary.vue";
+import NightTrainIcon from "@/Icons/NightTrainIcon.vue";
 
 const items = [
     { id: 1, type: "train", day_from: 1, day_to: null, title: "Met de trein naar Bordeaux", description: "Vanaf Utrecht via Parijs.", accommodation_label: "Je verblijft in Bordeaux", remark: null, image: null },
     { id: 2, type: "stay", day_from: 2, day_to: 4, title: "De wijnen van Saint-Émilion", description: "Fietsen tussen de wijngaarden.", accommodation_label: null, remark: null, image: null },
 ];
 
-const mountItinerary = () => mount(TripItinerary, {
-    props: { items },
+const mountItinerary = (props = { items }) => mount(TripItinerary, {
+    props,
     global: { stubs: { BaseCard: { template: "<section><slot /></section>" }, SectionHeader: { template: "<h2><slot /></h2>" }, ResponsiveImage: true } },
 });
 
@@ -73,5 +74,20 @@ describe("TripItinerary", () => {
 
         expect(rails[0].findAll("span")).toHaveLength(2);
         expect(rails[1].findAll("span")).toHaveLength(1);
+    });
+
+    it("shows a night train next to the accommodation of a night train, and a bed next to any other", () => {
+        const wrapper = mountItinerary({
+            items: [
+                { ...items[0], type: "night_train", accommodation_label: "Je overnacht in de Nightjet" },
+                { ...items[1], id: 3, accommodation_label: "Je verblijft in Bordeaux" },
+            ],
+        });
+        const [nightTrain, stay] = wrapper.findAll("li > div > p");
+
+        expect(nightTrain.text()).toBe("Je overnacht in de Nightjet");
+        expect(nightTrain.findComponent(NightTrainIcon).exists()).toBe(true);
+        expect(stay.findComponent(NightTrainIcon).exists()).toBe(false);
+        expect(stay.find("svg").exists()).toBe(true);
     });
 });
