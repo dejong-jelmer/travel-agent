@@ -57,7 +57,7 @@ const lastUpdated = computed(() => lastUpdatedDate(props.post.published_at, prop
             <!-- Featured Image -->
             <div v-if="post.hero_image" class="max-w-4xl mx-auto mb-12 ">
                 <ResponsiveImage :image="post.hero_image" sizes="(min-width: 928px) 896px, calc(100vw - 32px)"
-                    :alt="post.hero_image.alt || post.title" class="w-full rounded-lg object-cover" />
+                    :alt="post.hero_image.alt || post.title" loading="eager" class="w-full rounded-lg object-cover" />
             </div>
 
             <!-- Body: the introduction, the summary of the key points, then the rest of the story -->

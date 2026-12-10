@@ -863,6 +863,30 @@ class TripTest extends TestCase
         );
     }
 
+    public function test_trip_show_says_the_night_is_spent_on_board_of_a_night_train_in_its_own_run(): void
+    {
+        $trip = Trip::factory()->create();
+        $items = [
+            ['day_from' => 1, 'day_to' => null, 'type' => ItineraryType::NightTrain, 'accommodation' => 'Nightjet'],
+            ['day_from' => 2, 'day_to' => null, 'type' => ItineraryType::NightTrain, 'accommodation' => 'Nightjet'],
+            ['day_from' => 3, 'day_to' => null, 'type' => ItineraryType::Stay, 'accommodation' => 'Nightjet'],
+        ];
+        foreach ($items as $index => $item) {
+            Itinerary::factory()->create([...$item, 'trip_id' => $trip->id, 'order' => $index + 1]);
+        }
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('itinerary.0.accommodation_label', 'Je overnacht 2 nachten in Nightjet')
+                ->where('itinerary.1.accommodation_label', null)
+                // A day of another type ends the run, even with the same accommodation
+                ->where('itinerary.2.accommodation_label', 'Je verblijft in Nightjet')
+        );
+    }
+
     public function test_trip_update_saves_key_facts_in_submitted_order_and_ignores_blank_rows(): void
     {
         $trip = Trip::factory()->create();
