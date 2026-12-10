@@ -119,9 +119,13 @@ const cardTabs = computed(() => [
 ])
 
 const inquiryCard = ref(null)
+const cardNav = ref(null)
 const openCardTab = (id) => {
     activeCardTab.value = id
-    inquiryCard.value?.$el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    // Below laptop the tabs are fixed at the bottom of the window, away from the card: bring the card into view
+    if (getComputedStyle(cardNav.value).position === 'fixed') {
+        inquiryCard.value?.$el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
 }
 
 // Sidebar: sticky from laptop up, but only while it fits in the window below its top offset. When the whole sidebar
@@ -328,20 +332,27 @@ const contactUrl = computed(() => {
                         :class="{ 'laptop:sticky': sidebarSticky }">
                         <!-- Inquiry Card -->
                         <BaseCard ref="inquiryCard" padding="none" class="overflow-hidden scroll-mt-[125px]">
-                            <!-- Tab Headers -->
-                            <div class="border-b border-brand-accent/20">
-                                <nav class="flex">
-                                    <button v-for="tab in cardTabs" :key="tab.id" @click="activeCardTab = tab.id"
-                                        :class="[
-                                            'flex-1 px-4 py-3 text-center text-sm font-medium transition-colors',
-                                            activeCardTab === tab.id
-                                                ? 'text-brand-primary bg-brand-earth/10 border-b-2 border-brand-accent'
-                                                : 'text-brand-light hover:text-brand-primary hover:bg-white'
-                                        ]">
-                                        {{ tab.label }}
-                                    </button>
-                                </nav>
-                            </div>
+                            <!-- Tab Headers: rendered once. Below laptop they are fixed at the bottom of the window,
+                                 right above the CTA bar (h-16), from laptop on they head the card. -->
+                            <nav ref="cardNav"
+                                class="flex bg-white border-b border-brand-accent/20 fixed inset-x-0 bottom-16 z-40 border-t border-t-brand-primary/20 shadow-lg laptop:static laptop:border-t-0 laptop:shadow-none">
+                                <button v-for="tab in cardTabs" :key="tab.id" @click="openCardTab(tab.id)"
+                                    :class="[
+                                        'flex-1 px-4 py-3 text-center text-sm font-medium transition-colors',
+                                        activeCardTab === tab.id
+                                            ? 'text-brand-primary bg-brand-earth/10 border-b-2 border-brand-accent'
+                                            : 'text-brand-light hover:text-brand-primary hover:bg-white'
+                                    ]">
+                                    {{ tab.label }}
+                                </button>
+                            </nav>
+
+                            <!-- The section heading of the practical tab, so its h3s fall under it in the outline instead
+                                 of under the last h2 of the main column. Hidden: the active tab above already says it.
+                                 Outside the tab content, where it would add a space-y gap above the first block. -->
+                            <h2 v-if="activeCardTab === 'practical'" class="sr-only">
+                                {{ t('trip_show.card_tabs.practical') }}
+                            </h2>
 
                             <!-- Tab Content -->
                             <div class="p-6 space-y-2 laptop:space-y-4">
@@ -410,9 +421,10 @@ const contactUrl = computed(() => {
 
                             <div ref="planStart" class="px-6 space-y-2 laptop:space-y-3">
                                 <div class="border-t border-brand-accent/20" role="presentation"></div>
-                                <h3 class="text-base tablet:text-lg font-semibold text-brand-primary mb-2">
+                                <!-- A label, not a heading: the section heading 'Plan this trip' is the h2 in TripPlanSteps -->
+                                <p class="text-base tablet:text-lg font-semibold text-brand-primary mb-2">
                                     {{ t('trip_show.inquiry.title') }}
-                                </h3>
+                                </p>
                                 <p class="text-base text-brand-text leading-relaxed">
                                     {{ isGroupTrip ? t('trip_show.inquiry.explanation_group') : t('trip_show.inquiry.explanation') }}
                                 </p>
@@ -454,20 +466,9 @@ const contactUrl = computed(() => {
             </div>
         </div>
 
-        <!-- Fixed bottom nav: mobile + tablet only -->
-        <div
-            class="fixed bottom-0 left-0 right-0 z-40 laptop:hidden bg-white border-t border-brand-primary/20 shadow-lg">
-            <nav class="flex border-b border-brand-accent/20">
-                <button v-for="tab in cardTabs" :key="tab.id" @click="openCardTab(tab.id)" :class="[
-                    'flex-1 px-4 py-3 text-center text-sm font-medium transition-colors',
-                    activeCardTab === tab.id
-                        ? 'text-brand-primary bg-brand-earth/10 border-b-2 border-brand-accent'
-                        : 'text-brand-light hover:text-brand-primary'
-                ]">
-                    {{ tab.label }}
-                </button>
-            </nav>
-            <div class="flex items-center gap-1 px-2 py-2">
+        <!-- Fixed bottom CTA: mobile + tablet only. The card tabs sit right above it (bottom-16), see there. -->
+        <div class="fixed bottom-0 left-0 right-0 z-40 h-16 laptop:hidden bg-white">
+            <div class="flex items-center gap-1 px-2 h-full">
                 <Button :href="isGroupTrip ? '#departure-dates' : null"
                     @click="isGroupTrip ? jumpToDepartures($event) : openRequest()"
                     class="w-full flex justify-center items-center gap-1 group">
