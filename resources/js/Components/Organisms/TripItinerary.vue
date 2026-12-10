@@ -85,23 +85,26 @@ const imageSizes = '(min-width: 1071px) 220px, (min-width: 900px) calc(66.7vw - 
                 <!-- The space below an item sits inside it, so the rail line runs on to the next marker -->
                 <div class="min-w-0 [container-type:inline-size]"
                     :class="{ 'pb-8 tablet:pb-9': index < items.length - 1 }">
-                    <h3>
-                        <button type="button" :aria-expanded="isOpen(item)" :aria-controls="bodyId(item)"
-                            @click="toggle(item)"
-                            class="flex w-full items-start gap-3 text-left rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary">
-                            <span class="block flex-1 min-w-0">
-                                <span class="block text-[12.5px] uppercase tracking-[0.14em] text-brand-primary/85">
-                                    {{ label(item) }}
-                                </span>
-                                <span class="block mt-1 text-[21px] leading-snug font-semibold text-brand-primary">
+                    <!-- The heading holds only the day's title; the day label stands before it. The button stretches
+                         over the whole header (after:inset-0), so the label and the chevron open the day as well,
+                         and draws its focus outline around all of it. -->
+                    <div class="relative flex items-start gap-3">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[12.5px] uppercase tracking-[0.14em] text-brand-primary/85">
+                                {{ label(item) }}
+                            </p>
+                            <h3 class="mt-1 text-[21px] leading-snug font-semibold text-brand-primary">
+                                <button type="button" :aria-expanded="isOpen(item)" :aria-controls="bodyId(item)"
+                                    @click="toggle(item)"
+                                    class="text-left focus-visible:outline-none after:absolute after:inset-0 after:rounded-sm focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-brand-primary">
                                     {{ item.title }}
-                                </span>
-                            </span>
-                            <ChevronDown aria-hidden="true"
-                                class="w-5 h-5 mt-7 flex-shrink-0 text-brand-primary transition-transform duration-[250ms] motion-reduce:transition-none"
-                                :class="{ 'rotate-180': isOpen(item) }" />
-                        </button>
-                    </h3>
+                                </button>
+                            </h3>
+                        </div>
+                        <ChevronDown aria-hidden="true"
+                            class="w-5 h-5 mt-7 flex-shrink-0 text-brand-primary transition-transform duration-[250ms] motion-reduce:transition-none"
+                            :class="{ 'rotate-180': isOpen(item) }" />
+                    </div>
 
                     <!-- Outside the button: the accommodation is not part of the day's title, and a paragraph
      cannot sit inside a button. Padding keeps it aligned with the title above. -->

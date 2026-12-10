@@ -22,8 +22,14 @@ describe("TripItinerary", () => {
         const wrapper = mountItinerary();
         const [first, second] = dayButtons(wrapper);
 
-        expect(first.text()).toContain("Dag 1 · Reisdag");
-        expect(first.text()).toContain("Met de trein naar Bordeaux");
+        // The heading holds only the title; the day label stands right before it, outside the heading
+        const headings = wrapper.findAll("h3");
+        expect(headings.map((heading) => heading.text())).toEqual(["Met de trein naar Bordeaux", "De wijnen van Saint-Émilion"]);
+        expect(first.text()).toBe("Met de trein naar Bordeaux");
+        expect(headings[0].element.previousElementSibling.textContent.trim()).toBe("Dag 1 · Reisdag");
+        expect(headings[1].element.previousElementSibling.textContent.trim()).toBe("Dag 2-4");
+        // The button still covers the whole header, label and chevron included
+        expect(first.classes()).toEqual(expect.arrayContaining(["after:absolute", "after:inset-0"]));
         // The accommodation sits below the header, outside the button, and stays visible while the day is collapsed
         expect(first.text()).not.toContain("Je verblijft in Bordeaux");
         expect(wrapper.findAll("li > div > p")[0].text()).toBe("Je verblijft in Bordeaux");
