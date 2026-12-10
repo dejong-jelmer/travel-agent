@@ -23,7 +23,9 @@ describe("TripItinerary", () => {
 
         expect(first.text()).toContain("Dag 1 · Reisdag");
         expect(first.text()).toContain("Met de trein naar Bordeaux");
-        expect(first.text()).toContain("Je verblijft in Bordeaux");
+        // The accommodation sits below the header, outside the button, and stays visible while the day is collapsed
+        expect(first.text()).not.toContain("Je verblijft in Bordeaux");
+        expect(wrapper.findAll("li > div > p")[0].text()).toBe("Je verblijft in Bordeaux");
         for (const button of [first, second]) {
             expect(button.attributes("aria-expanded")).toBe("false");
             expect(isShown(bodyOf(wrapper, button))).toBe(false);
