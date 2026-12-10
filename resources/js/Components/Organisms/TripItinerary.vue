@@ -110,7 +110,7 @@ const imageSizes = '(min-width: 1071px) 220px, (min-width: 900px) calc(66.7vw - 
                     </div>
 
                     <!-- Outside the button: the accommodation is not part of the day's title, and a paragraph
-     cannot sit inside a button. Padding keeps it aligned with the title above. -->
+                         cannot sit inside a button. Padding keeps it aligned with the title above. -->
                     <p v-if="item.accommodation_label"
                         class="flex items-start gap-2 mt-1.5 text-[14px] tablet:text-[14.5px] leading-[1.5] text-brand-primary/85">
                         <!-- On a night train the night is spent on board, see ItineraryService::forDisplay -->
