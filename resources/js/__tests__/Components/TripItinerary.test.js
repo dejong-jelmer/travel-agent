@@ -28,6 +28,9 @@ describe("TripItinerary", () => {
         expect(first.text()).toBe("Met de trein naar Bordeaux");
         expect(headings[0].element.previousElementSibling.textContent.trim()).toBe("Dag 1 · Reisdag");
         expect(headings[1].element.previousElementSibling.textContent.trim()).toBe("Dag 2-4");
+        // The label describes the button, so it is read with it when tabbing through the days
+        expect(wrapper.get(`#${first.attributes("aria-describedby")}`).text()).toBe("Dag 1 · Reisdag");
+        expect(first.attributes("aria-label")).toBeUndefined();
         // The button still covers the whole header, label and chevron included
         expect(first.classes()).toEqual(expect.arrayContaining(["after:absolute", "after:inset-0"]));
         // The accommodation sits below the header, outside the button, and stays visible while the day is collapsed

@@ -18,6 +18,7 @@ const openIds = ref(new Set());
 const bodyIdPrefix = useId();
 
 const bodyId = (item) => `${bodyIdPrefix}-${item.id}`;
+const labelId = (item) => `${bodyIdPrefix}-${item.id}-label`;
 const isOpen = (item) => openIds.value.has(item.id);
 
 const toggle = (item) => {
@@ -87,15 +88,17 @@ const imageSizes = '(min-width: 1071px) 220px, (min-width: 900px) calc(66.7vw - 
                     :class="{ 'pb-8 tablet:pb-9': index < items.length - 1 }">
                     <!-- The heading holds only the day's title; the day label stands before it. The button stretches
                          over the whole header (after:inset-0), so the label and the chevron open the day as well,
-                         and draws its focus outline around all of it. -->
+                         and draws its focus outline around all of it. The label describes the button, so it is read
+                         with the button when tabbing through the days; aria-label or aria-labelledby would put it in
+                         the heading's name again. -->
                     <div class="relative flex items-start gap-3">
                         <div class="flex-1 min-w-0">
-                            <p class="text-[12.5px] uppercase tracking-[0.14em] text-brand-primary/85">
+                            <p :id="labelId(item)" class="text-[12.5px] uppercase tracking-[0.14em] text-brand-primary/85">
                                 {{ label(item) }}
                             </p>
                             <h3 class="mt-1 text-[21px] leading-snug font-semibold text-brand-primary">
                                 <button type="button" :aria-expanded="isOpen(item)" :aria-controls="bodyId(item)"
-                                    @click="toggle(item)"
+                                    :aria-describedby="labelId(item)" @click="toggle(item)"
                                     class="text-left focus-visible:outline-none after:absolute after:inset-0 after:rounded-sm focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-brand-primary">
                                     {{ item.title }}
                                 </button>

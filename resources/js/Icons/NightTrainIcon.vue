@@ -1,6 +1,6 @@
 <!-- A night train: Lucide's train-front, scaled down to the lower left, with Lucide's moon in the upper right. Lucide
      style, in the text color of its parent; the stroke widths undo the scaling, so the lines stay about as thick as
-     those of a Lucide icon next to it. -->
+     those of a Lucide icon next to it: stroke width = 1.75 / scale (2.19 at 0.8, 4.17 at 0.42). -->
 <template>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
         stroke-linejoin="round" aria-hidden="true" focusable="false">
