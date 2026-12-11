@@ -16,7 +16,7 @@ return [
         'tour' => 'Rondreis',
     ],
     'trip_type_descriptions' => [
-        'city_trip' => 'Je verblijft in één stad en ontdekt haar op je eigen tempo, te voet of met het openbaar vervoer.',
+        'city_trip' => 'Je verblijft in één stad en ontdekt haar in je eigen tempo, te voet of met het openbaar vervoer.',
         'single_base' => 'Je hebt één vaste plek en ontdekt van daaruit de omgeving.',
         'tour' => 'Je reist van plek naar plek en slaapt onderweg op verschillende adressen.',
     ],

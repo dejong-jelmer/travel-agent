@@ -387,7 +387,7 @@
                     "help": "Voer unieke ervaringen en attracties van deze reis in. Met een categorie krijgt een hoogtepunt een icoon en een label boven de titel; een eigen label (maximaal {label} tekens) vervangt het standaardlabel."
                 },
                 "key_facts": {
-                    "label": "Je reis in het kort",
+                    "label": "Uw reis in één oogopslag",
                     "icon": {
                         "label": "Icoon"
                     },
@@ -1204,7 +1204,7 @@
             "carefree_travel": "Zorgeloos op reis"
         },
         "testimonials_label": "Ervaringen",
-        "key_facts_heading": "Je reis in het kort",
+        "key_facts_heading": "Uw reis in één oogopslag",
         "trip_items_heading": "Wat zit erbij",
         "faq_heading": "Veelgestelde vragen",
         "inquiry": {
@@ -1514,7 +1514,7 @@
                     "slug": "Slug",
                     "description": "Beschrijving",
                     "subtitle": "Ondertitel",
-                    "key_facts": "Je reis in het kort",
+                    "key_facts": "Uw reis in één oogopslag",
                     "key_fact_missing_label": "Label ontbreekt"
                 },
                 "items": {
