@@ -75,14 +75,11 @@ onBeforeUnmount(() => window.removeEventListener('load', startVideo))
                 <!-- The longest title line is about 10.2em wide when stacked and 17.9em on one line (Poppins bold,
                      tracking-wider), so the vw sizes keep it inside the px-6 padding; the title only wraps as a fallback -->
                 <h1
-                    class="text-brand-secondary font-poppins font-bold text-[clamp(1.25rem,8vw,2.25rem)]/[1.1] tablet:text-5xl laptop:text-[clamp(2.5rem,5vw,3.75rem)]/none select-none text-left text-balance [text-shadow:_0_0_16px_rgb(0_0_0_/_0.55),_0_1px_3px_rgb(0_0_0_/_0.6)]">
+                    class="text-brand-secondary font-poppins font-normal text-[clamp(1.25rem,8vw,2.25rem)]/[1.1] tablet:text-5xl laptop:text-[clamp(2.5rem,5vw,3.75rem)]/none select-none text-left text-balance [text-shadow:_0_0_16px_rgb(0_0_0_/_0.55),_0_1px_3px_rgb(0_0_0_/_0.6)]">
                     <span v-bind="reveal(10)" :class="visible ? 'opacity-100' : 'opacity-0'"
                         class="block laptop:inline transition-opacity duration-[1200ms] ease-in-out tracking-wider">{{
                             t('hero.title') }}</span>
                     <span class="hidden laptop:inline">&nbsp;</span>
-                    <span v-bind="reveal(100)" :class="visible ? 'opacity-100' : 'opacity-0'"
-                        class="drop-shadow-2xl block laptop:inline transition-opacity duration-[1200ms] ease-in-out tracking-wider">{{
-                            t('hero.sub_title') }}</span>
                 </h1>
                 <p v-bind="reveal(250)" :class="visible ? 'opacity-100' : 'opacity-0'"
                     class="text-brand-secondary font-poppins font-normal text-xl laptop:text-3xl max-w-xl laptop:max-w-4xl text-left text-balance tracking-wide transition-opacity duration-[1200ms] ease-in-out [text-shadow:_0_0_16px_rgb(0_0_0_/_0.55),_0_1px_3px_rgb(0_0_0_/_0.6)]">

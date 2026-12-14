@@ -40,14 +40,14 @@ const getDestinationsWithInfo = (key) => {
 <template>
     <template v-for="(label, key) in travelInfoSections" :key="key">
         <div v-if="getDestinationsWithInfo(key).length > 0" class="p-2 tablet:p-4">
-            <h4 class="text-base tablet:text-lg font-semibold text-brand-primary mb-2">
+            <h3 class="text-base tablet:text-lg font-semibold text-brand-primary mb-2">
                 {{ label }}
-            </h4>
+            </h3>
             <template v-for="(group, index) in groupByContent(key)" :key="index">
                 <div class="mt-4">
-                    <h5 v-if="destinations.length > 1" class="text-sm tablet:text-base font-bold text-brand-primary mb-1">
+                    <h4 v-if="destinations.length > 1" class="text-sm tablet:text-base font-bold text-brand-primary mb-1">
                         {{ group.destinations.join(', ') }}
-                    </h5>
+                    </h4>
                     <div
                         class="text-sm tablet:text-base text-brand-text leading-relaxed whitespace-pre-line">
                         {{ group.content }}

@@ -945,9 +945,8 @@
         }
     },
     "hero": {
-        "title": "More human.",
-        "sub_title": "Because we travel",
-        "tagline": "Train journeys for curious people who want to discover what makes a place special.",
+        "title": "Train journeys through Europe",
+        "tagline": "For those to whom travel is more than a checklist",
         "cta": "View the trips"
     },
     "footer": {
@@ -1144,7 +1143,7 @@
         "eyebrow": "Your guide",
         "heading_first": "A route is easy to find.",
         "heading_second": "Something special isn't.",
-        "body_first": "Lists all point to the same places. And you don’t want to come home with nothing more than a checked-off list. I look for the story that connects those places.",
+        "body_first": "Lists all point to the same places. I look for the story behind them, and what connects them.",
         "body_second": "As a former history teacher, I love taking you to the places that fascinate me.\nLeave the research and arranging to me.",
         "founder_role": "the person behind Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, the maker behind Omdat We Reizen",
@@ -1181,14 +1180,14 @@
         "gallery_image_alt": "Photo {position} of {trip}",
         "gallery_label": "Photos of {trip}",
         "itinerary_heading": "This trip day by day",
-        "card_tabs": {
+        "sidebar_sections": {
             "about": "About this trip",
-            "practical": "Practical information"
+            "travel_and_stay": "Travel & stay",
+            "included": "What's included",
+            "country": "More about {country}",
+            "more_info": "All trip information"
         },
-        "country_heading": "About the country",
         "tab_content": {
-            "inclusive_placeholder": "Included and excluded information comes here.",
-            "practical_placeholder": "Practical information about the trip comes here.",
             "extra_placeholder": "Extra information about this trip comes here."
         },
         "sidebar": {
@@ -1208,20 +1207,17 @@
         },
         "testimonials_label": "Testimonials",
         "key_facts_heading": "Your trip at a glance",
-        "trip_items_heading": "What's included",
         "faq_heading": "Frequently asked questions",
         "inquiry": {
             "title": "Plan this trip",
             "price_from": "From €{price},- p.p.",
             "expected": "Price on request",
             "duration_label": "{duration} days",
-            "explanation": "I would be happy to look with you at the best time, your preferences, and what makes this trip special for you. Nothing is final until we have agreed on it together.",
             "cta_make_request": "Make a request",
             "cta_choose_departure": "Choose a departure date",
             "cta_send_message": "Send a message",
             "preferred_period_label": "Preferred period (optional)",
             "preferred_period_placeholder": "E.g. September 2026",
-            "explanation_group": "Choose a departure date and make a request. I will contact you afterwards.",
             "expected_group": "Departure dates to follow",
             "prices_group_1": "The price is per person and belongs to the departure. Each booking pays booking costs and the contributions to the guarantee and emergency funds on top.",
             "prices_group_2": "If you would like a room to yourself, the single room supplement applies."
