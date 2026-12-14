@@ -21,7 +21,7 @@ const icons = {
 <template>
     <!-- One list per type (Inclusief/Exclusief/Optioneel), stacked: shown in a block of the trip sidebar, whose
          heading names the whole -->
-    <div class="space-y-6">
+    <div v-if="tripItems" class="space-y-6">
         <div v-for="(items, type) in tripItems" :key="type">
             <h3 class="text-base tablet:text-lg font-semibold text-brand-primary mb-3">
                 {{ type }}
