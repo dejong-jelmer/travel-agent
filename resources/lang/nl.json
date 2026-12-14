@@ -945,9 +945,9 @@
         }
     },
     "hero": {
-        "title": "Meer mens.",
-        "sub_title": "Omdat we reizen.",
-        "tagline": "Treinreizen door Europa voor nieuwsgierige reizigers die meer zoeken dan een afvinklijstje.",
+        "title": "Treinreizen door Europa",
+        "sub_title": "",
+        "tagline": "Voor wie reizen meer is dan een afvinklijstje",
         "cta": "Bekijk de treinreizen"
     },
     "footer": {
@@ -1126,7 +1126,7 @@
         "steps": {
             "choose": {
                 "title": "Kies je reis",
-                "text": "Welke reis past bij jou?.\nOf eerst nog een vraag?\nDat mag ook."
+                "text": "Welke reis past bij jou?\nOf eerst nog een vraag?\nDat mag ook."
             },
             "request": {
                 "title": "Stuur je aanvraag",
@@ -1142,7 +1142,7 @@
         "eyebrow": "Je gids",
         "heading_first": "Een bestemming is zo gevonden.",
         "heading_second": "Iets bijzonders niet.",
-        "body_first": "Lijstjes wijzen allemaal naar dezelfde plekken. Maar je zou niet thuis hoeven te komen met alleen een rij vinkjes. Met Omdat We Reizen hoeft dat ook niet meer. Ik zoek het verhaal achter die plekken, en wat ze met elkaar verbindt.",
+        "body_first": " Lijstjes wijzen allemaal naar dezelfde plekken. Ik zoek het verhaal erachter, en wat ze met elkaar verbindt.",
         "body_second": "Met ruim tien jaar ervaring als geschiedenisdocent neem ik je mee naar plekken die je niet meer loslaten. Jij staat er straks zelf en ziet waarom ze ertoe doen. Het uitzoeken en regelen laat je aan mij over.",
         "founder_role": "de persoon achter Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, de maker van Omdat We Reizen",
@@ -1178,14 +1178,14 @@
         "gallery_image_alt": "Foto {position} van {trip}",
         "gallery_label": "Foto's van {trip}",
         "itinerary_heading": "Deze reis van dag tot dag",
-        "card_tabs": {
+        "sidebar_sections": {
             "about": "Over deze reis",
-            "practical": "Praktische informatie"
+            "travel_and_stay": "Reis & verblijf",
+            "included": "Wat is inbegrepen",
+            "country": "Meer over {country}",
+            "more_info": "Alle reisinformatie"
         },
-        "country_heading": "Over het land",
         "tab_content": {
-            "inclusive_placeholder": "Inbegrepen en niet inbegrepen informatie komt hier.",
-            "practical_placeholder": "Praktische informatie over de reis komt hier.",
             "extra_placeholder": "Extra informatie over deze reis komt hier."
         },
         "sidebar": {
@@ -1205,20 +1205,17 @@
         },
         "testimonials_label": "Ervaringen",
         "key_facts_heading": "Je reis in het kort",
-        "trip_items_heading": "Wat zit erbij",
         "faq_heading": "Veelgestelde vragen",
         "inquiry": {
             "title": "Plan deze reis",
             "price_from": "Richtprijs €{price},- p.p.",
             "expected": "Prijs op aanvraag",
             "duration_label": "{duration} dagen",
-            "explanation": "Ik kijk graag met je naar de beste periode en je voorkeuren.",
             "cta_make_request": "Vraag voorstel aan",
             "cta_choose_departure": "Kies een vertrekdatum",
             "cta_send_message": "Stel een vraag",
             "preferred_period_label": "Voorkeursperiode (optioneel)",
             "preferred_period_placeholder": "Bijv. september 2026",
-            "explanation_group": "Kies een vertrekdatum en doe een aanvraag. Ik neem daarna contact met je op.",
             "expected_group": "Vertrekdata volgen",
             "prices_group_1": "De prijs geldt per persoon en hoort bij het vertrek. Per boeking komen er boekingskosten en de bijdragen aan het garantie- en calamiteitenfonds bij.",
             "prices_group_2": "Wil je een kamer voor jezelf, dan geldt de toeslag voor een eenpersoonskamer."
