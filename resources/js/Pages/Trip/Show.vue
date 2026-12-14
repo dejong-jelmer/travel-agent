@@ -1,7 +1,6 @@
 <script setup>
-import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
-import { ChevronRight, ChevronDown, MessageCircle, Route, Users } from '@lucide/vue';
-import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
+import { ref, computed } from 'vue'
+import { Route, Users } from '@lucide/vue';
 import { useI18n } from 'vue-i18n'
 import HistoricTown from '@/Icons/HistoricTownIcon.vue';
 import HistoricCity from '@/Icons/HistoricCityIcon.vue';
@@ -111,85 +110,40 @@ const openLightbox = (index) => {
 // phones, from tablet on a third of the width minus two 12px gaps). Update this when that layout changes.
 const gallerySizes = '(min-width: 1350px) 259px, (min-width: 900px) calc(22.2vw - 41px), (min-width: 600px) calc(33.3vw - 41px), calc(84vw - 69px)'
 
-// Inquiry card tabs
-const activeCardTab = ref('about')
-const cardTabs = computed(() => [
-    { id: 'about', label: t('trip_show.card_tabs.about') },
-    { id: 'practical', label: t('trip_show.card_tabs.practical') }
-])
+// The country names in the heading of the country block: those of the destinations that have travel info, once each
+// (two regions of one country share its name), joined as in destinations_formatted
+const countryNames = computed(() => {
+    const names = [...new Set((props.trip.destinations ?? [])
+        .filter(destination => Object.keys(props.travelInfoSections ?? {}).some(key => destination.travel_info?.[key]))
+        .map(destination => destination.name))]
 
-const inquiryCard = ref(null)
-const cardNav = ref(null)
-const openCardTab = (id) => {
-    activeCardTab.value = id
-    // Below laptop the tabs are fixed at the bottom of the window, away from the card: bring the card into view
-    if (getComputedStyle(cardNav.value).position === 'fixed') {
-        inquiryCard.value?.$el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-}
-
-// Sidebar: sticky from laptop up, but only while it fits in the window below its top offset. When the whole sidebar
-// is too tall, only the part from the divider above 'Plan this trip' sticks: the sidebar is pulled up by the height
-// of the tabs, so those scroll away. When even that part does not fit, it scrolls along with the page.
-// Re-checked whenever its height changes (tab switch, country info) or the window resizes.
-const sidebar = ref(null)
-const planStart = ref(null)
-const sidebarSticky = ref(false)
-const SIDEBAR_BOTTOM_GAP = 16
-// Pixels the sticky offset is pulled up, set as --sidebar-pull (negative) on the sidebar, see its top class
-let sidebarPull = 0
-
-const updateSidebarFits = async () => {
-    const el = sidebar.value
-    // The top offset comes from the laptop:top-[...] class, which includes the pull; below laptop it is 'auto' and
-    // sticky does not apply
-    const top = (parseFloat(getComputedStyle(el).top) || 0) + sidebarPull
-    const room = window.innerHeight - SIDEBAR_BOTTOM_GAP - top
-    const tabsHeight = Math.round(planStart.value.getBoundingClientRect().top - el.getBoundingClientRect().top)
-
-    let sticky = true
-    let pull = 0
-    if (el.offsetHeight > room) {
-        pull = tabsHeight
-        sticky = el.offsetHeight - tabsHeight <= room
-    }
-    if (!sticky) {
-        pull = 0
-    }
-    if (sticky === sidebarSticky.value && pull === sidebarPull) {
-        return
-    }
-
-    // A stuck sidebar that loses its tabs or stops sticking at all drops back to the top of its column, far above the
-    // window when the page is scrolled down. Scroll the page along so it stays where it was and the tab just clicked
-    // stays in view. A change in the pull of an already pulled sidebar keeps the divider in place, so needs no scroll.
-    const lostSticky = sidebarSticky.value && (!sticky || (pull > 0 && sidebarPull === 0))
-    const topBefore = el.getBoundingClientRect().top
-    sidebarPull = pull
-    el.style.setProperty('--sidebar-pull', `${-pull}px`)
-    sidebarSticky.value = sticky
-    if (lostSticky) {
-        await nextTick()
-        window.scrollBy({ top: el.parentElement.getBoundingClientRect().top - topBefore, behavior: 'instant' })
-    }
-}
-
-let sidebarObserver = null
-onMounted(() => {
-    sidebarObserver = new ResizeObserver(updateSidebarFits)
-    sidebarObserver.observe(sidebar.value)
-    window.addEventListener('resize', updateSidebarFits)
-})
-onBeforeUnmount(() => {
-    sidebarObserver?.disconnect()
-    window.removeEventListener('resize', updateSidebarFits)
+    return names.length > 1 ? `${names.slice(0, -1).join(', ')} & ${names.at(-1)}` : (names[0] ?? '')
 })
 
-const hasCountryInfo = computed(() =>
-    props.trip.destinations?.some(destination =>
-        Object.keys(props.travelInfoSections ?? {}).some(key => destination.travel_info?.[key])
-    ) ?? false
+const hasCountryInfo = computed(() => countryNames.value !== '')
+
+const hasPracticalInfo = computed(() =>
+    Object.keys(props.practicalSections ?? {}).some(key => props.trip.practical_info?.[key])
 )
+
+const hasTripItems = computed(() => Object.keys(props.tripItems ?? {}).length > 0)
+
+// The top of the sidebar: the price, then the region, country and duration on one line
+const priceLabel = computed(() => {
+    if (!props.trip.is_expected) {
+        return t('trip_show.inquiry.price_from', { price: props.trip.price_formatted })
+    }
+
+    return isGroupTrip.value ? t('trip_show.inquiry.expected_group') : t('trip_show.inquiry.expected')
+})
+const tripDetails = computed(() =>
+    [props.trip.destinations_formatted, t('trip_show.inquiry.duration_label', { duration: props.trip.duration })]
+        .filter(Boolean)
+        .join(' · ')
+)
+
+// The request button in the sidebar, as wide as the card
+const ctaClass = 'w-full flex justify-center items-center'
 
 const hasKeyFacts = computed(() => props.trip.key_facts?.length > 0)
 
@@ -229,16 +183,12 @@ const storySections = computed(() => {
 // A message sent from this page starts with the trip filled in, ending on a space so the visitor types on after the colon
 const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.trip.name })} `)
 
-const contactUrl = computed(() => {
-    const params = new URLSearchParams({ reis: props.trip.slug })
-
-    return `?${params.toString()}#contact`
-})
-
 </script>
 
 <template>
-    <Layout>
+    <!-- Below laptop the padding below the footer leaves room for the collapsed sidebar panel, so it covers none of
+         the footer links at the end of the page -->
+    <Layout class="pb-28 laptop:pb-0">
         <template v-slot:hero>
             <!-- Hero Section -->
             <TripHero :trip="trip" />
@@ -303,9 +253,6 @@ const contactUrl = computed(() => {
                     <!-- Highlights -->
                     <TripHighlights :highlights="highlights" :heading="highlightsHeading" />
 
-                    <!-- Inclusions & Exclusions -->
-                    <TripItems v-reveal :trip-items="tripItems" />
-
                     <!-- Testimonials: right before the guide and the plan, as the last nudge before a request -->
                     <TripTestimonials :testimonials="testimonials" />
 
@@ -323,163 +270,60 @@ const contactUrl = computed(() => {
                     <RelatedStories v-reveal :stories="stories" />
                 </div>
 
-                <!-- Right Column - Booking Sidebar -->
+                <!-- Right Column - Sidebar: a sticky card from laptop up, a panel at the bottom of the window below.
+                     The page passes the blocks; a block without content is left out, heading and all. -->
                 <div class="laptop:col-span-1">
-                    <!-- top: 16px below the sticky header (header-height in tailwind.config.js), minus the pull set by
-                         updateSidebarFits; sticky only while it fits, see there -->
-                    <div ref="sidebar"
-                        class="space-y-6 laptop:top-[calc(theme(header-height.laptop)+16px+var(--sidebar-pull,0px))]"
-                        :class="{ 'laptop:sticky': sidebarSticky }">
-                        <!-- Inquiry Card -->
-                        <BaseCard ref="inquiryCard" padding="none" class="overflow-hidden scroll-mt-[125px]">
-                            <!-- Tab Headers: rendered once. Below laptop they are fixed at the bottom of the window,
-                                 right above the CTA bar (h-16), from laptop on they head the card. -->
-                            <nav ref="cardNav"
-                                class="flex bg-white border-b border-brand-accent/20 fixed inset-x-0 bottom-16 z-40 border-t border-t-brand-primary/20 shadow-lg laptop:static laptop:border-t-0 laptop:shadow-none">
-                                <button v-for="tab in cardTabs" :key="tab.id" @click="openCardTab(tab.id)"
-                                    :class="[
-                                        'flex-1 px-4 py-3 text-center text-sm font-medium transition-colors',
-                                        activeCardTab === tab.id
-                                            ? 'text-brand-primary bg-brand-earth/10 border-b-2 border-brand-accent'
-                                            : 'text-brand-light hover:text-brand-primary hover:bg-white'
-                                    ]">
-                                    {{ tab.label }}
-                                </button>
-                            </nav>
+                    <TripSidebar :price="priceLabel" :details="tripDetails">
+                        <template #cta>
+                            <Button v-if="isGroupTrip" href="#departure-dates" @click="jumpToDepartures" :class="ctaClass">
+                                {{ t('trip_show.inquiry.cta_choose_departure') }}
+                            </Button>
+                            <Button v-else @click="openRequest" :class="ctaClass">
+                                {{ t('trip_show.inquiry.cta_make_request') }}
+                            </Button>
+                        </template>
 
-                            <!-- The section heading of the practical tab, so its h3s fall under it in the outline instead
-                                 of under the last h2 of the main column. Hidden: the active tab above already says it.
-                                 Outside the tab content, where it would add a space-y gap above the first block. -->
-                            <h2 v-if="activeCardTab === 'practical'" class="sr-only">
-                                {{ t('trip_show.card_tabs.practical') }}
-                            </h2>
-
-                            <!-- Tab Content -->
-                            <div class="p-6 space-y-2 laptop:space-y-4">
-                                <template v-if="activeCardTab === 'about'">
-                                    <p class="flex flex-col space-y-1 text-base text-brand-text mt-1">
-                                        <span class="font-bold">
-                                            {{ trip.is_expected
-                                                ? (isGroupTrip ? t('trip_show.inquiry.expected_group') : t('trip_show.inquiry.expected'))
-                                                : t('trip_show.inquiry.price_from', { price: trip.price_formatted }) }}
-                                        </span>
-                                        <span>
-                                            {{ trip.destinations_formatted }}
-                                        </span>
-                                        <span>
-                                            {{ t('trip_show.inquiry.duration_label', { duration: trip.duration }) }}
-                                        </span>
-                                    </p>
-
-                                    <!-- What kind of trip it is, with a short explanation -->
-                                    <ul v-if="traits.length" class="space-y-4 pt-2">
-                                        <li v-for="trait in traits" :key="trait.value" class="flex items-start gap-3">
-                                            <component :is="TRAIT_ICONS[trait.value]" v-if="TRAIT_ICONS[trait.value]"
-                                                class="w-5 h-5 mt-0.5 shrink-0 text-brand-primary" aria-hidden="true" />
-                                            <div class="min-w-0">
-                                                <p class="text-base font-semibold text-brand-primary">{{ trait.label }}</p>
-                                                <p class="text-sm leading-relaxed text-brand-light">{{ trait.description }}</p>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </template>
-
-                                <template v-else-if="activeCardTab === 'practical'">
-                                    <template v-for="(label, key) in practicalSections" :key="key">
-                                        <div v-if="trip.practical_info?.[key]" >
-                                            <h3 class="text-base tablet:text-lg font-semibold text-brand-primary">
-                                                {{ label }}
-                                            </h3>
-                                            <div class="prose prose-brand max-w-none"
-                                                v-html="trip.practical_info[key]"></div>
-                                        </div>
-                                    </template>
-
-                                    <!-- Country info -->
-                                    <Disclosure v-if="hasCountryInfo" v-slot="{ open }" as="div" class="pt-2">
-                                        <h3 class="text-base tablet:text-lg font-semibold text-brand-primary">
-                                            <DisclosureButton
-                                                class="w-full flex items-center justify-between gap-2 text-left hover:text-brand-accent transition-colors">
-                                                {{ t('trip_show.country_heading') }}
-                                                <ChevronDown :class="open ? 'rotate-180' : ''"
-                                                    class="w-5 h-5 flex-shrink-0 transition-transform" />
-                                            </DisclosureButton>
-                                        </h3>
-                                        <DisclosurePanel class="mt-2">
-                                            <TripTravelInfo :destinations="trip.destinations"
-                                                :travel-info-sections="travelInfoSections" />
-                                        </DisclosurePanel>
-                                    </Disclosure>
-
-                                    <!-- Empty state -->
-                                    <p v-if="!hasCountryInfo && (!trip.practical_info || !Object.values(trip.practical_info).some(v => v))"
-                                        class="text-brand-light text-center py-8">
-                                        {{ t('trip_show.tab_content.practical_placeholder') }}
-                                    </p>
-                                </template>
-                            </div>
-
-                            <div ref="planStart" class="px-6 space-y-2 laptop:space-y-3">
-                                <div class="border-t border-brand-accent/20" role="presentation"></div>
-                                <!-- A label, not a heading: the section heading 'Plan this trip' is the h2 in TripPlanSteps -->
-                                <p class="text-base tablet:text-lg font-semibold text-brand-primary mb-2">
-                                    {{ t('trip_show.inquiry.title') }}
-                                </p>
-                                <p class="text-base text-brand-text leading-relaxed">
-                                    {{ isGroupTrip ? t('trip_show.inquiry.explanation_group') : t('trip_show.inquiry.explanation') }}
-                                </p>
-                            </div>
-                            <div class="p-6 space-y-6">
-
-
-
-
-                                <!-- CTA buttons -->
-                                <div class="space-y-3">
-                                    <div class="block">
-                                        <Button v-if="isGroupTrip" href="#departure-dates" @click="jumpToDepartures"
-                                            class="w-full flex justify-center items-center">
-                                            {{ t('trip_show.inquiry.cta_choose_departure') }}
-                                        </Button>
-                                        <Button v-else @click="openRequest"
-                                            class="w-full flex justify-center items-center">
-                                            {{ t('trip_show.inquiry.cta_make_request') }}
-                                        </Button>
+                        <!-- What kind of trip it is, with a short explanation -->
+                        <AccordionSection v-if="traits.length" :title="t('trip_show.sidebar_sections.about')" default-open>
+                            <ul class="space-y-4">
+                                <li v-for="trait in traits" :key="trait.value" class="flex items-start gap-3">
+                                    <component :is="TRAIT_ICONS[trait.value]" v-if="TRAIT_ICONS[trait.value]"
+                                        class="w-5 h-5 mt-0.5 shrink-0 text-brand-primary" aria-hidden="true" />
+                                    <div class="min-w-0">
+                                        <p class="text-base font-semibold text-brand-primary">{{ trait.label }}</p>
+                                        <p class="text-sm leading-relaxed text-brand-light">{{ trait.description }}</p>
                                     </div>
-                                </div>
+                                </li>
+                            </ul>
+                        </AccordionSection>
 
-                                <!-- Direct contact -->
-                                <div class="border-t border-brand-accent/20 pt-4">
-                                    <!-- All ways to reach me in one menu, the contact form with the trip filled in. Opens
-                                         upward and as wide as the card: the card clips what sticks out. -->
-                                    <MessageMenu :message="tripMessage" :contact-form-url="contactUrl" placement="top"
-                                        align="stretch"
-                                        button-class="flex items-center gap-2 text-sm text-brand-text hover:text-brand-primary hover:underline transition-colors rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
-                                        <MessageCircle class="w-4 h-4 text-brand-primary flex-shrink-0" aria-hidden="true" />
-                                        {{ t('socials.trip_question') }}
-                                    </MessageMenu>
-                                </div>
+                        <AccordionSection v-if="hasPracticalInfo" :title="t('trip_show.sidebar_sections.travel_and_stay')">
+                            <div class="space-y-4">
+                                <template v-for="(label, key) in practicalSections" :key="key">
+                                    <div v-if="trip.practical_info?.[key]">
+                                        <h3 class="text-base tablet:text-lg font-semibold text-brand-primary">
+                                            {{ label }}
+                                        </h3>
+                                        <div class="prose prose-brand max-w-none" v-html="trip.practical_info[key]"></div>
+                                    </div>
+                                </template>
                             </div>
-                        </BaseCard>
-                    </div>
+                        </AccordionSection>
+
+                        <AccordionSection v-if="hasTripItems" :title="t('trip_show.sidebar_sections.included')">
+                            <TripItems :trip-items="tripItems" />
+                        </AccordionSection>
+
+                        <AccordionSection v-if="hasCountryInfo"
+                            :title="t('trip_show.sidebar_sections.country', { country: countryNames })">
+                            <TripTravelInfo :destinations="trip.destinations" :travel-info-sections="travelInfoSections" />
+                        </AccordionSection>
+                    </TripSidebar>
                 </div>
             </div>
         </div>
 
-        <!-- Fixed bottom CTA: mobile + tablet only. The card tabs sit right above it (bottom-16), see there. -->
-        <div class="fixed bottom-0 left-0 right-0 z-40 h-16 laptop:hidden bg-white">
-            <div class="flex items-center gap-1 px-2 h-full">
-                <Button :href="isGroupTrip ? '#departure-dates' : null"
-                    @click="isGroupTrip ? jumpToDepartures($event) : openRequest()"
-                    class="w-full flex justify-center items-center gap-1 group">
-                    {{ isGroupTrip ? t('trip_show.inquiry.cta_choose_departure') : t('trip_show.inquiry.cta_make_request') }}
-                    <ChevronRight class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-                </Button>
-
-            </div>
-        </div>
-
-        <!-- Above the fixed bottom nav on phones and tablets -->
+        <!-- Above the collapsed sidebar panel on phones and tablets -->
         <MessageButton raised :message="tripMessage" />
     </Layout>
     <Modal :open="requestModalOpen" @close="requestModalOpen = false">
