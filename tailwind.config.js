@@ -54,9 +54,9 @@ export default {
             "topbar-height": {
                 DEFAULT: "45px",
             },
-            // Height of the sticky header while scrolled (Nav: h-24 + py-2 + border-b)
+            // Height of the sticky header while scrolled (Nav: h-16 + py-2 + border-b)
             "header-height": {
-                laptop: "113px",
+                laptop: "81px",
             },
             screens: screens, // {phone: '0px', tablet: '600px', laptop: '900px', desktop: '1350px', wide: '1600px'}
             typography: ({ theme }) => ({

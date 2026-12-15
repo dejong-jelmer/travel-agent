@@ -59,7 +59,7 @@ function handleItemClick() {
                 v-if="href"
                 :href="href"
                 :class="triggerColor"
-                class="relative text-base laptop:text-lg font-bold transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-brand-accent after:transition-all after:duration-300 hover:after:w-full"
+                class="relative text-base font-bold transition-all duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-brand-accent after:transition-all after:duration-300 hover:after:w-full"
             >
                 {{ label }}
             </Link>
@@ -86,7 +86,7 @@ function handleItemClick() {
                 v-else
                 @click="isOpen = !isOpen"
                 :class="triggerColor"
-                class="flex items-center gap-0.5 text-base laptop:text-lg font-bold focus:outline-none"
+                class="flex items-center gap-0.5 text-base font-bold focus:outline-none"
                 :aria-expanded="isOpen"
             >
                 <span

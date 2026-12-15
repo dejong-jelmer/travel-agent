@@ -55,14 +55,14 @@ const links = computed(() => ({
 <template>
     <nav class="relative py-2 transition-colors duration-300"
         :class="scrolled ? 'bg-white border-b border-brand-accent' : 'bg-transparent'">
-        <div class="max-w-screen-wide laptop:max-w-screen-desktop mx-auto h-20 laptop:h-24 px-6 laptop:px-8 flex items-center justify-between">
+        <div class="max-w-screen-wide laptop:max-w-screen-desktop mx-auto h-20 laptop:h-16 px-6 laptop:px-8 flex items-center justify-between">
             <!-- Logo -->
             <div class="hover:drop-shadow-xl hover:scale-[1.01] transition-all ease-in duration-200">
                 <Link :href="route('home')" class="block">
                     <LogoWhite v-if="light"
-                        class="w-[150px] laptop:w-[200px] h-auto" />
+                        class="w-[150px] laptop:w-[130px] h-auto" />
                     <Logo v-else
-                        class="w-[150px] laptop:w-[200px]" />
+                        class="w-[150px] laptop:w-[130px]" />
                 </Link>
             </div>
 
