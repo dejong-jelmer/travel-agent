@@ -41,7 +41,31 @@ onMounted(() => {
     items.value.forEach(item => observer.observe(document.getElementById(item.id)));
 });
 
-onBeforeUnmount(() => observer?.disconnect());
+// Whether the items run on past the left or the right edge of the bar: a fade over that edge then shows there is more,
+// as with the key facts in the sidebar. Checked on scroll and whenever the bar changes size, as with the window. The
+// bar only renders once the items are known, so it is observed from when it appears.
+const moreLeft = ref(false);
+const moreRight = ref(false);
+let barObserver = null;
+
+function updateEdges() {
+    const el = bar.value;
+    if (!el) return;
+    moreLeft.value = el.scrollLeft > 1;
+    moreRight.value = el.scrollWidth - el.scrollLeft - el.clientWidth > 1;
+}
+
+watch(bar, (el) => {
+    barObserver?.disconnect();
+    if (!el) return;
+    barObserver = new ResizeObserver(updateEdges);
+    barObserver.observe(el);
+});
+
+onBeforeUnmount(() => {
+    observer?.disconnect();
+    barObserver?.disconnect();
+});
 
 // The active item scrolls to the middle of the bar, so it stays visible when the items do not fit
 watch(activeId, async (id) => {
@@ -77,7 +101,8 @@ function jump(event, id) {
     <nav v-if="items.length" :aria-label="$t('trip_show.section_nav.label')"
         class="sticky top-[var(--header-h)] z-10 h-[var(--section-nav-h)] bg-brand-background border-b border-brand-primary/15">
         <ul ref="bar"
-            class="relative flex h-full overflow-x-auto overscroll-x-contain whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            class="relative flex h-full overflow-x-auto overscroll-x-contain whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            @scroll.passive="updateEdges">
             <li v-for="item in items" :key="item.id" class="shrink-0">
                 <a :ref="(el) => links[item.id] = el" :href="`#${item.id}`"
                     :aria-current="item.id === activeId ? 'true' : null"
@@ -88,5 +113,12 @@ function jump(event, id) {
                 </a>
             </li>
         </ul>
+        <!-- The fades over the edges while there is more that way, in the colour of the bar, above its hairline -->
+        <div data-testid="section-nav-fade-left" aria-hidden="true"
+            class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-brand-background motion-safe:transition-opacity motion-safe:duration-200"
+            :class="moreLeft ? 'opacity-100' : 'opacity-0'"></div>
+        <div data-testid="section-nav-fade-right" aria-hidden="true"
+            class="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-brand-background motion-safe:transition-opacity motion-safe:duration-200"
+            :class="moreRight ? 'opacity-100' : 'opacity-0'"></div>
     </nav>
 </template>

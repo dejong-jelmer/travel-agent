@@ -51,6 +51,30 @@ describe("TripSectionNav", () => {
         window.IntersectionObserver = originalIntersectionObserver;
     });
 
+    it("fades the edges of the bar while there is more that way", async () => {
+        await mountWithSections(["dag-tot-dag", "over-deze-reis", "veelgestelde-vragen"]);
+        await nextTick();
+        const bar = wrapper.get("ul");
+        const fade = (side) => wrapper.get(`[data-testid="section-nav-fade-${side}"]`).classes();
+        Object.defineProperty(bar.element, "clientWidth", { configurable: true, value: 300 });
+        Object.defineProperty(bar.element, "scrollWidth", { configurable: true, value: 500 });
+
+        bar.element.scrollLeft = 0;
+        await bar.trigger("scroll");
+        expect(fade("left")).toContain("opacity-0");
+        expect(fade("right")).toContain("opacity-100");
+
+        bar.element.scrollLeft = 100;
+        await bar.trigger("scroll");
+        expect(fade("left")).toContain("opacity-100");
+        expect(fade("right")).toContain("opacity-100");
+
+        bar.element.scrollLeft = 200;
+        await bar.trigger("scroll");
+        expect(fade("left")).toContain("opacity-100");
+        expect(fade("right")).toContain("opacity-0");
+    });
+
     it("links only to the sections on the page, in page order, in a labelled nav", async () => {
         await mountWithSections(["veelgestelde-vragen", "over-deze-reis", "ontdekken", "dag-tot-dag"]);
 
