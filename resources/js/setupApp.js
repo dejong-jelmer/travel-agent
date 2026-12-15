@@ -15,7 +15,7 @@ import reveal from './Directives/reveal.js'
 const EAGER_COMPONENTS = import.meta.glob([
     './Components/Atoms/{Button,CallButton,DecorativeLine,DefaultLink,Eyebrow,FormFeedback,HighlightIcon,KeyFactIcon,Label,MailButton,MessageButton,Pill,ResponsiveImage,ScrollIndicator,SectionHeader}.vue',
     './Components/Molecules/{AccordionSection,BaseCard,Card,Checkbox,GuideByline,Input,MessageMenu,MobileMenu,Modal,NavDropdown,NavLink,Newsletter,PageBreadcrumbs,PriceBadge,PullQuote,QuoteBlock,Select,SocialLinks,TextArea,USP}.vue',
-    './Components/Organisms/{Footer,HomeHero,HomeTestimonials,HorizontalSlider,Nav,PageHero,TestimonialSlider,Topbar,TripCard,TripDepartures,TripHero,TripHighlights,TripItems,TripItinerary,TripGuide,TripKeyFacts,TripPlanSteps,TripSidebar,TripStorySection,TripTestimonials,TripTravelInfo,Trust}.vue',
+    './Components/Organisms/{Footer,HomeHero,HomeTestimonials,HorizontalSlider,Nav,PageHero,TestimonialSlider,Topbar,TripCard,TripDepartures,TripHero,TripHighlights,TripItems,TripItinerary,TripGuide,TripKeyFacts,TripPlanSteps,TripSectionNav,TripSidebar,TripStorySection,TripTestimonials,TripTravelInfo,Trust}.vue',
     './Components/Organisms/Forms/{ContactForm,TripRequestForm}.vue',
     './Templates/{Layout,NewsletterTemplate}.vue',
     './Icons/{InstagramIcon,LinkedInIcon,Logo,LogoWhite,Sto,StoSmall}.vue',
