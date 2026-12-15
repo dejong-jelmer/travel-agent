@@ -15,7 +15,6 @@ const withMessage = (url, separator, message) => (message ? `${url}${separator}$
  *     linkedin: string|null,
  *     signal: string|null,
  *     whatsAppUrl: (message?: string|null) => string|null,
- *     smsUrl: (message?: string|null) => string|null,
  * }}
  */
 export function useSocials() {
@@ -28,8 +27,5 @@ export function useSocials() {
         signal: socials.signal ?? null,
         // The link to the WhatsApp chat, with the message filled in when one is given
         whatsAppUrl: (message = null) => (socials.whatsapp ? withMessage(socials.whatsapp, '?text=', message) : null),
-        // The sms link, with the message filled in when one is given. iOS reads the body after an ampersand, Android
-        // after a question mark; '?&body=' works on both.
-        smsUrl: (message = null) => (socials.sms ? withMessage(socials.sms, '?&body=', message) : null),
     }
 }
