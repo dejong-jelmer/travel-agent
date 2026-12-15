@@ -280,6 +280,9 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                     <!-- Itinerary -->
                     <TripItinerary id="dag-tot-dag" :class="sectionTargetClass" :items="itinerary" />
 
+                    <!-- Highlights: what there is to discover, right after the day-by-day itinerary -->
+                    <TripHighlights id="ontdekken" :class="sectionTargetClass" :highlights="highlights" :heading="highlightsHeading" />
+
                     <!-- Who the trip suits and who it suits less -->
                     <TripFitPoints id="voor-wie" :class="sectionTargetClass" :fits="fitPoints?.fits"
                         :does-not-fit="fitPoints?.doesNotFit" :closing-line="fitPoints?.closingLine" />
@@ -295,9 +298,6 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                             {{ t(section.label) }}
                         </p>
                     </section>
-
-                    <!-- Highlights -->
-                    <TripHighlights :highlights="highlights" :heading="highlightsHeading" />
 
                     <!-- Testimonials: right before the guide and the plan, as the last nudge before a request -->
                     <TripTestimonials :testimonials="testimonials" />

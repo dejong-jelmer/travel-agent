@@ -5,6 +5,7 @@ import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
 // when its section is on the page.
 const ITEMS = [
     { id: 'dag-tot-dag', label: 'trip_show.section_nav.itinerary' },
+    { id: 'ontdekken', label: 'trip_show.section_nav.highlights' },
     { id: 'voor-wie', label: 'trip_show.section_nav.for_whom' },
     { id: 'wat-zit-erbij', label: 'trip_show.section_nav.included' },
     { id: 'over-deze-reis', label: 'trip_show.section_nav.about' },

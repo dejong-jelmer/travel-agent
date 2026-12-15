@@ -52,11 +52,12 @@ describe("TripSectionNav", () => {
     });
 
     it("links only to the sections on the page, in page order, in a labelled nav", async () => {
-        await mountWithSections(["veelgestelde-vragen", "over-deze-reis", "dag-tot-dag"]);
+        await mountWithSections(["veelgestelde-vragen", "over-deze-reis", "ontdekken", "dag-tot-dag"]);
 
         expect(wrapper.get("nav").attributes("aria-label")).toBe("Op deze pagina");
         expect(links().map((link) => [link.text(), link.attributes("href")])).toEqual([
             ["Dag tot dag", "#dag-tot-dag"],
+            ["Ontdekken", "#ontdekken"],
             ["Over deze reis", "#over-deze-reis"],
             ["Veelgestelde vragen", "#veelgestelde-vragen"],
         ]);
