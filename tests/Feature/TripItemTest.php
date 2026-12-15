@@ -157,20 +157,16 @@ class TripItemTest extends TestCase
         );
     }
 
-    public function test_public_trip_show_passes_trip_items_grouped_by_type(): void
+    public function test_public_trip_show_passes_the_items_as_three_lists_of_texts(): void
     {
         TripItem::create(['trip_id' => $this->trip->id, 'type' => ItemType::Inclusion, 'item' => 'Train tickets included']);
         TripItem::create(['trip_id' => $this->trip->id, 'type' => ItemType::Exclusion, 'item' => 'Booking fees']);
         TripItem::create(['trip_id' => $this->trip->id, 'type' => ItemType::Optional, 'item' => 'Sleeper cabin upgrade']);
 
-        // Trip items are appended to the default items from config
+        // Trip items come after the default items from config
         $defaults = config('trip-default-items');
         $inclusions = count($defaults[ItemType::Inclusion->value]);
         $exclusions = count($defaults[ItemType::Exclusion->value]);
-
-        $inclusion = 'tripItems.'.ItemType::Inclusion->label();
-        $exclusion = 'tripItems.'.ItemType::Exclusion->label();
-        $optional = 'tripItems.'.ItemType::Optional->label();
 
         $response = $this->get(route('trips.show', $this->trip));
 
@@ -178,17 +174,32 @@ class TripItemTest extends TestCase
         $response->assertInertia(
             fn (AssertableInertia $page) => $page
                 ->component('Trip/Show')
-                ->has('tripItems', 3)
-                ->has($inclusion, $inclusions + 1)
-                ->where("{$inclusion}.0.item", __($defaults[ItemType::Inclusion->value][0]))
-                ->where("{$inclusion}.{$inclusions}.item", 'Train tickets included')
-                ->where("{$inclusion}.{$inclusions}.type", ItemType::Inclusion->value)
-                ->has($exclusion, $exclusions + 1)
-                ->where("{$exclusion}.{$exclusions}.item", 'Booking fees')
-                ->where("{$exclusion}.{$exclusions}.type", ItemType::Exclusion->value)
-                ->has($optional, 1)
-                ->where("{$optional}.0.item", 'Sleeper cabin upgrade')
-                ->where("{$optional}.0.type", ItemType::Optional->value)
+                ->missing('tripItems')
+                ->missing('trip.items')
+                ->has('includedItems', $inclusions + 1)
+                ->where('includedItems.0', __($defaults[ItemType::Inclusion->value][0]))
+                ->where("includedItems.{$inclusions}", 'Train tickets included')
+                ->has('excludedItems', $exclusions + 1)
+                ->where("excludedItems.{$exclusions}", 'Booking fees')
+                ->where('optionalItems', ['Sleeper cabin upgrade'])
+        );
+    }
+
+    public function test_public_trip_show_keeps_the_saved_order_and_passes_an_empty_list_for_a_type_without_items(): void
+    {
+        // Saved in this order, which is not the alphabetical one
+        TripItem::create(['trip_id' => $this->trip->id, 'type' => ItemType::Inclusion, 'item' => 'Night train']);
+        TripItem::create(['trip_id' => $this->trip->id, 'type' => ItemType::Inclusion, 'item' => 'Breakfast']);
+
+        $inclusions = count(config('trip-default-items')[ItemType::Inclusion->value]);
+
+        $response = $this->get(route('trips.show', $this->trip));
+
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where("includedItems.{$inclusions}", 'Night train')
+                ->where('includedItems.'.($inclusions + 1), 'Breakfast')
+                ->where('optionalItems', [])
         );
     }
 

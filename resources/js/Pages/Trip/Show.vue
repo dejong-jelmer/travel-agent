@@ -59,7 +59,20 @@ const props = defineProps({
         type: Object,
         default: () => ({ total: 0, items: {} })
     },
-    tripItems: Object,
+    // Lists of texts from TripItemService::forDisplay(): what the trip includes, what it does not and what can be
+    // added, see TripIncluded
+    includedItems: {
+        type: Array,
+        default: () => []
+    },
+    excludedItems: {
+        type: Array,
+        default: () => []
+    },
+    optionalItems: {
+        type: Array,
+        default: () => []
+    },
     practicalSections: Object,
     travelInfoSections: Object,
     breadcrumbs: Array
@@ -127,8 +140,6 @@ const hasPracticalInfo = computed(() =>
     Object.keys(props.practicalSections ?? {}).some(key => props.trip.practical_info?.[key])
 )
 
-const hasTripItems = computed(() => Object.keys(props.tripItems ?? {}).length > 0)
-
 // The top of the sidebar: the price and the duration, then the trip's own key facts
 const priceLabel = computed(() => {
     if (!props.trip.is_expected) {
@@ -177,10 +188,11 @@ const storySections = computed(() => props.descriptionSections.slice(1).map((sec
 // app.css). The menu moves the focus to the section it jumps to, which needs no outline.
 const sectionTargetClass = 'scroll-mt-[calc(var(--header-h)+var(--section-nav-h))] focus:outline-none'
 
-// Sections the menu already links to, without content yet: only the eyebrow, with the label of the menu item
-const placeholderSections = [
+// The sections after the itinerary, in the order of the menu. Wat zit erbij is built (TripIncluded); the others
+// follow later and until then show only the eyebrow, with the label of the menu item.
+const sectionsAfterItinerary = [
     { id: 'voor-wie', label: 'trip_show.section_nav.for_whom' },
-    { id: 'wat-zit-erbij', label: 'trip_show.section_nav.included' },
+    { id: 'wat-zit-erbij' },
     { id: 'over-deze-reis', label: 'trip_show.section_nav.about' },
     { id: 'over-het-land', label: 'trip_show.section_nav.country' },
 ]
@@ -265,13 +277,16 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                     <!-- Itinerary -->
                     <TripItinerary id="dag-tot-dag" :class="sectionTargetClass" :items="itinerary" />
 
-                    <!-- Placeholders for the sections that follow later -->
-                    <section v-for="section in placeholderSections" :id="section.id" :key="section.id"
-                        :aria-labelledby="`${section.id}-heading`" :class="sectionTargetClass">
-                        <p :id="`${section.id}-heading`" class="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
-                            {{ t(section.label) }}
-                        </p>
-                    </section>
+                    <!-- What is and is not included, then the placeholders for the sections that follow later -->
+                    <template v-for="section in sectionsAfterItinerary" :key="section.id">
+                        <TripIncluded v-if="section.id === 'wat-zit-erbij'" :id="section.id" :class="sectionTargetClass"
+                            :included-items="includedItems" :excluded-items="excludedItems" :optional-items="optionalItems" />
+                        <section v-else :id="section.id" :aria-labelledby="`${section.id}-heading`" :class="sectionTargetClass">
+                            <p :id="`${section.id}-heading`" class="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
+                                {{ t(section.label) }}
+                            </p>
+                        </section>
+                    </template>
 
                     <!-- Highlights -->
                     <TripHighlights :highlights="highlights" :heading="highlightsHeading" />
@@ -332,10 +347,6 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                                     </div>
                                 </template>
                             </div>
-                        </AccordionSection>
-
-                        <AccordionSection v-if="hasTripItems" :title="t('trip_show.sidebar_sections.included')">
-                            <TripItems :trip-items="tripItems" />
                         </AccordionSection>
 
                         <AccordionSection v-if="hasCountryInfo"

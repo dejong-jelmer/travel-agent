@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\DTO\BreadcrumbTrail;
 use App\Enums\Destination\TravelInfo;
+use App\Enums\Trip\ItemType;
 use App\Enums\Trip\PracticalInfo;
 use App\Http\Controllers\Traits\HasPageMetadata;
 use App\Models\BlogPost;
@@ -57,6 +58,7 @@ class TripController extends Controller
         $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'itineraries.image', 'items', 'faqs', 'prices', 'visibleDepartures']);
 
         $departures = $this->departures->forTrip($trip);
+        $items = TripItemService::forDisplay($trip);
 
         $breadcrumbs = BreadcrumbTrail::home()
             ->add(__('trip.title_index'), route('trips.index'))
@@ -81,9 +83,9 @@ class TripController extends Controller
 
         return Inertia::render('Trip/Show', [
             'title' => $seo['title'],
-            // The description is only sent split into sections, the highlights, their heading, the itinerary and the
-            // questions only ready for display, so none of them goes along twice
-            'trip' => $trip->makeHidden(['description', 'highlights', 'highlights_title', 'itineraries', 'faqs', 'visibleDepartures'])->append(['type_display', 'format_display']),
+            // The description is only sent split into sections, the highlights, their heading, the itinerary, the
+            // questions and the items only ready for display, so none of them goes along twice
+            'trip' => $trip->makeHidden(['description', 'highlights', 'highlights_title', 'itineraries', 'faqs', 'items', 'visibleDepartures'])->append(['type_display', 'format_display']),
             // The departures of a group trip that can still be requested; empty for an individual trip
             'departures' => $departures,
             'departureFees' => $this->departures->feesPerBooking(),
@@ -95,7 +97,10 @@ class TripController extends Controller
             'testimonials' => $this->testimonials($trip),
             'faqs' => $this->faqs($trip),
             'stories' => $this->stories($trip),
-            'tripItems' => TripItemService::aggregate($trip),
+            // What the trip includes, what it does not and what can be added: lists of texts, each possibly empty
+            'includedItems' => $items[ItemType::Inclusion->value],
+            'excludedItems' => $items[ItemType::Exclusion->value],
+            'optionalItems' => $items[ItemType::Optional->value],
             'practicalSections' => PracticalInfo::labels(),
             'travelInfoSections' => TravelInfo::labels(),
             'breadcrumbs' => $breadcrumbs->toArray(),

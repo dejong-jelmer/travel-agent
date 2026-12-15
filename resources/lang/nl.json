@@ -1151,7 +1151,7 @@
             },
             "protected": {
                 "title": "Je reissom beschermd",
-                "line": "Net als bij elke pakketreis is je geld wettelijk beschermd. Bij mij via STO-Garant."
+                "line": "Je geld is wettelijk beschermd. Bij mij via STO-Garant."
             },
             "contact": {
                 "title": "Eén aanspreekpunt",
@@ -1174,7 +1174,6 @@
         "itinerary_heading": "Dag tot dag",
         "sidebar_sections": {
             "travel_and_stay": "Reis & verblijf",
-            "included": "Wat is inbegrepen",
             "country": "Meer over {country}",
             "more_info": "Je reis in één oogopslag"
         },
@@ -1199,6 +1198,11 @@
         "testimonials_label": "Ervaringen",
         "key_facts_heading": "Je reis in één oogopslag",
         "trip_items_heading": "Wat zit erbij",
+        "items": {
+            "included": "Inbegrepen",
+            "excluded": "Niet inbegrepen",
+            "optional": "Optioneel bij te boeken"
+        },
         "faq_heading": "Veelgestelde vragen",
         "section_nav": {
             "label": "Op deze pagina",

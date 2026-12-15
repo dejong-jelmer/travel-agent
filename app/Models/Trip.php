@@ -171,6 +171,9 @@ class Trip extends Model
         return $this->belongsToMany(Destination::class)->withTimestamps();
     }
 
+    /**
+     * @return HasMany<TripItem, $this>
+     */
     public function items(): HasMany
     {
         return $this->hasMany(TripItem::class);
