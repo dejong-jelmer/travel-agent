@@ -21,6 +21,8 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TripController;
 use App\Http\Controllers\TripPriceController;
 use App\Http\Controllers\TripRequestController;
+use App\Models\Trip;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // Homepage routes
@@ -42,7 +44,10 @@ Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 // Trips
 Route::get('/reizen', [TripController::class, 'index'])->name('trips.index');
-Route::get('reizen/{trip:slug}', [TripController::class, 'show'])->name('trips.show');
+Route::get('reizen/{trip:slug}', [TripController::class, 'show'])
+    ->name('trips.show')
+    // The URL of a renamed trip, which links and search results may still point to
+    ->missing(fn (Request $request) => to_route('trips.show', Trip::formerlyKnownAs($request->route('trip'))->firstOrFail(), 301));
 
 // Trip request
 Route::post('/reis/{trip:slug}/aanvraag', [TripRequestController::class, 'store'])
