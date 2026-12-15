@@ -73,6 +73,12 @@ const props = defineProps({
         type: Array,
         default: () => []
     },
+    // Shape: { fits, doesNotFit, closingLine }, the "past deze reis bij je" block with the texts of its points; null when
+    // the block is switched off. See TripFitPoints
+    fitPoints: {
+        type: Object,
+        default: null
+    },
     practicalSections: Object,
     travelInfoSections: Object,
     breadcrumbs: Array
@@ -188,11 +194,8 @@ const storySections = computed(() => props.descriptionSections.slice(1).map((sec
 // app.css). The menu moves the focus to the section it jumps to, which needs no outline.
 const sectionTargetClass = 'scroll-mt-[calc(var(--header-h)+var(--section-nav-h))] focus:outline-none'
 
-// The sections after the itinerary, in the order of the menu. Wat zit erbij is built (TripIncluded); the others
-// follow later and until then show only the eyebrow, with the label of the menu item.
-const sectionsAfterItinerary = [
-    { id: 'voor-wie', label: 'trip_show.section_nav.for_whom' },
-    { id: 'wat-zit-erbij' },
+// Sections the menu already links to, without content yet: only the eyebrow, with the label of the menu item
+const placeholderSections = [
     { id: 'over-deze-reis', label: 'trip_show.section_nav.about' },
     { id: 'over-het-land', label: 'trip_show.section_nav.country' },
 ]
@@ -277,16 +280,21 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                     <!-- Itinerary -->
                     <TripItinerary id="dag-tot-dag" :class="sectionTargetClass" :items="itinerary" />
 
-                    <!-- What is and is not included, then the placeholders for the sections that follow later -->
-                    <template v-for="section in sectionsAfterItinerary" :key="section.id">
-                        <TripIncluded v-if="section.id === 'wat-zit-erbij'" :id="section.id" :class="sectionTargetClass"
-                            :included-items="includedItems" :excluded-items="excludedItems" :optional-items="optionalItems" />
-                        <section v-else :id="section.id" :aria-labelledby="`${section.id}-heading`" :class="sectionTargetClass">
-                            <p :id="`${section.id}-heading`" class="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
-                                {{ t(section.label) }}
-                            </p>
-                        </section>
-                    </template>
+                    <!-- Who the trip suits and who it suits less -->
+                    <TripFitPoints id="voor-wie" :class="sectionTargetClass" :fits="fitPoints?.fits"
+                        :does-not-fit="fitPoints?.doesNotFit" :closing-line="fitPoints?.closingLine" />
+
+                    <!-- What is and is not included -->
+                    <TripIncluded id="wat-zit-erbij" :class="sectionTargetClass" :included-items="includedItems"
+                        :excluded-items="excludedItems" :optional-items="optionalItems" />
+
+                    <!-- Placeholders for the sections that follow later -->
+                    <section v-for="section in placeholderSections" :id="section.id" :key="section.id"
+                        :aria-labelledby="`${section.id}-heading`" :class="sectionTargetClass">
+                        <p :id="`${section.id}-heading`" class="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
+                            {{ t(section.label) }}
+                        </p>
+                    </section>
 
                     <!-- Highlights -->
                     <TripHighlights :highlights="highlights" :heading="highlightsHeading" />

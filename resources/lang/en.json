@@ -1221,6 +1221,11 @@
         "testimonials_label": "Testimonials",
         "key_facts_heading": "Your trip at a glance",
         "trip_items_heading": "What's included",
+        "fit": {
+            "eyebrow": "Does this trip suit you?",
+            "fits": "Yes, if you",
+            "does_not_fit": "Less so, if you"
+        },
         "items": {
             "included": "Included",
             "excluded": "Not included",

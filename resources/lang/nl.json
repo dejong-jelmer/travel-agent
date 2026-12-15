@@ -1218,6 +1218,11 @@
         "testimonials_label": "Ervaringen",
         "key_facts_heading": "Je reis in één oogopslag",
         "trip_items_heading": "Wat zit erbij",
+        "fit": {
+            "eyebrow": "Past deze reis bij je?",
+            "fits": "Wel, als je",
+            "does_not_fit": "Minder, als je"
+        },
         "items": {
             "included": "Inbegrepen",
             "excluded": "Niet inbegrepen",
