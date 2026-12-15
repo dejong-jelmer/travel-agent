@@ -5,7 +5,7 @@ import TripSidebar from "@/Components/Organisms/TripSidebar.vue";
 let wrapper = null;
 
 // Mounted in the document next to other page content, which the open panel makes inert
-const mountSidebar = () => {
+const mountSidebar = ({ withBlocks = true } = {}) => {
     const page = document.createElement("main");
     page.id = "page";
     page.innerHTML = '<a href="#">Elders op de pagina</a>';
@@ -16,7 +16,7 @@ const mountSidebar = () => {
         slots: {
             summary: '<p data-testid="facts">Prijs €995,- richtprijs p.p.</p>',
             cta: '<button type="button" data-testid="cta">Vraag een voorstel aan</button>',
-            default: "<p>Over deze reis</p>",
+            ...(withBlocks ? { default: "<p>Over deze reis</p>" } : {}),
         },
         attachTo: container,
     });
@@ -42,6 +42,13 @@ describe("TripSidebar", () => {
         expect(wrapper.find('[data-testid="cta"]').exists()).toBe(true);
         expect(summary().find('[data-testid="facts"]').exists()).toBe(true);
         expect(sections().text()).toContain("Over deze reis");
+    });
+
+    it("leaves the blocks area out without blocks, and the grip controls only the summary", () => {
+        mountSidebar({ withBlocks: false });
+
+        expect(sections().exists()).toBe(false);
+        expect(grip().attributes("aria-controls")).toBe(summary().attributes("id"));
     });
 
     it("keeps the panel collapsed at first, with the summary and the blocks folded away under the grip", () => {

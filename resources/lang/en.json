@@ -1193,8 +1193,6 @@
         "gallery_label": "Photos of {trip}",
         "itinerary_heading": "Day by day",
         "sidebar_sections": {
-            "travel_and_stay": "Travel & stay",
-            "country": "More about {country}",
             "more_info": "Your trip at a glance"
         },
         "tab_content": {

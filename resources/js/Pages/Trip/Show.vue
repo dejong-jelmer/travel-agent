@@ -130,17 +130,9 @@ const openLightbox = (index) => {
 // the width minus two 12px gaps). Update this when that layout changes.
 const gallerySizes = '(min-width: 1350px) 297px, (min-width: 900px) calc(33.3vw - 153px), (min-width: 600px) calc(33.3vw - 24px), calc(84vw - 27px)'
 
-// The country names in the heading of the country block: those of the destinations that have travel info, once each
-// (two regions of one country share its name), joined as in destinations_formatted
-const countryNames = computed(() => {
-    const names = [...new Set((props.trip.destinations ?? [])
-        .filter(destination => Object.keys(props.travelInfoSections ?? {}).some(key => destination.travel_info?.[key]))
-        .map(destination => destination.name))]
-
-    return names.length > 1 ? `${names.slice(0, -1).join(', ')} & ${names.at(-1)}` : (names[0] ?? '')
-})
-
-const hasCountryInfo = computed(() => countryNames.value !== '')
+const hasCountryInfo = computed(() => (props.trip.destinations ?? [])
+    .some(destination => Object.keys(props.travelInfoSections ?? {}).some(key => destination.travel_info?.[key]))
+)
 
 const hasPracticalInfo = computed(() =>
     Object.keys(props.practicalSections ?? {}).some(key => props.trip.practical_info?.[key])
@@ -193,12 +185,6 @@ const storySections = computed(() => props.descriptionSections.slice(1).map((sec
 // The sections TripSectionNav links to keep the site header and the menu clear when it jumps to them (the heights in
 // app.css). The menu moves the focus to the section it jumps to, which needs no outline.
 const sectionTargetClass = 'scroll-mt-[calc(var(--header-h)+var(--section-nav-h))] focus:outline-none'
-
-// Sections the menu already links to, without content yet: only the eyebrow, with the label of the menu item
-const placeholderSections = [
-    { id: 'over-deze-reis', label: 'trip_show.section_nav.about' },
-    { id: 'over-het-land', label: 'trip_show.section_nav.country' },
-]
 
 // A message sent from this page starts with the trip filled in, ending on a space so the visitor types on after the colon
 const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.trip.name })} `)
@@ -291,12 +277,33 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                     <TripIncluded id="wat-zit-erbij" :class="sectionTargetClass" :included-items="includedItems"
                         :excluded-items="excludedItems" :optional-items="optionalItems" />
 
-                    <!-- Placeholders for the sections that follow later -->
-                    <section v-for="section in placeholderSections" :id="section.id" :key="section.id"
-                        :aria-labelledby="`${section.id}-heading`" :class="sectionTargetClass">
-                        <p :id="`${section.id}-heading`" class="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
-                            {{ t(section.label) }}
+                    <!-- The trip's practical information: travel and stay -->
+                    <section v-if="hasPracticalInfo" id="over-deze-reis" aria-labelledby="over-deze-reis-heading"
+                        :class="sectionTargetClass">
+                        <p id="over-deze-reis-heading" class="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
+                            {{ t('trip_show.section_nav.about') }}
                         </p>
+                        <div class="space-y-6">
+                            <template v-for="(label, key) in practicalSections" :key="key">
+                                <div v-if="trip.practical_info?.[key]">
+                                    <h3 class="text-base tablet:text-lg font-semibold text-brand-primary">
+                                        {{ label }}
+                                    </h3>
+                                    <div class="prose prose-brand max-w-none" v-html="trip.practical_info[key]"></div>
+                                </div>
+                            </template>
+                        </div>
+                    </section>
+
+                    <!-- The travel information of the countries of the trip -->
+                    <section v-if="hasCountryInfo" id="over-het-land" aria-labelledby="over-het-land-heading"
+                        :class="sectionTargetClass">
+                        <p id="over-het-land-heading" class="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
+                            {{ t('trip_show.section_nav.country') }}
+                        </p>
+                        <div class="space-y-6">
+                            <TripTravelInfo :destinations="trip.destinations" :travel-info-sections="travelInfoSections" />
+                        </div>
                     </section>
 
                     <!-- Testimonials: right before the guide and the plan, as the last nudge before a request -->
@@ -343,24 +350,6 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                                 {{ t('trip_show.inquiry.cta_make_request') }}
                             </Button>
                         </template>
-
-                        <AccordionSection v-if="hasPracticalInfo" :title="t('trip_show.sidebar_sections.travel_and_stay')">
-                            <div class="space-y-4">
-                                <template v-for="(label, key) in practicalSections" :key="key">
-                                    <div v-if="trip.practical_info?.[key]">
-                                        <h3 class="text-base tablet:text-lg font-semibold text-brand-primary">
-                                            {{ label }}
-                                        </h3>
-                                        <div class="prose prose-brand max-w-none" v-html="trip.practical_info[key]"></div>
-                                    </div>
-                                </template>
-                            </div>
-                        </AccordionSection>
-
-                        <AccordionSection v-if="hasCountryInfo"
-                            :title="t('trip_show.sidebar_sections.country', { country: countryNames })">
-                            <TripTravelInfo :destinations="trip.destinations" :travel-info-sections="travelInfoSections" />
-                        </AccordionSection>
                     </TripSidebar>
                 </div>
             </div>

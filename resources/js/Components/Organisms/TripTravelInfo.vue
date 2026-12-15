@@ -39,7 +39,7 @@ const getDestinationsWithInfo = (key) => {
 
 <template>
     <template v-for="(label, key) in travelInfoSections" :key="key">
-        <div v-if="getDestinationsWithInfo(key).length > 0" class="p-2 tablet:p-4">
+        <div v-if="getDestinationsWithInfo(key).length > 0">
             <h3 class="text-base tablet:text-lg font-semibold text-brand-primary mb-2">
                 {{ label }}
             </h3>

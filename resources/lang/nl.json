@@ -1190,8 +1190,6 @@
         "gallery_label": "Foto's van {trip}",
         "itinerary_heading": "Dag tot dag",
         "sidebar_sections": {
-            "travel_and_stay": "Reis & verblijf",
-            "country": "Meer over {country}",
             "more_info": "Je reis in één oogopslag"
         },
         "tab_content": {

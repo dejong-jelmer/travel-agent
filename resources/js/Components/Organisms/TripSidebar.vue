@@ -6,6 +6,7 @@ import screens from '@/screens.js'
 
 // The sidebar of a trip page: what the page puts at the top (slot summary, such as the price and the key facts), the
 // request button (slot cta) and below it the blocks the page passes in the default slot, usually AccordionSections.
+// Without blocks that area is left out.
 //
 // From laptop up a card that sticks below the header while the page scrolls. Its height is capped at the window: the
 // summary and the button stay at the top, the blocks scroll within the card. Chosen over letting go of sticky once the
@@ -146,7 +147,7 @@ onBeforeUnmount(() => {
             :class="expanded ? 'z-[60]' : 'z-40'">
             <!-- The grip: a tap or a drag upward opens the panel. Only below laptop, where the blocks are folded away. -->
             <button ref="grip" type="button" data-testid="sidebar-grip" :aria-expanded="expanded"
-                :aria-controls="`${summaryId} ${sectionsId}`"
+                :aria-controls="$slots.default ? `${summaryId} ${sectionsId}` : summaryId"
                 class="laptop:hidden shrink-0 w-full min-h-[44px] flex flex-col items-center justify-center gap-1 pt-2 pb-1 text-sm font-medium text-brand-primary touch-none rounded-t-2xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-primary"
                 @pointerdown="onPointerDown" @pointerup="onPointerUp" @pointercancel="dragStartY = null"
                 @click="onGripClick">
@@ -173,7 +174,7 @@ onBeforeUnmount(() => {
 
             <!-- The blocks, below laptop folded away until the panel opens. Their own scroll area in both, as the panel
                  and the card have a maximum height. -->
-            <div :id="sectionsId" data-testid="sidebar-sections" class="min-h-0" :class="foldClass">
+            <div v-if="$slots.default" :id="sectionsId" data-testid="sidebar-sections" class="min-h-0" :class="foldClass">
                 <div class="min-h-0 overflow-y-auto overscroll-contain">
                     <div class="px-4 pb-4 laptop:px-6 laptop:pb-6 space-y-3">
                         <slot></slot>
