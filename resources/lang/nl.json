@@ -95,9 +95,7 @@
         "travel_day": "Reisdag",
         "accommodation": "Overnachting",
         "accommodation_text": "Je verblijft in",
-        "transport": "Vervoer",
-        "expand_all": "Alles uitklappen",
-        "collapse_all": "Alles inklappen"
+        "transport": "Vervoer"
     },
     "trip_highlights": {
         "show_more": "Toon nog {count}",
@@ -1177,7 +1175,7 @@
         "about_trip": "Waarom deze reis",
         "gallery_image_alt": "Foto {position} van {trip}",
         "gallery_label": "Foto's van {trip}",
-        "itinerary_heading": "Deze reis van dag tot dag",
+        "itinerary_heading": "Dag tot dag",
         "sidebar_sections": {
             "travel_and_stay": "Reis & verblijf",
             "included": "Wat is inbegrepen",

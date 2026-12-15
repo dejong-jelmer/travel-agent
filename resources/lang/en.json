@@ -95,9 +95,7 @@
         "travel_day": "Travel day",
         "accommodation": "Accommodation",
         "accommodation_text": "You will stay at",
-        "transport": "Transport",
-        "expand_all": "Expand all",
-        "collapse_all": "Collapse all"
+        "transport": "Transport"
     },
     "trip_highlights": {
         "show_more": "Show {count} more",
@@ -1180,7 +1178,7 @@
         "about_trip": "About this trip",
         "gallery_image_alt": "Photo {position} of {trip}",
         "gallery_label": "Photos of {trip}",
-        "itinerary_heading": "This trip day by day",
+        "itinerary_heading": "Day by day",
         "sidebar_sections": {
             "travel_and_stay": "Travel & stay",
             "included": "What's included",
