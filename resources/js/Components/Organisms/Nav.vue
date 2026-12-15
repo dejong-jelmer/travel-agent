@@ -70,6 +70,12 @@ const links = computed(() => ({
             <div class="hidden tablet:flex items-center gap-x-8 laptop:gap-x-12">
                 <NavLink v-for="link in links" v-show="link.path !== route('home')" :key="link.label" :href="link.path" :label="link.label" variant="desktop" :light="light" />
                 <NavDropdown :label="$t('nav.more')" :items="moreItems" variant="desktop" :light="light" />
+                <!-- A message or a call; the menu lines up with the right edge, as the button ends the nav. From laptop
+                     only: on a tablet the links leave no room for it. -->
+                <MessageMenu align="right" class="hidden laptop:block"
+                    button-class="inline-flex items-center bg-brand-accent hover:bg-brand-accent/90 text-white font-bold text-base px-5 py-2 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent">
+                    {{ $t('socials.message_button') }}
+                </MessageMenu>
             </div>
 
             <!-- Mobile Menu -->
