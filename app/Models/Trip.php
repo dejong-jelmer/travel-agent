@@ -56,7 +56,7 @@ class Trip extends Model
 
     public const MAX_KEY_FACT_LABEL_LENGTH = 20;
 
-    public const MAX_KEY_FACT_VALUE_LENGTH = 60;
+    public const MAX_KEY_FACT_VALUE_LENGTH = 80;
 
     public const MAX_HIGHLIGHT_LABEL_LENGTH = 24;
 
