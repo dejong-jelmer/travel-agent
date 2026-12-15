@@ -29,7 +29,7 @@ describe("TripItemList", () => {
     it.each([
         ["included", "shadow-[0_6px_22px_rgba(30,45,61,0.08)]", "lucide-check"],
         ["excluded", "bg-brand-secondary", "lucide-x"],
-        ["optional", "border-brand-accent", "lucide-plus"],
+        ["optional", "bg-white", "lucide-plus"],
     ])("styles the %s card and icon", (variant, cardClass, iconClass) => {
         const wrapper = mountList({ variant });
 
