@@ -49,7 +49,7 @@ const label = (item) => isTravelDay(item)
                 <div class="flex flex-col items-center self-stretch w-[34px] shrink-0">
                     <!-- Round, or a pill for a range of days; a pill wider than the rail overflows it on both sides -->
                     <span
-                        class="flex items-center justify-center h-[34px] min-w-[34px] px-2 rounded-full whitespace-nowrap font-poppins text-[15px] font-bold"
+                        class="flex items-center justify-center h-[34px] min-w-[34px] px-2 rounded-full whitespace-nowrap font-display text-[15px] font-bold"
                         :class="isLast(index) ? 'bg-brand-accent text-brand-text' : 'bg-brand-primary text-white'">
                         <MoonStar v-if="item.type === 'night_train'" class="w-4 h-4 tablet:w-[18px] tablet:h-[18px]" aria-hidden="true" />
                         <TrainFront v-else-if="item.type === 'train'" class="w-4 h-4 tablet:w-[18px] tablet:h-[18px]" aria-hidden="true" />

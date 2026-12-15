@@ -13,7 +13,7 @@ defineProps({
         class="rounded-2xl border border-brand-accent/30 bg-brand-secondary px-6 py-6 tablet:px-8">
         <div class="flex items-center gap-2 mb-4">
             <div class="w-4 h-px bg-brand-accent"></div>
-            <h2 id="story-summary-heading" class="text-xs font-medium tracking-widest uppercase text-brand-primary">
+            <h2 id="story-summary-heading" class="font-sans text-xs font-medium tracking-widest uppercase text-brand-primary">
                 {{ $t('blog.summary_title') }}
             </h2>
         </div>

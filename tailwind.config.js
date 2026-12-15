@@ -15,11 +15,14 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                poppins: [
+                // The body font: Preflight sets it on html, so text only needs a class to switch to the display font
+                sans: [
                     "Poppins",
                     "system-ui",
                     ...defaultTheme.fontFamily.sans,
                 ],
+                // Headings (h1 to h4 get it in app.css) and what looks like one, such as a price or a day number
+                display: ["Fraunces", "Georgia", "serif"],
                 caveat: [
                     "Caveat",
                     "system-ui",

@@ -30,11 +30,11 @@ const HERO_SIZES = '100vw'
         :title="trip.name" :subtitle="trip.subtitle"
         :alt="trip.hero_image?.alt || `${trip.name} - ${trip.subtitle}`">
         <template #meta>
-            <p class="text-base tablet:text-xl font-poppins text-white">
+            <p class="text-base tablet:text-xl text-white">
                 {{ tripMeta.price }}
             </p>
 
-            <ul v-if="tripMeta.data.length" class="flex flex-wrap gap-x-2 text-base font-poppins text-white">
+            <ul v-if="tripMeta.data.length" class="flex flex-wrap gap-x-2 text-base text-white">
                 <li v-for="(item, index) in tripMeta.data" :key="index"
                     class="after:ml-2 after:content-['•'] last:after:content-none">
                     {{ item }}

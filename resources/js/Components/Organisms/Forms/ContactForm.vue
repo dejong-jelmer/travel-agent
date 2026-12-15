@@ -21,7 +21,7 @@ const { form, errors, honeypot, submit, resetObject } = useContactForm()
             <!-- eyebrow -->
             <div class="flex items-center gap-3.5 mb-7">
                 <span class="block w-9 h-0.5 bg-brand-accent"></span>
-                <span class="text-xs uppercase tracking-[0.18em] font-poppins font-semibold text-brand-accent">
+                <span class="text-xs uppercase tracking-[0.18em] font-semibold text-brand-accent">
                     {{ t('home.contact_cta.eyebrow') }}
                 </span>
             </div>
@@ -29,11 +29,11 @@ const { form, errors, honeypot, submit, resetObject } = useContactForm()
             <!-- heading + body -->
             <div class="grid laptop:grid-cols-2 gap-10 laptop:gap-16 laptop:items-start mb-12 tablet:mb-16">
                 <h2
-                    class="font-poppins text-white text-brand-sand leading-[1.05] text-4xl laptop:text-5xl wide:text-6xl">
+                    class="text-white text-brand-sand leading-[1.05] text-4xl laptop:text-5xl wide:text-6xl">
                     {{ t('home.contact_cta.heading') }}
                 </h2>
                 <p
-                    class="font-poppins font-light text-white/85 text-base laptop:text-lg leading-relaxed max-w-md laptop:pt-2">
+                    class="font-light text-white/85 text-base laptop:text-lg leading-relaxed max-w-md laptop:pt-2">
                     {{ t('home.contact_cta.body') }}
                 </p>
             </div>
@@ -44,10 +44,10 @@ const { form, errors, honeypot, submit, resetObject } = useContactForm()
                     <div class="space-y-5">
                         <div class="border-l-4 border-brand-accent pl-4 mb-6">
                             <h3
-                                class="font-poppins text-white text-xl laptop:text-2xl font-semibold text-brand-sand leading-tight">
+                                class="text-white text-xl laptop:text-2xl font-semibold text-brand-sand leading-tight">
                                 {{ t('forms.contact.your_details_heading') }}
                             </h3>
-                            <p class="font-poppins text-sm font-light text-white/85 mt-1">
+                            <p class="text-sm font-light text-white/85 mt-1">
                                 {{ t('forms.contact.your_details_subheading') }}
                             </p>
                         </div>
@@ -70,10 +70,10 @@ const { form, errors, honeypot, submit, resetObject } = useContactForm()
                     <div class="flex flex-col h-full">
                         <div class="border-l-4 border-brand-accent pl-4 mb-6">
                             <h3
-                                class="font-poppins text-white text-xl laptop:text-2xl font-semibold text-brand-sand leading-tight">
+                                class="text-white text-xl laptop:text-2xl font-semibold text-brand-sand leading-tight">
                                 {{ t('forms.contact.your_message_heading') }}
                             </h3>
-                            <p class="font-poppins text-sm font-light text-white/85 mt-1">
+                            <p class="text-sm font-light text-white/85 mt-1">
                                 {{ t('forms.contact.your_message_subheading') }}
                             </p>
                         </div>

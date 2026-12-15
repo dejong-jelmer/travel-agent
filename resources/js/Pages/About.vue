@@ -55,10 +55,10 @@ const missionStatement = tm('about.promise_statement')
                             </div>
                             <div class="absolute bottom-0 left-0 right-0 z-10 px-6 pb-8">
                                 <!-- The only h1 of the page, so the name is what search engines read as its subject -->
-                                <h1 class="text-xl laptop:text-2xl font-poppins font-bold text-white leading-tight">
+                                <h1 class="text-xl laptop:text-2xl font-bold text-white leading-tight">
                                     {{ t('about.founder.name') }}
                                 </h1>
-                                <p class="mt-1 text-sm laptop:text-base text-white/80 font-poppins">
+                                <p class="mt-1 text-sm laptop:text-base text-white/80">
                                     {{ t('about.founder.role') }}
                                 </p>
                             </div>
@@ -66,7 +66,7 @@ const missionStatement = tm('about.promise_statement')
                         <div v-reveal class="w-full laptop:w-3/5 space-y-5">
                             <!-- The intro, a little larger. The line breaks in its first paragraph are deliberate -->
                             <div class="space-y-5 mb-12">
-                                <h2 class="font-poppins font-normal text-xl laptop:text-2xl text-brand-primary leading-tight">
+                                <h2 class="font-normal text-xl laptop:text-2xl text-brand-primary leading-tight">
                                     {{ t('about.intro_heading') }}
                                 </h2>
                                 <p v-for="(paragraph, i) in intro" :key="i"
@@ -169,11 +169,11 @@ const missionStatement = tm('about.promise_statement')
                 </p>
                 <div class="mt-8 flex flex-col tablet:flex-row gap-4">
                     <CalendlyLink
-                        class="inline-flex items-center justify-center bg-brand-accent hover:bg-brand-accent/90 text-white font-poppins font-bold text-base laptop:text-xl px-7 py-3 rounded-full shadow-lg">
+                        class="inline-flex items-center justify-center bg-brand-accent hover:bg-brand-accent/90 text-white font-bold text-base laptop:text-xl px-7 py-3 rounded-full shadow-lg">
                         {{ t('about.meet_cta') }}
                     </CalendlyLink>
                     <Link :href="route('trips.index')"
-                        class="inline-flex items-center justify-center border-2 border-brand-primary hover:bg-brand-primary/10 text-brand-primary font-poppins font-bold text-base laptop:text-xl px-[26px] py-[10px] rounded-full transition-colors">
+                        class="inline-flex items-center justify-center border-2 border-brand-primary hover:bg-brand-primary/10 text-brand-primary font-bold text-base laptop:text-xl px-[26px] py-[10px] rounded-full transition-colors">
                         {{ t('about.meet_cta_secondary') }}
                     </Link>
                 </div>
@@ -181,7 +181,7 @@ const missionStatement = tm('about.promise_statement')
 
             <!-- Pullquote -->
             <div v-reveal class="w-full text-left">
-                <p class="text-2xl laptop:text-4xl font-poppins text-brand-primary leading-tight">
+                <p class="text-2xl laptop:text-4xl text-brand-primary leading-tight">
                     {{ t('about.pullquote') }}
                 </p>
             </div>

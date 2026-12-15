@@ -71,7 +71,7 @@ const toggle = async () => {
         <div v-if="hiddenCount > 0" class="mt-6 flex justify-center">
             <button type="button" data-testid="highlights-toggle" :aria-expanded="expanded" :aria-controls="gridId"
                 @click="toggle"
-                class="inline-flex items-center justify-center gap-2 border-2 border-brand-primary hover:bg-brand-primary/10 text-brand-primary font-poppins font-bold text-base px-[26px] py-[10px] rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
+                class="inline-flex items-center justify-center gap-2 border-2 border-brand-primary hover:bg-brand-primary/10 text-brand-primary font-bold text-base px-[26px] py-[10px] rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
                 {{ expanded ? $t('trip_highlights.show_less') : $t('trip_highlights.show_more', { count: hiddenCount }) }}
                 <ChevronDown aria-hidden="true"
                     class="w-4 h-4 flex-shrink-0 transition-transform duration-[250ms] motion-reduce:transition-none"
