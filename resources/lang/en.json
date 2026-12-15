@@ -1181,7 +1181,6 @@
         "gallery_label": "Photos of {trip}",
         "itinerary_heading": "This trip day by day",
         "sidebar_sections": {
-            "about": "About this trip",
             "travel_and_stay": "Travel & stay",
             "included": "What's included",
             "country": "More about {country}",
@@ -1210,9 +1209,11 @@
         "faq_heading": "Frequently asked questions",
         "inquiry": {
             "title": "Plan this trip",
-            "price_from": "From €{price},- p.p.",
+            "price_label": "Price",
+            "price_from": "€{price},- guide price p.p.",
             "expected": "Price on request",
-            "duration_label": "{duration} days",
+            "duration_heading": "Duration",
+            "duration_label": "{duration} travel days",
             "cta_make_request": "Make a request",
             "cta_choose_departure": "Choose a departure date",
             "cta_send_message": "Send a message",

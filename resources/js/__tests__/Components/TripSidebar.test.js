@@ -13,8 +13,8 @@ const mountSidebar = () => {
     document.body.replaceChildren(page, container);
 
     wrapper = mount(TripSidebar, {
-        props: { price: "Richtprijs €995,- p.p.", details: "Dordogne, Frankrijk · 6 dagen" },
         slots: {
+            summary: '<p data-testid="facts">Prijs €995,- richtprijs p.p.</p>',
             cta: '<button type="button" data-testid="cta">Vraag voorstel aan</button>',
             default: "<p>Over deze reis</p>",
         },
@@ -36,16 +36,15 @@ afterEach(() => {
 });
 
 describe("TripSidebar", () => {
-    it("shows the price, the details, the request button and the blocks it is given", () => {
+    it("shows the summary, the request button and the blocks it is given", () => {
         mountSidebar();
 
-        expect(wrapper.text()).toContain("Richtprijs €995,- p.p.");
-        expect(wrapper.text()).toContain("Dordogne, Frankrijk · 6 dagen");
         expect(wrapper.find('[data-testid="cta"]').exists()).toBe(true);
+        expect(summary().find('[data-testid="facts"]').exists()).toBe(true);
         expect(sections().text()).toContain("Over deze reis");
     });
 
-    it("keeps the panel collapsed at first, with the price and the blocks folded away under the grip", () => {
+    it("keeps the panel collapsed at first, with the summary and the blocks folded away under the grip", () => {
         mountSidebar();
 
         expect(isOpen()).toBe(false);

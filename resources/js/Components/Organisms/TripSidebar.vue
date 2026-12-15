@@ -4,25 +4,18 @@ import { useI18n } from 'vue-i18n'
 import { ChevronUp } from '@lucide/vue'
 import screens from '@/screens.js'
 
-// The sidebar of a trip page: the price, a line with the region and the duration, the request button (slot cta) and
-// below it the blocks the page passes in the default slot, usually AccordionSections.
+// The sidebar of a trip page: what the page puts at the top (slot summary, such as the price and the key facts), the
+// request button (slot cta) and below it the blocks the page passes in the default slot, usually AccordionSections.
 //
 // From laptop up a card that sticks below the header while the page scrolls. Its height is capped at the window: the
-// price and the button stay at the top, the blocks scroll within the card. Chosen over letting go of sticky once the
+// summary and the button stay at the top, the blocks scroll within the card. Chosen over letting go of sticky once the
 // card is taller than the window, as that would make the card jump the moment a block is opened, and send the button
 // out of view with it.
 //
 // Below laptop the same card is a panel fixed at the bottom of the window: collapsed it shows only the grip and the
-// button, a tap on the grip or a drag upward opens it to at most 80% of the window, with the price and the line above
-// the button and the blocks below it. Open, an overlay covers the
+// button, a tap on the grip or a drag upward opens it to at most 80% of the window, with the summary above the button
+// and the blocks below it. Open, an overlay covers the
 // page, which is inert meanwhile, so the focus cannot reach it; a tap on the overlay or Escape closes the panel.
-defineProps({
-    // The price line, e.g. "Richtprijs €995,- p.p."
-    price: { type: String, required: true },
-    // The region, country and duration on one line, e.g. "Dordogne, Frankrijk · 6 dagen"
-    details: { type: String, default: '' },
-})
-
 const { t } = useI18n()
 
 const expanded = ref(false)
@@ -31,7 +24,7 @@ const grip = ref(null)
 const summaryId = useId()
 const sectionsId = useId()
 
-// What is folded away below laptop while the panel is collapsed: the price with its line and the blocks. Grid rows
+// What is folded away below laptop while the panel is collapsed: the summary and the blocks. Grid rows
 // from 0fr to 1fr slide it to its own height, as in AccordionSection; visibility hides it from the keyboard and
 // screen readers once the slide is over. From laptop up always shown.
 const foldClass = computed(() => [
@@ -184,10 +177,7 @@ onBeforeUnmount(() => {
             <div class="shrink-0 px-4 pb-4 laptop:p-6">
                 <div :id="summaryId" data-testid="sidebar-summary" :class="foldClass">
                     <div class="min-h-0 overflow-hidden">
-                        <p class="pb-3 laptop:pb-4 space-y-0.5 text-brand-primary">
-                            <span class="block text-base laptop:text-lg font-bold">{{ price }}</span>
-                            <span v-if="details" class="block text-sm laptop:text-base">{{ details }}</span>
-                        </p>
+                        <slot name="summary"></slot>
                     </div>
                 </div>
                 <!-- The button takes the visitor to the form or the departures: the panel closes along. In the capture

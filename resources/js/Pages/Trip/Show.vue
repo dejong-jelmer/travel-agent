@@ -105,10 +105,10 @@ const openLightbox = (index) => {
 }
 
 // Rendered slide width per breakpoint (screens.js), following the layout around the HorizontalSlider: the page
-// padding (px-4, tablet:px-6), from laptop on the two-thirds column (grid-cols-3, gap-12, max-w-screen-desktop),
-// the card border and padding (BaseCard compact, p-6) and the default slide width of HorizontalSlider (84% on
-// phones, from tablet on a third of the width minus two 12px gaps). Update this when that layout changes.
-const gallerySizes = '(min-width: 1350px) 259px, (min-width: 900px) calc(22.2vw - 41px), (min-width: 600px) calc(33.3vw - 41px), calc(84vw - 69px)'
+// padding (px-4, tablet:px-6), from laptop on the content column next to the 340px sidebar (gap-12,
+// max-w-screen-desktop) and the default slide width of HorizontalSlider (84% on phones, from tablet on a third of
+// the width minus two 12px gaps). Update this when that layout changes.
+const gallerySizes = '(min-width: 1350px) 297px, (min-width: 900px) calc(33.3vw - 153px), (min-width: 600px) calc(33.3vw - 24px), calc(84vw - 27px)'
 
 // The country names in the heading of the country block: those of the destinations that have travel info, once each
 // (two regions of one country share its name), joined as in destinations_formatted
@@ -128,7 +128,7 @@ const hasPracticalInfo = computed(() =>
 
 const hasTripItems = computed(() => Object.keys(props.tripItems ?? {}).length > 0)
 
-// The top of the sidebar: the price, then the region, country and duration on one line
+// The top of the sidebar: the price and the duration, then the trip's own key facts
 const priceLabel = computed(() => {
     if (!props.trip.is_expected) {
         return t('trip_show.inquiry.price_from', { price: props.trip.price_formatted })
@@ -136,16 +136,14 @@ const priceLabel = computed(() => {
 
     return isGroupTrip.value ? t('trip_show.inquiry.expected_group') : t('trip_show.inquiry.expected')
 })
-const tripDetails = computed(() =>
-    [props.trip.destinations_formatted, t('trip_show.inquiry.duration_label', { duration: props.trip.duration })]
-        .filter(Boolean)
-        .join(' · ')
-)
+const sidebarFacts = computed(() => [
+    { label: t('trip_show.inquiry.price_label'), value: priceLabel.value },
+    { label: t('trip_show.inquiry.duration_heading'), value: t('trip_show.inquiry.duration_label', { duration: props.trip.duration }) },
+    ...(props.trip.key_facts ?? []),
+])
 
 // The request button in the sidebar, as wide as the card
 const ctaClass = 'w-full flex justify-center items-center'
-
-const hasKeyFacts = computed(() => props.trip.key_facts?.length > 0)
 
 // The traits of the trip with their explanation: the format only when it is pointed out (format_display is null for an
 // individual trip, see Trip::formatDisplay()), then the type. The format comes first, as on the trip card. The icons are keyed by the enum values of TripType and
@@ -158,27 +156,21 @@ const TRAIT_ICONS = {
 }
 const traits = computed(() => [props.trip.format_display, props.trip.type_display].filter(Boolean))
 
-// The first section of the description opens the page next to the key facts, the others get a card each
+// The first section of the description opens the page as its intro
 const leadSection = computed(() => props.descriptionSections[0] ?? null)
-// A card can have a photo from the gallery next to it, with the same alt text as in the slider. The photos alternate
-// between left and right, starting left, counting only the sections that have one.
-const storySections = computed(() => {
-    let photoCount = 0
+// The others get a card each. A card can have a photo from the gallery on top, with the same alt text as in the slider.
+const storySections = computed(() => props.descriptionSections.slice(1).map((section) => {
+    const index = props.trip.images?.findIndex(image => image.id === section.image_id) ?? -1
+    if (index === -1) {
+        return { ...section, image: null }
+    }
 
-    return props.descriptionSections.slice(1).map((section) => {
-        const index = props.trip.images?.findIndex(image => image.id === section.image_id) ?? -1
-        if (index === -1) {
-            return { ...section, image: null }
-        }
-
-        return {
-            ...section,
-            image: props.trip.images[index],
-            imageAlt: t('trip_show.gallery_image_alt', { trip: props.trip.name, position: index + 1 }),
-            imageSide: photoCount++ % 2 === 0 ? 'left' : 'right',
-        }
-    })
-})
+    return {
+        ...section,
+        image: props.trip.images[index],
+        imageAlt: t('trip_show.gallery_image_alt', { trip: props.trip.name, position: index + 1 }),
+    }
+}))
 
 // A message sent from this page starts with the trip filled in, ending on a space so the visitor types on after the colon
 const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.trip.name })} `)
@@ -199,49 +191,53 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
         <div
             class="max-w-screen-wide laptop:max-w-screen-desktop mx-auto mb-1 tablet:mb-8 desktop:mb-10 px-4 tablet:px-6 pt-4 tablet:pt-6 laptop:pt-8 pb-32 tablet:pb-12 laptop:pb-0 bg-brand-background">
             <PageBreadcrumbs :items="breadcrumbs" class="mb-4 laptop:mb-6" />
-            <div class="grid grid-cols-1 laptop:grid-cols-3 gap-12">
+            <!-- The content column and a 340px sidebar from laptop up. The columns stretch to the same height, so the
+                 sidebar can stick within its own. -->
+            <div class="grid grid-cols-1 laptop:grid-cols-[minmax(0,1fr)_340px] gap-12">
                 <!-- Left Column - Main Content -->
-                <div class="laptop:col-span-2 space-y-12">
+                <div class="space-y-12">
 
-                    <!-- First description section, key facts & gallery -->
-                    <BaseCard padding="compact" aria-labelledby="trip-about-heading">
-                        <SectionHeader as="p" id="trip-about-heading">{{ t('trip_show.about_trip', { trip: trip.name }) }}</SectionHeader>
-
-                        <!-- First description section and key facts: stacked on smaller screens, 60/40 from laptop up.
-                             Whichever is missing leaves the other at full width. -->
-                        <div v-if="leadSection || hasKeyFacts"
-                            :class="['grid grid-cols-1 gap-6 mb-6 laptop:gap-8 laptop:items-start', leadSection && hasKeyFacts ? 'laptop:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : '']">
-                            <div v-if="leadSection">
-                                <h2 v-if="leadSection.title" class="text-[26px] font-semibold text-brand-primary mb-4">
+                    <!-- The description, its cards and the gallery, 32px apart -->
+                    <section aria-labelledby="trip-about-heading" class="space-y-8">
+                        <!-- First description section, straight on the page as the intro -->
+                        <div>
+                            <p id="trip-about-heading" class="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent mb-3">
+                                {{ t('trip_show.about_trip') }}
+                            </p>
+                            <template v-if="leadSection">
+                                <h2 v-if="leadSection.title" class="text-[36px] leading-tight font-semibold text-brand-primary mb-4">
                                     {{ leadSection.title }}
                                 </h2>
-                                <div class="prose prose-brand max-w-[68ch]" v-html="leadSection.html"></div>
-                            </div>
-                            <TripKeyFacts :facts="trip.key_facts" />
+                                <!-- prose-brand sets its own size and line height on paragraphs, the prose-p modifiers override those -->
+                                <div class="prose prose-brand max-w-none text-[17px] leading-[1.8] prose-p:text-[17px] prose-p:leading-[1.8]"
+                                    v-html="leadSection.html"></div>
+                            </template>
                         </div>
 
-                        <HorizontalSlider :items="trip.images" :label="t('trip_show.gallery_label', { trip: trip.name })">
-                            <template #default="{ item, index, loaded }">
-                                <!-- The slider clips anything outside the photos, so the focus outline is drawn inside -->
-                                <button type="button" :ref="(el) => thumbnails[index] = el" aria-haspopup="dialog"
-                                    class="block w-full rounded-xl cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-accent"
-                                    @click="openLightbox(index)">
-                                    <ResponsiveImage :image="item" :sizes="gallerySizes" :deferred="!loaded"
-                                        :alt="t('trip_show.gallery_image_alt', { trip: trip.name, position: index + 1 })"
-                                        class="w-full aspect-[4/3] tablet:aspect-[4/5] object-cover rounded-xl" />
-                                </button>
-                            </template>
-                        </HorizontalSlider>
-                        <LightBox ref="lightboxRef" :images="trip.images" />
-                    </BaseCard>
+                        <!-- The other description sections as cards: three in a row from 1100px on, two from 640px on,
+                             one below. Grid items stretch, so the cards in a row are equally high. -->
+                        <div v-if="storySections.length" class="grid grid-cols-1 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3 gap-5">
+                            <TripStorySection v-for="section in storySections" :key="section.key" :section="section"
+                                :variant="section.variant" :guide="section.guide" :question-message="tripMessage"
+                                :image="section.image" :image-alt="section.imageAlt" />
+                        </div>
 
-                    <!-- Other description sections, a card each -->
-                    <div v-if="storySections.length" class="space-y-8">
-                        <TripStorySection v-for="section in storySections" :key="section.key" :section="section"
-                            :variant="section.variant" :guide="section.guide" :question-message="tripMessage"
-                            :image="section.image" :image-alt="section.imageAlt"
-                            :image-side="section.imageSide" />
-                    </div>
+                        <div>
+                            <HorizontalSlider :items="trip.images" :label="t('trip_show.gallery_label', { trip: trip.name })">
+                                <template #default="{ item, index, loaded }">
+                                    <!-- The slider clips anything outside the photos, so the focus outline is drawn inside -->
+                                    <button type="button" :ref="(el) => thumbnails[index] = el" aria-haspopup="dialog"
+                                        class="block w-full rounded-xl cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-accent"
+                                        @click="openLightbox(index)">
+                                        <ResponsiveImage :image="item" :sizes="gallerySizes" :deferred="!loaded"
+                                            :alt="t('trip_show.gallery_image_alt', { trip: trip.name, position: index + 1 })"
+                                            class="w-full aspect-[4/3] tablet:aspect-[4/5] object-cover rounded-xl" />
+                                    </button>
+                                </template>
+                            </HorizontalSlider>
+                            <LightBox ref="lightboxRef" :images="trip.images" />
+                        </div>
+                    </section>
 
                     <!-- The departures of a group trip: after the story, before the day-by-day itinerary -->
                     <TripDepartures v-if="isGroupTrip" v-reveal :departures="departures" :fees="departureFees" :trip-name="trip.name"
@@ -272,8 +268,23 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
 
                 <!-- Right Column - Sidebar: a sticky card from laptop up, a panel at the bottom of the window below.
                      The page passes the blocks; a block without content is left out, heading and all. -->
-                <div class="laptop:col-span-1">
-                    <TripSidebar :price="priceLabel" :details="tripDetails">
+                <div>
+                    <TripSidebar>
+                        <template #summary>
+                            <TripKeyFacts :facts="sidebarFacts">
+                                <!-- What kind of trip it is: the icon and the name on one line, the explanation below -->
+                                <ul v-if="traits.length" class="mt-2 pb-3 space-y-3 border-b border-brand-accent/20">
+                                    <li v-for="trait in traits" :key="trait.value">
+                                        <p class="flex items-center gap-2 text-base font-semibold text-brand-primary">
+                                            <component :is="TRAIT_ICONS[trait.value]" v-if="TRAIT_ICONS[trait.value]"
+                                                class="w-5 h-5 shrink-0" aria-hidden="true" />
+                                            {{ trait.label }}
+                                        </p>
+                                        <p class="mt-1 text-sm leading-relaxed text-brand-light">{{ trait.description }}</p>
+                                    </li>
+                                </ul>
+                            </TripKeyFacts>
+                        </template>
                         <template #cta>
                             <Button v-if="isGroupTrip" href="#departure-dates" @click="jumpToDepartures" :class="ctaClass">
                                 {{ t('trip_show.inquiry.cta_choose_departure') }}
@@ -282,20 +293,6 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                                 {{ t('trip_show.inquiry.cta_make_request') }}
                             </Button>
                         </template>
-
-                        <!-- What kind of trip it is, with a short explanation -->
-                        <AccordionSection v-if="traits.length" :title="t('trip_show.sidebar_sections.about')" default-open>
-                            <ul class="space-y-4">
-                                <li v-for="trait in traits" :key="trait.value" class="flex items-start gap-3">
-                                    <component :is="TRAIT_ICONS[trait.value]" v-if="TRAIT_ICONS[trait.value]"
-                                        class="w-5 h-5 mt-0.5 shrink-0 text-brand-primary" aria-hidden="true" />
-                                    <div class="min-w-0">
-                                        <p class="text-base font-semibold text-brand-primary">{{ trait.label }}</p>
-                                        <p class="text-sm leading-relaxed text-brand-light">{{ trait.description }}</p>
-                                    </div>
-                                </li>
-                            </ul>
-                        </AccordionSection>
 
                         <AccordionSection v-if="hasPracticalInfo" :title="t('trip_show.sidebar_sections.travel_and_stay')">
                             <div class="space-y-4">

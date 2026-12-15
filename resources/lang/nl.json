@@ -387,7 +387,7 @@
                     "help": "Voer unieke ervaringen en attracties van deze reis in. Met een categorie krijgt een hoogtepunt een icoon en een label boven de titel; een eigen label (maximaal {label} tekens) vervangt het standaardlabel."
                 },
                 "key_facts": {
-                    "label": "Uw reis in één oogopslag",
+                    "label": "Je reis in één oogopslag",
                     "icon": {
                         "label": "Icoon"
                     },
@@ -1173,12 +1173,11 @@
             "expected": "Verwacht",
             "expected_group": "Vertrekdata volgen"
         },
-        "about_trip": "Waarom {trip}",
+        "about_trip": "Waarom deze reis",
         "gallery_image_alt": "Foto {position} van {trip}",
         "gallery_label": "Foto's van {trip}",
         "itinerary_heading": "Deze reis van dag tot dag",
         "sidebar_sections": {
-            "about": "Over deze reis",
             "travel_and_stay": "Reis & verblijf",
             "included": "Wat is inbegrepen",
             "country": "Meer over {country}",
@@ -1203,14 +1202,16 @@
             "carefree_travel": "Zorgeloos op reis"
         },
         "testimonials_label": "Ervaringen",
-        "key_facts_heading": "Uw reis in één oogopslag",
+        "key_facts_heading": "Je reis in één oogopslag",
         "trip_items_heading": "Wat zit erbij",
         "faq_heading": "Veelgestelde vragen",
         "inquiry": {
             "title": "Plan deze reis",
-            "price_from": "Richtprijs €{price},- p.p.",
+            "price_label": "Prijs",
+            "price_from": "€{price},- richtprijs p.p.",
             "expected": "Prijs op aanvraag",
-            "duration_label": "{duration} dagen",
+            "duration_heading": "Duur",
+            "duration_label": "{duration} reisdagen",
             "cta_make_request": "Vraag voorstel aan",
             "cta_choose_departure": "Kies een vertrekdatum",
             "cta_send_message": "Stel een vraag",
@@ -1511,7 +1512,7 @@
                     "slug": "Slug",
                     "description": "Beschrijving",
                     "subtitle": "Ondertitel",
-                    "key_facts": "Uw reis in één oogopslag",
+                    "key_facts": "Je reis in één oogopslag",
                     "key_fact_missing_label": "Label ontbreekt"
                 },
                 "items": {
