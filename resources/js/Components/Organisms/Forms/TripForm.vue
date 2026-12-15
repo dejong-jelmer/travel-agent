@@ -188,6 +188,8 @@ const highlightFields = computed(() => [
         key: 'description',
         label: t('forms.trip.fields.highlights.description.label'),
         placeholder: t('forms.trip.fields.highlights.description.placeholder'),
+        // Alone on the second row of the two columns, so it takes the full width
+        class: 'tablet:col-span-2',
     }
 ])
 
