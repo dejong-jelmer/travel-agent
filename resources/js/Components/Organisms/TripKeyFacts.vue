@@ -6,7 +6,7 @@ defineProps({
     facts: { type: Array, default: () => [] },
 });
 
-// Whether the facts run on below the bottom of the list, which has a maximum height from laptop up: a fade over the
+// Whether the facts run on below the bottom of the list, which is cut off by the card from laptop up: a fade over the
 // bottom edge then shows there is more. Checked on scroll and whenever the list changes size, as with the window.
 const list = ref(null)
 const moreBelow = ref(false)
@@ -34,17 +34,17 @@ onBeforeUnmount(() => {
          fact, the label left and the value right, divided by a line. The heading is only shown from laptop up, where
          the sidebar is the right column; in the panel below laptop only screen readers get it, as the name of the
          section. -->
-    <section v-if="facts?.length" aria-labelledby="trip-key-facts-heading" class="pb-3 laptop:pb-4">
+    <section v-if="facts?.length" aria-labelledby="trip-key-facts-heading"
+        class="pb-3 laptop:pb-4 laptop:flex laptop:flex-col laptop:min-h-0">
         <h3 id="trip-key-facts-heading" class="sr-only laptop:not-sr-only text-lg font-semibold text-brand-primary laptop:mb-1">
             {{ $t('trip_show.key_facts_heading') }}
         </h3>
         <slot></slot>
-        <!-- From laptop up the list scrolls within a height that grows with the window: what the rest of the card needs
-             (its margins and padding, the heading, the request button and the headings of the blocks below) is
-             roughly 420px, at least 160px of facts stay visible on a low window -->
-        <div class="relative">
+        <!-- From laptop up the list is the part of the sidebar card that gives way: it takes the room the card has left
+             within its maximum height (see TripSidebar) and scrolls within it -->
+        <div class="relative laptop:flex laptop:flex-col laptop:min-h-0">
             <ul ref="list" data-testid="key-facts-list"
-                class="text-[15px] laptop:max-h-[max(160px,calc(100vh-theme(header-height.laptop)-420px))] laptop:overflow-y-auto laptop:overscroll-contain"
+                class="text-[15px] laptop:min-h-0 laptop:overflow-y-auto laptop:overscroll-contain"
                 @scroll.passive="updateMoreBelow">
                 <li v-for="(fact, index) in facts" :key="index"
                     class="flex items-baseline justify-between gap-4 py-2 border-b border-brand-secondary last:border-b-0">

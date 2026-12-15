@@ -8,10 +8,11 @@ import screens from '@/screens.js'
 // request button (slot cta) and below it the blocks the page passes in the default slot, usually AccordionSections.
 // Without blocks that area is left out.
 //
-// From laptop up a card that sticks below the header while the page scrolls. Its height is capped at the window: the
-// summary and the button stay at the top, the blocks scroll within the card. Chosen over letting go of sticky once the
-// card is taller than the window, as that would make the card jump the moment a block is opened, and send the button
-// out of view with it.
+// From laptop up a card that sticks below the header while the page scrolls. Its height is capped at the window, with
+// as much room below it as above: the button stays in view, and the summary and the blocks give way. A column of flex
+// boxes with min-h-0 passes the room down to the summary, where the part that scrolls takes it (the key facts list).
+// Chosen over letting go of sticky once the card is taller than the window, as that would make the card jump the
+// moment a block is opened, and send the button out of view with it.
 //
 // Below laptop the same card is a panel fixed at the bottom of the window: collapsed it shows only the grip and the
 // button, a tap on the grip or a drag upward opens it to at most 80% of the window, with the summary above the button
@@ -159,15 +160,16 @@ onBeforeUnmount(() => {
                 </span>
             </button>
 
-            <div class="shrink-0 px-4 pb-4 laptop:p-6">
-                <div :id="summaryId" data-testid="sidebar-summary" :class="foldClass">
-                    <div class="min-h-0 overflow-hidden">
+            <div class="shrink-0 px-4 pb-4 laptop:p-6 laptop:shrink laptop:min-h-0 laptop:flex laptop:flex-col">
+                <div :id="summaryId" data-testid="sidebar-summary" class="laptop:flex laptop:flex-col laptop:min-h-0"
+                    :class="foldClass">
+                    <div class="min-h-0 overflow-hidden laptop:flex laptop:flex-col">
                         <slot name="summary"></slot>
                     </div>
                 </div>
                 <!-- The button takes the visitor to the form or the departures: the panel closes along. In the capture
                      phase, so the page is no longer inert when the button's own handler moves the focus there. -->
-                <div @click.capture="collapse()">
+                <div class="shrink-0" @click.capture="collapse()">
                     <slot name="cta"></slot>
                 </div>
             </div>
