@@ -181,12 +181,12 @@ body {
 
 /* Hero heights. vh comes first as the fallback for browsers without svh; svh is measured with the browser bars shown,
    so the hero does not jump when the iOS address bar collapses on scroll. Together with the Topbar above it, the home
-   hero fills 88% of the screen, so the intro just peeks below it; the page hero (PageHero: trips, about) keeps the
-   content after it close to the fold. */
+   hero fills the screen, with the scroll indicator pointing at what follows; the page hero (PageHero: trips, about)
+   keeps the content after it close to the fold. */
 @layer utilities {
     .h-hero-home {
-        height: calc(88vh - theme('topbar-height.DEFAULT'));
-        height: calc(88svh - theme('topbar-height.DEFAULT'));
+        height: calc(100vh - theme('topbar-height.DEFAULT'));
+        height: calc(100svh - theme('topbar-height.DEFAULT'));
         min-height: 520px;
     }
 
