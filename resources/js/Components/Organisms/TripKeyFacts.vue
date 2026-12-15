@@ -17,7 +17,7 @@ defineProps({
         <slot></slot>
         <ul class="text-[15px]">
             <li v-for="(fact, index) in facts" :key="index"
-                class="flex items-baseline justify-between gap-4 py-2 border-b border-brand-accent/20 last:border-b-0">
+                class="flex items-baseline justify-between gap-4 py-2 border-b border-brand-secondary last:border-b-0">
                 <span v-if="fact.label" class="min-w-0 text-brand-light">{{ fact.label }}</span>
                 <span class="min-w-0 ml-auto font-medium text-right text-brand-text">{{ fact.value }}</span>
             </li>

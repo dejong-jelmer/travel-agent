@@ -158,7 +158,7 @@ onBeforeUnmount(() => {
             aria-hidden="true" @click="collapse({ focusGrip: true })"></div>
 
         <div data-testid="sidebar-panel"
-            class="fixed inset-x-0 bottom-0 flex flex-col max-h-[80dvh] bg-white border-t border-brand-primary/20 rounded-t-2xl shadow-[0_-4px_16px_rgba(30,45,61,0.12)] laptop:static laptop:max-h-[calc(100vh-theme(header-height.laptop)-32px)] laptop:border laptop:border-brand-accent/20 laptop:rounded-2xl laptop:shadow-none"
+            class="fixed inset-x-0 bottom-0 flex flex-col max-h-[80dvh] bg-white border-t border-brand-primary/20 rounded-t-2xl shadow-[0_-4px_16px_rgba(30,45,61,0.12)] laptop:static laptop:max-h-[calc(100vh-theme(header-height.laptop)-32px)] laptop:rounded-2xl laptop:shadow-none"
             :class="expanded ? 'z-[60]' : 'z-40'">
             <!-- The grip: a tap or a drag upward opens the panel. Only below laptop, where the blocks are folded away. -->
             <button ref="grip" type="button" data-testid="sidebar-grip" :aria-expanded="expanded"

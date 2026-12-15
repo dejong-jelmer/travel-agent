@@ -300,7 +300,7 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                         <template #summary>
                             <TripKeyFacts :facts="sidebarFacts">
                                 <!-- What kind of trip it is: the icon and the name on one line, the explanation below -->
-                                <ul v-if="traits.length" class="mt-2 pb-3 space-y-3 border-b border-brand-accent/20">
+                                <ul v-if="traits.length" class="mt-2 pb-3 space-y-3 border-b border-brand-secondary">
                                     <li v-for="trait in traits" :key="trait.value">
                                         <p class="flex items-center gap-2 text-base font-semibold text-brand-primary">
                                             <component :is="TRAIT_ICONS[trait.value]" v-if="TRAIT_ICONS[trait.value]"
