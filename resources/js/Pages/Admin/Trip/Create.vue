@@ -9,6 +9,7 @@ const props = defineProps({
     keyFactIconOptions: Array,
     highlightCategoryOptions: Array,
     highlightsHeadingDefault: String,
+    fitClosingLineDefault: String,
     heroFocusOptions: Array,
     tripTypeOptions: Array,
     tripFormatOptions: Array,
@@ -45,6 +46,9 @@ const form = useForm({
     key_facts: [],
     items: [],
     faqs: [],
+    show_fit_points: false,
+    fit_closing_line: "",
+    fit_points: { fits: [], does_not_fit: [] },
     prices: [],
     blocked_dates: { dates: [], weekdays: [] },
     practical_info: initializePracticalInfo(),
@@ -68,6 +72,7 @@ function submit() {
             :key-fact-icon-options="keyFactIconOptions"
             :highlight-category-options="highlightCategoryOptions"
             :highlights-heading-default="highlightsHeadingDefault"
+            :fit-closing-line-default="fitClosingLineDefault"
             :hero-focus-options="heroFocusOptions"
             :trip-type-options="tripTypeOptions"
             :trip-format-options="tripFormatOptions"

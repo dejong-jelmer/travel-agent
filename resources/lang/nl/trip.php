@@ -73,6 +73,9 @@ return [
     // Heading above the highlights of a trip without its own highlights_title
     'highlights_heading_default' => 'Wat je er kunt ontdekken',
 
+    // The "past deze reis bij je" block: its closing line when the trip has none of its own
+    'fit_closing_line_default' => 'Twijfel je? Stel je vraag, dan zeg ik eerlijk of het past.',
+
     // Items
     'item' => [
         'type' => [

@@ -232,6 +232,7 @@
             "tabs": {
                 "basic": "Reis Details",
                 "media": "Media",
+                "fit_points": "Past deze reis bij je",
                 "items": "Inclusief/exclusief",
                 "faqs": "Veelgestelde vragen",
                 "practical": "Praktische info",
@@ -299,6 +300,25 @@
                 "price": {
                     "label": "Prijs per persoon",
                     "placeholder": "bijv. 1499"
+                },
+                "show_fit_points": {
+                    "label": "Toon het blok op de reispagina",
+                    "help": "Met het blok aan is minstens één punt nodig dat bij de reiziger past."
+                },
+                "fit_points": {
+                    "label": "Past deze reis bij je",
+                    "help": "Twee korte lijsten op de reispagina: voor wie deze reis past, en voor wie minder. Kort genoeg om te scannen: maximaal {length} tekens per punt en {max} punten per lijst. Sleep een punt aan de greep om het te verplaatsen.",
+                    "fits": "Past bij je",
+                    "does_not_fit": "Past minder bij je",
+                    "count": "{count} van {max}",
+                    "item": "{heading}, punt {n}",
+                    "drag": "Sleep om de volgorde te wijzigen",
+                    "empty": "Nog geen punten",
+                    "add": "Punt toevoegen"
+                },
+                "fit_closing_line": {
+                    "label": "Slotzin",
+                    "help": "Staat onder de lijsten. Leeg laten geeft: “{line}”"
                 },
                 "faqs": {
                     "label": "Veelgestelde vragen",

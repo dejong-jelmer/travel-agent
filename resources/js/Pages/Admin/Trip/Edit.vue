@@ -10,6 +10,7 @@ const props = defineProps({
     keyFactIconOptions: Array,
     highlightCategoryOptions: Array,
     highlightsHeadingDefault: String,
+    fitClosingLineDefault: String,
     heroFocusOptions: Array,
     tripTypeOptions: Array,
     tripFormatOptions: Array,
@@ -27,6 +28,10 @@ const initializePracticalInfo = () => {
     return info;
 };
 
+const fitPointsOf = (kind) => (props.trip.fit_points ?? [])
+    .filter((point) => point.kind === kind)
+    .map(({ text }) => ({ text }));
+
 const form = useForm({
     ...props.trip,
     destinations: props.trip.destinations?.map(destination => destination.id) ?? [],
@@ -38,6 +43,11 @@ const form = useForm({
     images: props.trip.image_paths ?? [],
     items: props.trip.items ?? [],
     faqs: props.trip.faqs?.map(({ id, question, answer }) => ({ id, question, answer })) ?? [],
+    // The points of the "past deze reis bij je" block per kind, in their order
+    fit_points: {
+        fits: fitPointsOf('fits'),
+        does_not_fit: fitPointsOf('does_not_fit'),
+    },
     prices: props.trip.prices?.map(p => ({
         id: p.id,
         base_price_pp: p.base_price_pp / 100,
@@ -67,6 +77,7 @@ function submit() {
             :key-fact-icon-options="keyFactIconOptions"
             :highlight-category-options="highlightCategoryOptions"
             :highlights-heading-default="highlightsHeadingDefault"
+            :fit-closing-line-default="fitClosingLineDefault"
             :hero-focus-options="heroFocusOptions"
             :trip-type-options="tripTypeOptions"
             :trip-format-options="tripFormatOptions"

@@ -13,6 +13,7 @@ use App\Models\Faq;
 use App\Models\Image;
 use App\Models\Itinerary;
 use App\Models\Trip;
+use App\Models\TripFitPoint;
 use App\Models\TripItem;
 use App\Models\TripPrice;
 use App\Services\CountryService;
@@ -206,6 +207,16 @@ class TripFactory extends Factory
         return $this->has(
             Faq::factory()->count($count)->withIncrementingOrder()
         );
+    }
+
+    /**
+     * A shown "past deze reis bij je" block, with points that fit the traveller and points that fit less well.
+     */
+    public function withFitPoints(int $fits = 4, int $doesNotFit = 2): static
+    {
+        return $this->state(['show_fit_points' => true])
+            ->has(TripFitPoint::factory()->count($fits)->fits()->withIncrementingOrder(), 'fitPoints')
+            ->has(TripFitPoint::factory()->count($doesNotFit)->doesNotFit()->withIncrementingOrder(), 'fitPoints');
     }
 
     public function withPrices(): static

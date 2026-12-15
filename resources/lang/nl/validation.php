@@ -67,6 +67,11 @@ return [
         'faqs.*.answer.required' => 'Vul een antwoord in bij deze vraag.',
         'faqs.*.answer.max' => 'Een antwoord mag maximaal :max tekens bevatten.',
         'faqs.*.id.exists' => 'Deze vraag hoort niet bij deze reis. Laad de pagina opnieuw.',
+        'fit_points.fits.required_if_accepted' => 'Voeg minstens één punt toe dat bij de reiziger past, of zet het blok uit.',
+        'fit_points.*.*.text.required' => 'Vul een punt in, of verwijder deze rij.',
+        'fit_points.*.*.text.max' => 'Een punt mag maximaal :max tekens bevatten.',
+        // After the rules of the rows: * also matches the dots of fit_points.fits.0.text
+        'fit_points.*.max' => 'Een lijst mag maximaal :max punten bevatten.',
 
         // Main booker
         'main_booker' => [

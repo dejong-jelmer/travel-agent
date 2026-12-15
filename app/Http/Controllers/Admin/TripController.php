@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\ImageRelation;
 use App\Enums\Transport;
+use App\Enums\Trip\FitKind;
 use App\Enums\Trip\HeroFocus;
 use App\Enums\Trip\HighlightCategory;
 use App\Enums\Trip\ItemType;
@@ -72,6 +73,7 @@ class TripController extends Controller
             'keyFactIconOptions' => KeyFactIcon::options(),
             'highlightCategoryOptions' => HighlightCategory::options(),
             'highlightsHeadingDefault' => Trip::defaultHighlightsHeading(),
+            'fitClosingLineDefault' => Trip::defaultFitClosingLine(),
             'heroFocusOptions' => HeroFocus::options(),
             'tripTypeOptions' => TripType::options(),
             'tripFormatOptions' => TripFormat::options(),
@@ -113,6 +115,8 @@ class TripController extends Controller
 
             $this->syncFaqs($trip, $request->validated('faqs', []));
 
+            $this->syncFitPoints($trip, $request->validated('fit_points', []));
+
             // Sync trip prices
             $this->syncPrices($trip, $request->input('prices', []));
         });
@@ -140,7 +144,7 @@ class TripController extends Controller
     public function edit(Trip $trip): Response
     {
         return Inertia::render('Admin/Trip/Edit', [
-            'trip' => $trip->load(['heroImage', 'images', 'destinations', 'items', 'faqs', 'prices']),
+            'trip' => $trip->load(['heroImage', 'images', 'destinations', 'items', 'faqs', 'fitPoints', 'prices']),
             'destinations' => Destination::all(),
             'typeOptions' => ItemType::options(),
             'transportOptions' => Transport::options(),
@@ -148,6 +152,7 @@ class TripController extends Controller
             'keyFactIconOptions' => KeyFactIcon::options(),
             'highlightCategoryOptions' => HighlightCategory::options(),
             'highlightsHeadingDefault' => Trip::defaultHighlightsHeading(),
+            'fitClosingLineDefault' => Trip::defaultFitClosingLine(),
             'heroFocusOptions' => HeroFocus::options(),
             'tripTypeOptions' => TripType::options(),
             'tripFormatOptions' => TripFormat::options(),
@@ -201,6 +206,8 @@ class TripController extends Controller
             $this->tripItemService->syncTripItems($trip, $request->input('items'));
 
             $this->syncFaqs($trip, $request->validated('faqs', []));
+
+            $this->syncFitPoints($trip, $request->validated('fit_points', []));
 
             // Sync trip prices
             $this->syncPrices($trip, $request->input('prices', []));
@@ -260,6 +267,32 @@ class TripController extends Controller
                 $existing->findOrFail($faq['id'])->update($attributes);
             } else {
                 $trip->faqs()->create($attributes);
+            }
+        }
+    }
+
+    /**
+     * Replace the points of the "past deze reis bij je" block with the submitted lists: per kind, the rows in the
+     * submitted order. A point holds nothing but its text, so the points are recreated rather than updated.
+     *
+     * @param  array<string, array<int, array{text: string}>>  $points
+     */
+    private function syncFitPoints(Trip $trip, array $points): void
+    {
+        $trip->fitPoints()->delete();
+
+        foreach (FitKind::cases() as $kind) {
+            $rows = $points[$kind->value] ?? [];
+
+            // Each row is keyed by its position in the form: sorted on those keys, the rows are in the submitted order
+            ksort($rows);
+
+            foreach (array_values($rows) as $index => $row) {
+                $trip->fitPoints()->create([
+                    'kind' => $kind,
+                    'text' => $row['text'],
+                    'order' => $index + 1,
+                ]);
             }
         }
     }

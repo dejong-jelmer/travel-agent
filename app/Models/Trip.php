@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Booking\Status as BookingStatus;
 use App\Enums\Transport;
+use App\Enums\Trip\FitKind;
 use App\Enums\Trip\HeroFocus;
 use App\Enums\Trip\HighlightCategory;
 use App\Enums\Trip\ItineraryType;
@@ -39,6 +40,10 @@ use Illuminate\Support\Str;
  * @property HeroFocus|null $hero_focus
  * @property \Illuminate\Database\Eloquent\Collection<int, Itinerary> $itineraries
  * @property \Illuminate\Database\Eloquent\Collection<int, Faq> $faqs
+ * @property \Illuminate\Database\Eloquent\Collection<int, TripFitPoint> $fitPoints
+ * @property \Illuminate\Support\Collection<int, TripFitPoint> $fitting_points
+ * @property \Illuminate\Support\Collection<int, TripFitPoint> $less_fitting_points
+ * @property string $fit_closing
  * @property array<int, array{value: string, label: string}> $transport_formatted
  * @property bool|null $has_night_train
  * @property TripType $type
@@ -62,6 +67,8 @@ class Trip extends Model
 
     public const MAX_HIGHLIGHTS_TITLE_LENGTH = 80;
 
+    public const MAX_FIT_CLOSING_LINE_LENGTH = 160;
+
     protected $perPage = 10;
 
     protected array $formattedDates = [
@@ -83,6 +90,8 @@ class Trip extends Model
         'published_at',
         'highlights_title',
         'highlights',
+        'show_fit_points',
+        'fit_closing_line',
         'key_facts',
         'practical_info',
         'blocked_dates',
@@ -110,6 +119,7 @@ class Trip extends Model
         'min_advance_days' => 'integer',
         'published_at' => 'date',
         'featured' => 'boolean',
+        'show_fit_points' => 'boolean',
         'type' => TripType::class,
         'format' => TripFormat::class,
         // Null keeps the hero image centred
@@ -250,6 +260,40 @@ class Trip extends Model
     public function faqs(): HasMany
     {
         return $this->hasMany(Faq::class)->orderBy('order');
+    }
+
+    /**
+     * The points of the "past deze reis bij je" block, of both kinds, in the order set in the admin.
+     *
+     * @return HasMany<TripFitPoint, $this>
+     */
+    public function fitPoints(): HasMany
+    {
+        return $this->hasMany(TripFitPoint::class)->orderBy('order');
+    }
+
+    /**
+     * The points that fit the traveller, in their order.
+     */
+    protected function fittingPoints(): Attribute
+    {
+        return Attribute::get(fn () => $this->fitPointsOfKind(FitKind::Fits));
+    }
+
+    /**
+     * The points that fit the traveller less well, in their order.
+     */
+    protected function lessFittingPoints(): Attribute
+    {
+        return Attribute::get(fn () => $this->fitPointsOfKind(FitKind::DoesNotFit));
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<int, TripFitPoint>
+     */
+    private function fitPointsOfKind(FitKind $kind): \Illuminate\Support\Collection
+    {
+        return $this->fitPoints->filter(fn (TripFitPoint $point) => $point->kind === $kind)->values()->toBase();
     }
 
     /**
@@ -613,6 +657,22 @@ class Trip extends Model
     public static function defaultHighlightsHeading(): string
     {
         return __('trip.highlights_heading_default');
+    }
+
+    /**
+     * The line that closes the "past deze reis bij je" block: the trip's own fit_closing_line, or else the default.
+     */
+    protected function fitClosing(): Attribute
+    {
+        return Attribute::get(fn () => $this->fit_closing_line ?: self::defaultFitClosingLine());
+    }
+
+    /**
+     * The closing line of the "past deze reis bij je" block of a trip without its own fit_closing_line.
+     */
+    public static function defaultFitClosingLine(): string
+    {
+        return __('trip.fit_closing_line_default');
     }
 
     /**

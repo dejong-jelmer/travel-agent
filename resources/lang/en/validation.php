@@ -67,6 +67,11 @@ return [
         'faqs.*.answer.required' => 'Enter an answer to this question.',
         'faqs.*.answer.max' => 'An answer can contain at most :max characters.',
         'faqs.*.id.exists' => 'This question does not belong to this trip. Reload the page.',
+        'fit_points.fits.required_if_accepted' => 'Add at least one point that suits the traveller, or switch the block off.',
+        'fit_points.*.*.text.required' => 'Enter a point, or remove this row.',
+        'fit_points.*.*.text.max' => 'A point can contain at most :max characters.',
+        // After the rules of the rows: * also matches the dots of fit_points.fits.0.text
+        'fit_points.*.max' => 'A list can contain at most :max points.',
 
         // Main booker
         'main_booker' => [

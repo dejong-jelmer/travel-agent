@@ -232,6 +232,7 @@
             "tabs": {
                 "basic": "Trip Details",
                 "media": "Media",
+                "fit_points": "Does this trip suit you",
                 "items": "Inclusive/exclusive",
                 "faqs": "Frequently asked questions",
                 "practical": "Praktische info",
@@ -299,6 +300,25 @@
                 "price": {
                     "label": "Price per person",
                     "placeholder": "e.g. 1499"
+                },
+                "show_fit_points": {
+                    "label": "Show the block on the trip page",
+                    "help": "With the block on, at least one point that suits the traveller is needed."
+                },
+                "fit_points": {
+                    "label": "Does this trip suit you",
+                    "help": "Two short lists on the trip page: who this trip suits, and who it suits less. Short enough to scan: at most {length} characters per point and {max} points per list. Drag a point by its handle to move it.",
+                    "fits": "Suits you",
+                    "does_not_fit": "Suits you less",
+                    "count": "{count} of {max}",
+                    "item": "{heading}, point {n}",
+                    "drag": "Drag to change the order",
+                    "empty": "No points yet",
+                    "add": "Add point"
+                },
+                "fit_closing_line": {
+                    "label": "Closing line",
+                    "help": "Shown below the lists. Left empty, it reads: “{line}”"
                 },
                 "faqs": {
                     "label": "Frequently asked questions",

@@ -3,6 +3,7 @@
 namespace App\Services\Validation;
 
 use App\Enums\Transport;
+use App\Enums\Trip\FitKind;
 use App\Enums\Trip\HeroFocus;
 use App\Enums\Trip\HighlightCategory;
 use App\Enums\Trip\ItemType;
@@ -12,6 +13,7 @@ use App\Enums\Trip\TripFormat;
 use App\Enums\Trip\TripType;
 use App\Models\Faq;
 use App\Models\Trip;
+use App\Models\TripFitPoint;
 use App\Rules\NoOverlappingPricePeriods;
 use App\Services\TripContentParser;
 use Illuminate\Validation\Rule;
@@ -207,6 +209,42 @@ class TripValidationRules
             'faqs.*.question' => ['required', 'string', 'max:'.Faq::MAX_QUESTION_LENGTH],
             'faqs.*.answer' => ['required', 'string', 'max:'.Faq::MAX_ANSWER_LENGTH],
         ];
+    }
+
+    /**
+     * The "past deze reis bij je" block: whether it shows, its own closing line, and per kind its points in display
+     * order. A block that shows needs at least one point that fits.
+     */
+    public static function fitPoints(): array
+    {
+        $rules = [
+            'show_fit_points' => ['boolean'],
+            'fit_closing_line' => ['nullable', 'string', 'max:'.Trip::MAX_FIT_CLOSING_LINE_LENGTH],
+            'fit_points' => ['array:'.implode(',', array_column(FitKind::cases(), 'value'))],
+        ];
+
+        foreach (FitKind::cases() as $kind) {
+            $rules["fit_points.{$kind->value}"] = ['array', 'max:'.TripFitPoint::MAX_PER_KIND];
+            $rules["fit_points.{$kind->value}.*.text"] = ['required', 'string', 'max:'.TripFitPoint::MAX_TEXT_LENGTH];
+        }
+
+        $rules['fit_points.'.FitKind::Fits->value][] = 'required_if_accepted:show_fit_points';
+
+        return $rules;
+    }
+
+    /**
+     * The submitted points with a list for every kind: FormData leaves out an empty list, so a kind without points is
+     * missing altogether.
+     *
+     * @return array<string, mixed>
+     */
+    public static function fitPointsInput(mixed $input): array
+    {
+        return array_merge(
+            array_fill_keys(array_column(FitKind::cases(), 'value'), []),
+            is_array($input) ? $input : [],
+        );
     }
 
     public static function practicalInfo(): array

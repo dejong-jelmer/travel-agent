@@ -54,6 +54,8 @@ const props = defineProps({
     practicalSections: Object,
     // The heading above the highlights of a trip without its own, named in the help text of highlights_title
     highlightsHeadingDefault: String,
+    // The closing line of the "past deze reis bij je" block of a trip without its own
+    fitClosingLineDefault: String,
 });
 
 const destinationOptions = computed(() => (
@@ -249,6 +251,14 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                         :class="selected
                                             ? 'border-primary-default text-primary-default'
                                             : 'border-transparent text-gray-700/50 hover:text-gray-700 hover:border-gray-300'">
+                                        {{ t('forms.trip.tabs.fit_points') }}
+                                    </div>
+                                </Tab>
+                                <Tab v-slot="{ selected }" class="outline-none">
+                                    <div class="py-4 px-1 border-b-2 font-medium text-sm transition-colors cursor-pointer"
+                                        :class="selected
+                                            ? 'border-primary-default text-primary-default'
+                                            : 'border-transparent text-gray-700/50 hover:text-gray-700 hover:border-gray-300'">
                                         {{ t('forms.trip.tabs.items') }}
                                     </div>
                                 </Tab>
@@ -328,6 +338,10 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                         {{ t('forms.trip.fields.key_facts.help', { max: KEY_FACTS_MAX, label: KEY_FACT_LABEL_MAX_LENGTH, value: KEY_FACT_VALUE_MAX_LENGTH }) }}
                                     </p>
                                 </div>
+                            </TabPanel>
+
+                            <TabPanel class="p-6">
+                                <TripFitPointsManager :form="form" :closing-line-default="fitClosingLineDefault" />
                             </TabPanel>
 
                             <TabPanel class="p-6">

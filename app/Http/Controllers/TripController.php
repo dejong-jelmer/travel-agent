@@ -55,7 +55,7 @@ class TripController extends Controller
      */
     public function show(Trip $trip): Response
     {
-        $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'itineraries.image', 'items', 'faqs', 'prices', 'visibleDepartures']);
+        $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'itineraries.image', 'items', 'faqs', 'fitPoints', 'prices', 'visibleDepartures']);
 
         $departures = $this->departures->forTrip($trip);
         $items = TripItemService::forDisplay($trip);
@@ -84,8 +84,8 @@ class TripController extends Controller
         return Inertia::render('Trip/Show', [
             'title' => $seo['title'],
             // The description is only sent split into sections, the highlights, their heading, the itinerary, the
-            // questions and the items only ready for display, so none of them goes along twice
-            'trip' => $trip->makeHidden(['description', 'highlights', 'highlights_title', 'itineraries', 'faqs', 'items', 'visibleDepartures'])->append(['type_display', 'format_display']),
+            // questions, the items and the fit points only ready for display, so none of them goes along twice
+            'trip' => $trip->makeHidden(['description', 'highlights', 'highlights_title', 'itineraries', 'faqs', 'items', 'fitPoints', 'show_fit_points', 'fit_closing_line', 'visibleDepartures'])->append(['type_display', 'format_display']),
             // The departures of a group trip that can still be requested; empty for an individual trip
             'departures' => $departures,
             'departureFees' => $this->departures->feesPerBooking(),
@@ -96,6 +96,8 @@ class TripController extends Controller
             'itinerary' => $this->itineraries->forDisplay($trip),
             'testimonials' => $this->testimonials($trip),
             'faqs' => $this->faqs($trip),
+            // The "past deze reis bij je" block, null when it is switched off
+            'fitPoints' => $this->fitPoints($trip),
             'stories' => $this->stories($trip),
             // What the trip includes, what it does not and what can be added: lists of texts, each possibly empty
             'includedItems' => $items[ItemType::Inclusion->value],
@@ -180,6 +182,25 @@ class TripController extends Controller
             ])
             ->values()
             ->all();
+    }
+
+    /**
+     * The "past deze reis bij je" block ready for display: the texts of the points of each kind in their order, and
+     * the closing line. Null when the block is switched off.
+     *
+     * @return array{fits: list<string>, doesNotFit: list<string>, closingLine: string}|null
+     */
+    private function fitPoints(Trip $trip): ?array
+    {
+        if (! $trip->show_fit_points) {
+            return null;
+        }
+
+        return [
+            'fits' => $trip->fitting_points->pluck('text')->values()->all(),
+            'doesNotFit' => $trip->less_fitting_points->pluck('text')->values()->all(),
+            'closingLine' => $trip->fit_closing,
+        ];
     }
 
     /**
