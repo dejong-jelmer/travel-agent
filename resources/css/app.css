@@ -149,6 +149,20 @@ body {
     }
 }
 
+/* The heights the section menu of the trip page (TripSectionNav) sticks and jumps by, set only here: the sticky site
+   header (Nav: h-20 + py-2 + border-b, from laptop h-24, see header-height in tailwind.config.js) and the menu bar,
+   its hairline included. A section the menu links to keeps both clear with its scroll-margin-top. */
+:root {
+    --header-h: 97px;
+    --section-nav-h: 50px;
+}
+
+@screen laptop {
+    :root {
+        --header-h: theme('header-height.laptop');
+    }
+}
+
 /* Scroll reveal, set by the v-reveal directive (resources/js/Directives/reveal.js). The directive only adds these
    classes when the animations are switched on, so without JavaScript every element stays visible. Outside a layer,
    so Tailwind keeps the classes although they only appear in JavaScript. The movement uses the separate translate

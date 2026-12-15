@@ -1200,6 +1200,15 @@
         "key_facts_heading": "Je reis in één oogopslag",
         "trip_items_heading": "Wat zit erbij",
         "faq_heading": "Veelgestelde vragen",
+        "section_nav": {
+            "label": "Op deze pagina",
+            "about": "Over deze reis",
+            "itinerary": "Dag tot dag",
+            "for_whom": "Voor wie",
+            "included": "Wat zit erbij",
+            "country": "Over het land",
+            "faq": "Veelgestelde vragen"
+        },
         "inquiry": {
             "title": "Plan deze reis",
             "price_label": "Prijs",

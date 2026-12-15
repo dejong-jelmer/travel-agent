@@ -1202,6 +1202,15 @@
         "testimonials_label": "Testimonials",
         "key_facts_heading": "Your trip at a glance",
         "faq_heading": "Frequently asked questions",
+        "section_nav": {
+            "label": "On this page",
+            "about": "About this trip",
+            "itinerary": "Day by day",
+            "for_whom": "Who it's for",
+            "included": "What's included",
+            "country": "About the country",
+            "faq": "Frequently asked questions"
+        },
         "inquiry": {
             "title": "Plan this trip",
             "price_label": "Price",

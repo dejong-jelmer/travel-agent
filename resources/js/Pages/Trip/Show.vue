@@ -173,6 +173,18 @@ const storySections = computed(() => props.descriptionSections.slice(1).map((sec
     }
 }))
 
+// The sections TripSectionNav links to keep the site header and the menu clear when it jumps to them (the heights in
+// app.css). The menu moves the focus to the section it jumps to, which needs no outline.
+const sectionTargetClass = 'scroll-mt-[calc(var(--header-h)+var(--section-nav-h))] focus:outline-none'
+
+// Sections the menu already links to, without content yet: only the eyebrow, with the label of the menu item
+const placeholderSections = [
+    { id: 'voor-wie', label: 'trip_show.section_nav.for_whom' },
+    { id: 'wat-zit-erbij', label: 'trip_show.section_nav.included' },
+    { id: 'over-deze-reis', label: 'trip_show.section_nav.about' },
+    { id: 'over-het-land', label: 'trip_show.section_nav.country' },
+]
+
 // A message sent from this page starts with the trip filled in, ending on a space so the visitor types on after the colon
 const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.trip.name })} `)
 
@@ -243,12 +255,23 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                         <GuideByline :question-message="tripMessage" />
                     </section>
 
+                    <!-- The section menu, sticky below the site header down the content column -->
+                    <TripSectionNav />
+
                     <!-- The departures of a group trip: after the story, before the day-by-day itinerary -->
                     <TripDepartures v-if="isGroupTrip" v-reveal :departures="departures" :fees="departureFees" :trip-name="trip.name"
                         @request="requestDeparture" />
 
                     <!-- Itinerary -->
-                    <TripItinerary :items="itinerary" />
+                    <TripItinerary id="dag-tot-dag" :class="sectionTargetClass" :items="itinerary" />
+
+                    <!-- Placeholders for the sections that follow later -->
+                    <section v-for="section in placeholderSections" :id="section.id" :key="section.id"
+                        :aria-labelledby="`${section.id}-heading`" :class="sectionTargetClass">
+                        <p :id="`${section.id}-heading`" class="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
+                            {{ t(section.label) }}
+                        </p>
+                    </section>
 
                     <!-- Highlights -->
                     <TripHighlights :highlights="highlights" :heading="highlightsHeading" />
@@ -264,7 +287,7 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                     </div>
 
                     <!-- Frequently asked questions: after the plan, as reference once the request has been pointed out -->
-                    <TripFaq :faqs="faqs" />
+                    <TripFaq id="veelgestelde-vragen" :class="sectionTargetClass" :faqs="faqs" />
 
                     <!-- Stories that go with this trip -->
                     <RelatedStories v-reveal :stories="stories" />
