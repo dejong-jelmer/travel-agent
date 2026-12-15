@@ -94,7 +94,7 @@ watch([minAdvanceValue, minAdvanceUnit], ([val, unit]) => {
 // Keep in sync with Trip::MAX_KEY_FACTS, Trip::MAX_KEY_FACT_LABEL_LENGTH and Trip::MAX_KEY_FACT_VALUE_LENGTH
 const KEY_FACTS_MAX = 6
 const KEY_FACT_LABEL_MAX_LENGTH = 20
-const KEY_FACT_VALUE_MAX_LENGTH = 60
+const KEY_FACT_VALUE_MAX_LENGTH = 80
 
 // Matches KeyFactIcon::default()
 const KEY_FACT_DEFAULT_ICON = 'info'
