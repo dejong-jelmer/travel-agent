@@ -103,22 +103,6 @@ describe("TripSidebar", () => {
         expect(isOpen()).toBe(false);
     });
 
-    it("fades the bottom edge of the blocks while there is more below", async () => {
-        mountSidebar();
-        const area = sections().element.firstElementChild;
-        const fade = () => wrapper.find('[data-testid="sidebar-fade"]').classes();
-        Object.defineProperty(area, "clientHeight", { configurable: true, value: 400 });
-        Object.defineProperty(area, "scrollHeight", { configurable: true, value: 900 });
-
-        area.scrollTop = 0;
-        await sections().find("div").trigger("scroll");
-        expect(fade()).toContain("opacity-100");
-
-        area.scrollTop = 500;
-        await sections().find("div").trigger("scroll");
-        expect(fade()).toContain("opacity-0");
-    });
-
     it("closes when the request button is used, before the page acts on it", async () => {
         mountSidebar();
         await grip().trigger("click");

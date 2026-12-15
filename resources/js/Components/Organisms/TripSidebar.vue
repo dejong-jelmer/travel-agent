@@ -111,17 +111,6 @@ function onGripClick(event) {
     expanded.value = !expanded.value
 }
 
-// Whether the blocks run on below the bottom of their scroll area: a fade over the bottom edge then shows there is
-// more. Checked on scroll and whenever the area or its content changes size, as when a block opens or closes.
-const scroller = ref(null)
-const moreBelow = ref(false)
-let scrollerObserver = null
-
-function updateMoreBelow() {
-    const el = scroller.value
-    moreBelow.value = el.scrollHeight - el.scrollTop - el.clientHeight > 1
-}
-
 // The panel only exists below laptop: close it when the window grows past that, which also lifts the inert page
 let laptopQuery = null
 const onLaptopChange = (event) => {
@@ -133,15 +122,10 @@ const onLaptopChange = (event) => {
 onMounted(() => {
     laptopQuery = window.matchMedia(`(min-width: ${screens.laptop})`)
     laptopQuery.addEventListener('change', onLaptopChange)
-
-    scrollerObserver = new ResizeObserver(updateMoreBelow)
-    scrollerObserver.observe(scroller.value)
-    scrollerObserver.observe(scroller.value.firstElementChild)
 })
 
 onBeforeUnmount(() => {
     laptopQuery?.removeEventListener('change', onLaptopChange)
-    scrollerObserver?.disconnect()
     if (expanded.value) {
         setPageInert(false)
         document.documentElement.classList.remove('overflow-hidden')
@@ -189,16 +173,12 @@ onBeforeUnmount(() => {
 
             <!-- The blocks, below laptop folded away until the panel opens. Their own scroll area in both, as the panel
                  and the card have a maximum height. -->
-            <div :id="sectionsId" data-testid="sidebar-sections" class="relative min-h-0" :class="foldClass">
-                <div ref="scroller" class="min-h-0 overflow-y-auto overscroll-contain" @scroll.passive="updateMoreBelow">
+            <div :id="sectionsId" data-testid="sidebar-sections" class="min-h-0" :class="foldClass">
+                <div class="min-h-0 overflow-y-auto overscroll-contain">
                     <div class="px-4 pb-4 laptop:px-6 laptop:pb-6 space-y-3">
                         <slot></slot>
                     </div>
                 </div>
-                <!-- The fade over the bottom edge while there is more below, rounded along the card from laptop up -->
-                <div data-testid="sidebar-fade" aria-hidden="true"
-                    class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white laptop:rounded-b-2xl motion-safe:transition-opacity motion-safe:duration-200"
-                    :class="moreBelow ? 'opacity-100' : 'opacity-0'"></div>
             </div>
         </div>
     </div>
