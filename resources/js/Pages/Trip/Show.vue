@@ -206,11 +206,11 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                                 {{ t('trip_show.about_trip') }}
                             </p>
                             <template v-if="leadSection">
-                                <h2 v-if="leadSection.title" class="text-[36px] leading-tight font-semibold text-brand-primary mb-4">
+                                <h2 v-if="leadSection.title" class="text-base laptop:text-2xl desktop:text-3xl leading-tight font-semibold text-brand-primary mb-4">
                                     {{ leadSection.title }}
                                 </h2>
                                 <!-- prose-brand sets its own size and line height on paragraphs, the prose-p modifiers override those -->
-                                <div class="prose prose-brand max-w-none text-[17px] leading-[1.8] prose-p:text-[17px] prose-p:leading-[1.8]"
+                                <div class="prose prose-brand max-w-none text-base leading-[1.8] prose-p:text-base prose-p:leading-[1.8]"
                                     v-html="leadSection.html"></div>
                             </template>
                         </div>

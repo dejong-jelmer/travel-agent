@@ -54,11 +54,11 @@ const imageSizes = '(min-width: 1350px) 292px, (min-width: 1100px) calc(33.3vw -
         <ResponsiveImage v-if="image" :image="image" :sizes="imageSizes" :alt="imageAlt" loading="lazy"
             class="w-full aspect-[16/10] object-cover" />
         <div class="p-6">
-            <h2 v-if="section.title" :id="headingId" class="text-[19px] font-semibold mb-3" :class="headingClass">
+            <h2 v-if="section.title" :id="headingId" class="text-base font-semibold mb-3" :class="headingClass">
                 {{ section.title }}
             </h2>
             <!-- prose-brand sets its own size and line height on paragraphs, the prose-p modifiers override those -->
-            <div class="prose prose-brand max-w-none text-[15px] leading-[1.7] prose-p:text-[15px] prose-p:leading-[1.7]"
+            <div class="prose prose-brand max-w-none text-sm leading-[1.7] prose-p:text-sm prose-p:leading-[1.7]"
                 :class="proseClass" v-html="section.html"></div>
 
             <!-- Signed below the text, with a question by message next to the name (below it when there is no room);
