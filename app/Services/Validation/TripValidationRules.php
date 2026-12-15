@@ -35,8 +35,7 @@ class TripValidationRules
     }
 
     /**
-     * The journey section and the guide section are each empty or the key of a section in the submitted
-     * description. The first section opens the trip page in the top card and cannot be chosen.
+     * The journey section is empty or the key of a section in the submitted description. The first section opens the trip page in the top card and cannot be chosen.
      */
     public static function storySections(mixed $description): array
     {
@@ -47,7 +46,6 @@ class TripValidationRules
 
         return [
             'journey_section' => ['nullable', 'string', Rule::in($keys)],
-            'guide_section' => ['nullable', 'string', Rule::in($keys)],
         ];
     }
 

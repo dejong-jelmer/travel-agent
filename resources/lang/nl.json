@@ -404,10 +404,6 @@
                     "none": "Geen",
                     "help": "Deze sectie van de beschrijving krijgt op de reispagina een donkere kaart. De keuzes zijn de H2-koppen in de beschrijving, behalve de eerste: die staat altijd in de bovenste kaart."
                 },
-                "guide_section": {
-                    "label": "Sectie in de ik-vorm",
-                    "help": "Deze sectie van de beschrijving eindigt op de reispagina met je foto en naam, zodat de lezer weet wie er vertelt, en een knop om een vraag te stellen. De keuzes zijn dezelfde als bij de sectie over de reis."
-                },
                 "section_images": {
                     "label": "Foto's bij de beschrijving",
                     "help": "Kies per sectie van de beschrijving een foto uit de galerij. Die staat op de reispagina naast de kaart van de sectie. De keuzes zijn de H2-koppen in de beschrijving, behalve de eerste. Nieuwe foto's kun je kiezen nadat de reis is opgeslagen.",
@@ -1211,7 +1207,7 @@
             "expected": "Prijs op aanvraag",
             "duration_heading": "Duur",
             "duration_label": "{duration} reisdagen",
-            "cta_make_request": "Vraag voorstel aan",
+            "cta_make_request": "Vraag een voorstel aan",
             "cta_choose_departure": "Kies een vertrekdatum",
             "cta_send_message": "Stel een vraag",
             "preferred_period_label": "Voorkeursperiode (optioneel)",
@@ -1275,7 +1271,7 @@
             "notes_helper": "Bijvoorbeeld: zijn er dieetwensen, is de reis voor een speciale gelegenheid, voorkeuren voor hotels, of iets heel anders.",
             "consent_privacy": "Ik ga akkoord met de verwerking van mijn gegevens zoals beschreven in het {link}.",
             "consent_privacy_link": "privacybeleid",
-            "submit_button": "Vraag voorstel aan",
+            "submit_button": "Vraag een voorstel aan",
             "submit_processing": "Bezig met versturen...",
             "success": "Bedankt! Je aanvraag is binnen. Ik neem zo snel mogelijk contact met je op.",
             "months": {

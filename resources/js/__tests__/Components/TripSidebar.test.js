@@ -15,7 +15,7 @@ const mountSidebar = () => {
     wrapper = mount(TripSidebar, {
         slots: {
             summary: '<p data-testid="facts">Prijs €995,- richtprijs p.p.</p>',
-            cta: '<button type="button" data-testid="cta">Vraag voorstel aan</button>',
+            cta: '<button type="button" data-testid="cta">Vraag een voorstel aan</button>',
             default: "<p>Over deze reis</p>",
         },
         attachTo: container,

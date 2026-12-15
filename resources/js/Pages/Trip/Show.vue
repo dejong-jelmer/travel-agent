@@ -219,7 +219,7 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                              one below. Grid items stretch, so the cards in a row are equally high. -->
                         <div v-if="storySections.length" class="grid grid-cols-1 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3 gap-5">
                             <TripStorySection v-for="section in storySections" :key="section.key" :section="section"
-                                :variant="section.variant" :guide="section.guide" :question-message="tripMessage"
+                                :variant="section.variant"
                                 :image="section.image" :image-alt="section.imageAlt" />
                         </div>
 
@@ -238,6 +238,9 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                             </HorizontalSlider>
                             <LightBox ref="lightboxRef" :images="trip.images" />
                         </div>
+
+                        <!-- Who tells the story, with a question about the trip -->
+                        <GuideByline :question-message="tripMessage" />
                     </section>
 
                     <!-- The departures of a group trip: after the story, before the day-by-day itinerary -->
