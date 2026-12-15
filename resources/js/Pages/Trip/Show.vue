@@ -1,9 +1,10 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { Route, Users } from '@lucide/vue';
+import { Users } from '@lucide/vue';
 import { useI18n } from 'vue-i18n'
 import HistoricTown from '@/Icons/HistoricTownIcon.vue';
 import HistoricCity from '@/Icons/HistoricCityIcon.vue';
+import HistoricTour from '@/Icons/HistoricTourIcon.vue';
 
 const props = defineProps({
     trip: {
@@ -151,7 +152,7 @@ const ctaClass = 'w-full flex justify-center items-center'
 const TRAIT_ICONS = {
     city_trip: HistoricCity,
     single_base: HistoricTown,
-    tour: Route,
+    tour: HistoricTour,
     group: Users,
 }
 const traits = computed(() => [props.trip.format_display, props.trip.type_display].filter(Boolean))
