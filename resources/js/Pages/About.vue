@@ -169,11 +169,11 @@ const missionStatement = tm('about.promise_statement')
                 </p>
                 <div class="mt-8 flex flex-col tablet:flex-row gap-4">
                     <CalendlyLink
-                        class="inline-flex items-center justify-center bg-brand-accent hover:bg-brand-accent/90 text-white font-bold text-base laptop:text-xl px-7 py-3 rounded-full shadow-lg">
+                        class="inline-flex items-center justify-center bg-brand-accent hover:bg-brand-accent/90 text-white font-bold text-base px-7 py-3 laptop:px-5 laptop:py-2 rounded-full shadow-lg">
                         {{ t('about.meet_cta') }}
                     </CalendlyLink>
                     <Link :href="route('trips.index')"
-                        class="inline-flex items-center justify-center border-2 border-brand-primary hover:bg-brand-primary/10 text-brand-primary font-bold text-base laptop:text-xl px-[26px] py-[10px] rounded-full transition-colors">
+                        class="inline-flex items-center justify-center border-2 border-brand-primary hover:bg-brand-primary/10 text-brand-primary font-bold text-base px-[26px] py-[10px] laptop:px-[18px] laptop:py-[6px] rounded-full transition-colors">
                         {{ t('about.meet_cta_secondary') }}
                     </Link>
                 </div>
