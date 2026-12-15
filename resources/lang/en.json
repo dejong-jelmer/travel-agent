@@ -1179,7 +1179,7 @@
             "travel_and_stay": "Travel & stay",
             "included": "What's included",
             "country": "More about {country}",
-            "more_info": "All trip information"
+            "more_info": "Your trip at a glance"
         },
         "tab_content": {
             "extra_placeholder": "Extra information about this trip comes here."
