@@ -63,8 +63,6 @@ class Trip extends Model
 
     public const MAX_KEY_FACT_VALUE_LENGTH = 80;
 
-    public const MAX_HIGHLIGHT_LABEL_LENGTH = 24;
-
     public const MAX_HIGHLIGHTS_TITLE_LENGTH = 80;
 
     public const MAX_FIT_CLOSING_LINE_LENGTH = 160;
@@ -676,12 +674,12 @@ class Trip extends Model
     }
 
     /**
-     * Get the trip highlights, stored as a list of ['title' => ..., 'description' => ..., 'category' => ..., 'label' => ...]
+     * Get the trip highlights, stored as a list of ['title' => ..., 'description' => ..., 'category' => ...]
      *
      * The category is cast to a HighlightCategory; highlights stored before categories existed, or with a category
-     * that no longer exists, get none. The label is the own label that replaces the default label of the category.
+     * that no longer exists, get none. An own label stored while highlights had one is dropped.
      *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<array<int, array{title: string, description: string|null, category: HighlightCategory|null, label: string|null}>|null, mixed>
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<array<int, array{title: string, description: string|null, category: HighlightCategory|null}>|null, mixed>
      */
     protected function highlights(): Attribute
     {
@@ -691,7 +689,6 @@ class Trip extends Model
                     'title' => $highlight['title'],
                     'description' => $highlight['description'] ?? null,
                     'category' => HighlightCategory::tryFrom((string) ($highlight['category'] ?? '')),
-                    'label' => $highlight['label'] ?? null,
                 ])
                 ->all(),
             set: fn ($value) => json_encode(
@@ -702,7 +699,6 @@ class Trip extends Model
                         'category' => ($highlight['category'] ?? null) instanceof HighlightCategory
                             ? $highlight['category']->value
                             : HighlightCategory::tryFrom((string) ($highlight['category'] ?? ''))?->value,
-                        'label' => trim((string) ($highlight['label'] ?? '')) ?: null,
                     ])
                     ->filter(fn (array $highlight) => $highlight['title'] !== '')
                     ->values()

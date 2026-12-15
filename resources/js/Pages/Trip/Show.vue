@@ -17,7 +17,7 @@ const props = defineProps({
         type: Array,
         default: () => []
     },
-    // Shape: [{ title, description, category, icon, label }], the highlights ready for display, see TripHighlights
+    // Shape: [{ title, description, category, icon }], the highlights ready for display, see TripHighlights
     highlights: {
         type: Array,
         default: () => []

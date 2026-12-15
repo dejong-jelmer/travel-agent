@@ -26,11 +26,9 @@ class TripValidationRules
             'name' => ['required', 'string', 'max:255'],
             'highlights_title' => ['nullable', 'string', 'max:'.Trip::MAX_HIGHLIGHTS_TITLE_LENGTH],
             'highlights' => ['nullable', 'array'],
-            'highlights.*.title' => ['nullable', 'string', 'max:255', 'distinct:ignore_case', 'required_with:highlights.*.description,highlights.*.label'],
+            'highlights.*.title' => ['nullable', 'string', 'max:255', 'distinct:ignore_case', 'required_with:highlights.*.description'],
             'highlights.*.description' => ['nullable', 'string', 'max:500'],
-            // An own label replaces the default label of the category, so without a category it is never shown
-            'highlights.*.category' => ['nullable', 'string', Rule::enum(HighlightCategory::class), 'required_with:highlights.*.label'],
-            'highlights.*.label' => ['nullable', 'string', 'max:'.Trip::MAX_HIGHLIGHT_LABEL_LENGTH],
+            'highlights.*.category' => ['nullable', 'string', Rule::enum(HighlightCategory::class)],
             'subtitle' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
         ];

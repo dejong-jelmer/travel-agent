@@ -399,10 +399,7 @@
                         "label": "Category",
                         "none": "None"
                     },
-                    "label_field": {
-                        "label": "Own label (optional)"
-                    },
-                    "help": "Enter unique experiences and attractions of this trip. A category adds an icon and a label above the title; an own label (up to {label} characters) replaces the default label."
+                    "help": "Enter unique experiences and attractions of this trip. The category sets the icon of a highlight; without a category it gets a neutral icon."
                 },
                 "key_facts": {
                     "label": "Your trip at a glance",

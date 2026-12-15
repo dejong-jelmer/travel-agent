@@ -137,10 +137,10 @@ class TripController extends Controller
     }
 
     /**
-     * The highlights ready for display: a highlight with a category gets the name of its icon and the label shown
-     * above the title, its own label or else the default label of the category. Without a category both are null.
+     * The highlights ready for display: a highlight with a category gets the name of its icon. Without a category it
+     * is null, and the page shows its neutral icon.
      *
-     * @return list<array{title: string, description: string|null, category: string|null, icon: string|null, label: string|null}>
+     * @return list<array{title: string, description: string|null, category: string|null, icon: string|null}>
      */
     private function highlights(Trip $trip): array
     {
@@ -149,7 +149,6 @@ class TripController extends Controller
             'description' => $highlight['description'],
             'category' => $highlight['category']?->value,
             'icon' => $highlight['category']?->icon(),
-            'label' => $highlight['category'] ? ($highlight['label'] ?? $highlight['category']->label()) : null,
         ], $trip->highlights ?? []);
     }
 
