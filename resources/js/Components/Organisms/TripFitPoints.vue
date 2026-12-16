@@ -27,11 +27,11 @@ const cards = computed(() => [
         </p>
 
         <!-- Side by side while the column holds two cards of 280px, stacked below; the row stretches them to the same
-             height. role="list" keeps each list a list for VoiceOver, which drops it with list-style: none. -->
+             height. The discs hang outside the text, so a point that wraps lines up under its own first word. -->
         <div class="flex flex-wrap gap-5">
             <div v-for="card in cards" :key="card.key" class="flex-[1_1_280px] rounded-[22px] p-7" :class="card.background">
                 <h3 class="mb-3 text-[20px] leading-tight text-brand-primary">{{ card.heading }}</h3>
-                <ul role="list" class="list-none">
+                <ul class="list-outside list-disc pl-5 marker:text-brand-accent">
                     <li v-for="(point, index) in card.points" :key="index" class="text-base leading-[1.95] text-brand-text">
                         {{ point }}
                     </li>
