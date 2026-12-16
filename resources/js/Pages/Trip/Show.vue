@@ -79,7 +79,7 @@ const props = defineProps({
         type: Array,
         default: () => []
     },
-    // Shape: { fits, doesNotFit, closingLine }, the "past deze reis bij je" block with the texts of its points; null when
+    // Shape: { fits, doesNotFit }, the "past deze reis bij je" block with the texts of its points; null when
     // the block is switched off. See TripFitPoints
     fitPoints: {
         type: Object,
@@ -266,9 +266,6 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                             </HorizontalSlider>
                             <LightBox ref="lightboxRef" :images="trip.images" />
                         </div>
-
-                        <!-- Who tells the story, with a question about the trip -->
-                        <GuideByline :question-message="tripMessage" />
                     </section>
 
                     <!-- The section menu, sticky below the site header down the content column -->
@@ -286,7 +283,11 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
 
                     <!-- Who the trip suits and who it suits less -->
                     <TripFitPoints id="voor-wie" :class="sectionTargetClass" :fits="fitPoints?.fits"
-                        :does-not-fit="fitPoints?.doesNotFit" :closing-line="fitPoints?.closingLine" />
+                        :does-not-fit="fitPoints?.doesNotFit" />
+
+                    <!-- Who arranges the trip, with a question about it: 26px below who it suits, closer than the 48px
+                         between sections, so it reads as the answer to a doubt there -->
+                    <GuideByline class="!mt-[26px]" :question-message="tripMessage" />
 
                     <!-- What is and is not included -->
                     <TripIncluded id="wat-zit-erbij" :class="sectionTargetClass" :included-items="includedItems"
@@ -306,15 +307,12 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                         </div>
                     </section>
 
-                    <!-- Testimonials: right before the guide and the plan, as the last nudge before a request -->
+                    <!-- Testimonials: right before the plan, as the last nudge before a request -->
                     <TripTestimonials :testimonials="testimonials" />
 
-                    <!-- Plan this trip: who arranges it, then how a request goes and the request button -->
-                    <div class="space-y-8">
-                        <TripGuide v-reveal :trip-name="trip.name" />
-                        <TripPlanSteps v-reveal :is-group-trip="isGroupTrip" @request="openRequest"
-                            @choose-departure="jumpToDepartures" />
-                    </div>
+                    <!-- Plan this trip: how a request goes and the request button -->
+                    <TripPlanSteps v-reveal :is-group-trip="isGroupTrip" @request="openRequest"
+                        @choose-departure="jumpToDepartures" />
 
                     <!-- Frequently asked questions: after the plan, as reference once the request has been pointed out -->
                     <TripFaq id="veelgestelde-vragen" :class="sectionTargetClass" :faqs="faqs" />

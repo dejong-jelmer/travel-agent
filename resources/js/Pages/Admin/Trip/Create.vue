@@ -47,7 +47,6 @@ const form = useForm({
     items: [],
     faqs: [],
     show_fit_points: false,
-    fit_closing_line: "",
     fit_points: { fits: [], does_not_fit: [] },
     prices: [],
     blocked_dates: { dates: [], weekdays: [] },

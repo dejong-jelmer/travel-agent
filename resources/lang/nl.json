@@ -317,10 +317,6 @@
                     "empty": "Nog geen punten",
                     "add": "Punt toevoegen"
                 },
-                "fit_closing_line": {
-                    "label": "Slotzin",
-                    "help": "Staat onder de lijsten. Leeg laten geeft: “{line}”"
-                },
                 "faqs": {
                     "label": "Veelgestelde vragen",
                     "help": "Deze vragen staan onderaan de reispagina, in deze volgorde. Sleep een vraag aan de greep om hem te verplaatsen. Een vraag mag maximaal {question} tekens bevatten, een antwoord maximaal {answer}.",
@@ -1279,8 +1275,7 @@
         "fit": {
             "eyebrow": "Past deze reis bij je?",
             "fits": "Wel, als je",
-            "does_not_fit": "Minder, als je",
-            "closing_line_default": "Twijfel je? Stel een vraag, dan zeg ik eerlijk of het past."
+            "does_not_fit": "Minder, als je"
         },
         "items": {
             "included": "Inbegrepen",
@@ -2112,13 +2107,13 @@
         "instagram_label": "Volg Omdat We Reizen op Instagram",
         "linkedin_label": "Volg mij op LinkedIn",
         "message_button": "Stel een vraag",
+        "byline_prompt": "Twijfel je? Stel je vraag, dan zeg ik of het past.",
         "options_heading": "Kies hoe je me bereikt",
         "options": {
             "whatsapp": "WhatsApp",
             "signal": "Signal",
             "meeting": "Plan een gesprek"
         },
-        "trip_question": "Stel een vraag over deze reis",
         "trip_message": "Ik heb een vraag over {trip}:",
         "departure_message": "Ik heb een vraag over {trip}, {period}:",
         "departure_message_minimum": "Ik heb een vraag over {trip}, {period} (gaat door vanaf {min} deelnemers):",

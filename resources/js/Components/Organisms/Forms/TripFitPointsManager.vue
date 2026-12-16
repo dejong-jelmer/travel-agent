@@ -4,18 +4,17 @@ import TripFitPointList from './TripFitPointList.vue'
 
 const { t } = useI18n()
 
-// The "past deze reis bij je" block in the trip form: whether it shows, its closing line, and the points that fit the
-// traveller next to those that fit less well. Saved with the rest of the trip.
+// The "past deze reis bij je" block in the trip form: whether it shows, and the points that fit the traveller next to
+// those that fit less well. Saved with the rest of the trip.
 defineProps({
-    // The trip form, with show_fit_points, fit_closing_line and fit_points: { fits: [{ text }], does_not_fit: [{ text }] }
+    // The trip form, with show_fit_points and fit_points: { fits: [{ text }], does_not_fit: [{ text }] }
     form: {
         type: Object,
         required: true,
     },
 })
 
-// Keep in sync with Trip::MAX_FIT_CLOSING_LINE_LENGTH, TripFitPoint::MAX_TEXT_LENGTH and TripFitPoint::MAX_PER_KIND
-const CLOSING_LINE_MAX_LENGTH = 160
+// Keep in sync with TripFitPoint::MAX_TEXT_LENGTH and TripFitPoint::MAX_PER_KIND
 const TEXT_MAX_LENGTH = 120
 const MAX_POINTS = 8
 </script>
@@ -44,15 +43,6 @@ const MAX_POINTS = 8
                 :points="form.fit_points.fits" :errors="form.errors" />
             <TripFitPointList kind="does_not_fit" :heading="t('forms.trip.fields.fit_points.does_not_fit')"
                 :points="form.fit_points.does_not_fit" :errors="form.errors" />
-        </div>
-
-        <div>
-            <Input type="text" name="fit_closing_line" :label="t('forms.trip.fields.fit_closing_line.label')"
-                :maxlength="CLOSING_LINE_MAX_LENGTH" v-model="form.fit_closing_line"
-                :feedback="form.errors.fit_closing_line" />
-            <p class="mt-2 text-xs text-gray-700/30">
-                {{ t('forms.trip.fields.fit_closing_line.help', { line: t('trip_show.fit.closing_line_default') }) }}
-            </p>
         </div>
     </div>
 </template>

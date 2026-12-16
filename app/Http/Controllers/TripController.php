@@ -91,7 +91,7 @@ class TripController extends Controller
             // of them goes along twice
             'trip' => $trip->makeHidden([
                 'description', 'highlights', 'highlights_title', 'itineraries', 'faqs', 'items', 'fitPoints',
-                'show_fit_points', 'fit_closing_line', 'visibleDepartures', 'practical_info', 'about_title',
+                'show_fit_points', 'visibleDepartures', 'practical_info', 'about_title',
                 'timetable_disclaimer', 'route_exceptions', 'tips', 'timetableRows', 'sleepingOptions',
             ])->append(['type_display', 'format_display']),
             // The departures of a group trip that can still be requested; empty for an individual trip
@@ -205,10 +205,10 @@ class TripController extends Controller
     }
 
     /**
-     * The "past deze reis bij je" block ready for display: the texts of the points of each kind in their order, and
-     * the trip's own closing line, null for the default one of the page. Null when the block is switched off.
+     * The "past deze reis bij je" block ready for display: the texts of the points of each kind in their order. Null
+     * when the block is switched off.
      *
-     * @return array{fits: list<string>, doesNotFit: list<string>, closingLine: string|null}|null
+     * @return array{fits: list<string>, doesNotFit: list<string>}|null
      */
     private function fitPoints(Trip $trip): ?array
     {
@@ -219,7 +219,6 @@ class TripController extends Controller
         return [
             'fits' => $trip->fitting_points->pluck('text')->values()->all(),
             'doesNotFit' => $trip->less_fitting_points->pluck('text')->values()->all(),
-            'closingLine' => $trip->fit_closing_line,
         ];
     }
 

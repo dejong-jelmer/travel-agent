@@ -317,10 +317,6 @@
                     "empty": "No points yet",
                     "add": "Add point"
                 },
-                "fit_closing_line": {
-                    "label": "Closing line",
-                    "help": "Shown below the lists. Left empty, it reads: “{line}”"
-                },
                 "faqs": {
                     "label": "Frequently asked questions",
                     "help": "These questions are shown at the bottom of the trip page, in this order. Drag a question by its handle to move it. A question can contain at most {question} characters, an answer at most {answer}.",
@@ -1282,8 +1278,7 @@
         "fit": {
             "eyebrow": "Does this trip suit you?",
             "fits": "Yes, if you",
-            "does_not_fit": "Less so, if you",
-            "closing_line_default": "Not sure? Ask your question, and I'll tell you honestly whether it fits."
+            "does_not_fit": "Less so, if you"
         },
         "items": {
             "included": "Included",
@@ -2115,13 +2110,13 @@
         "instagram_label": "Follow Omdat We Reizen on Instagram",
         "linkedin_label": "Follow me on LinkedIn",
         "message_button": "Ask a question",
+        "byline_prompt": "Not sure? Ask your question, and I'll tell you honestly whether it fits.",
         "options_heading": "Choose how to reach me",
         "options": {
             "whatsapp": "WhatsApp",
             "signal": "Signal",
             "meeting": "Schedule a call"
         },
-        "trip_question": "Ask a question about this trip",
         "trip_message": "I have a question about {trip}:",
         "departure_message": "I have a question about {trip}, {period}:",
         "departure_message_minimum": "I have a question about {trip}, {period} (goes ahead from {min} participants):",

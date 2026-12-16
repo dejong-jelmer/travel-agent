@@ -10,7 +10,6 @@ vi.mock("@inertiajs/vue3", () => ({
 import SocialLinks from "@/Components/Molecules/SocialLinks.vue";
 import MessageMenu from "@/Components/Molecules/MessageMenu.vue";
 import MessageButton from "@/Components/Atoms/MessageButton.vue";
-import TripGuide from "@/Components/Organisms/TripGuide.vue";
 import Trust from "@/Components/Organisms/Trust.vue";
 import TripDepartures from "@/Components/Organisms/TripDepartures.vue";
 import { useSocials } from "@/Composables/useSocials.js";
@@ -168,25 +167,6 @@ describe("MessageButton", () => {
         wrapper.unmount();
         vi.unstubAllGlobals();
         document.body.innerHTML = "";
-    });
-});
-
-describe("TripGuide", () => {
-    const mountCard = () => mount(TripGuide, {
-        props: { tripName: "De Vézère-vallei & Bordeaux" },
-        global: { stubs: { BaseCard: { template: "<section><slot /></section>" }, Button: { template: "<button><slot /></button>" } } },
-    });
-
-    it("asks a question about the trip by message, with the trip in the message", async () => {
-        const wrapper = mountCard();
-        const question = wrapper.get('[data-testid="trip-question"]');
-
-        expect(question.text()).toBe("Stel een vraag over deze reis");
-        const options = await openMenu(question);
-        expect(options.whatsapp.attributes("href")).toBe(
-            "https://wa.me/31614995867?text=" +
-                encodeURIComponent("Ik heb een vraag over De Vézère-vallei & Bordeaux: "),
-        );
     });
 });
 

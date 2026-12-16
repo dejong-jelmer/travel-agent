@@ -67,8 +67,6 @@ class Trip extends Model
 
     public const MAX_HIGHLIGHTS_TITLE_LENGTH = 80;
 
-    public const MAX_FIT_CLOSING_LINE_LENGTH = 160;
-
     protected $perPage = 10;
 
     protected array $formattedDates = [
@@ -91,7 +89,6 @@ class Trip extends Model
         'highlights_title',
         'highlights',
         'show_fit_points',
-        'fit_closing_line',
         'key_facts',
         'practical_info',
         'about_title',

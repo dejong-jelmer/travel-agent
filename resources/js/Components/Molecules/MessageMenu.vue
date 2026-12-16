@@ -37,7 +37,7 @@ const options = computed(() => [
     { key: 'signal', label: t('socials.options.signal'), href: signal, icon: SignalIcon },
 ].filter(option => option.href))
 
-const alignClass = { left: 'left-0 w-64', right: 'right-0 w-64', stretch: 'inset-x-0' }[props.align]
+const alignClass = computed(() => ({ left: 'left-0 w-64', right: 'right-0 w-64', stretch: 'inset-x-0' }[props.align]))
 
 const optionClass = 'flex items-center gap-3 min-h-[44px] rounded-lg px-3 text-sm font-medium text-brand-text hover:bg-brand-secondary focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-primary'
 const iconClass = 'w-5 h-5 shrink-0 text-brand-primary'

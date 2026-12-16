@@ -215,14 +215,13 @@ class TripValidationRules
     }
 
     /**
-     * The "past deze reis bij je" block: whether it shows, its own closing line, and per kind its points in display
-     * order. A block that shows needs at least one point that fits.
+     * The "past deze reis bij je" block: whether it shows, and per kind its points in display order. A block that shows
+     * needs at least one point that fits.
      */
     public static function fitPoints(): array
     {
         $rules = [
             'show_fit_points' => ['boolean'],
-            'fit_closing_line' => ['nullable', 'string', 'max:'.Trip::MAX_FIT_CLOSING_LINE_LENGTH],
             'fit_points' => ['array:'.implode(',', array_column(FitKind::cases(), 'value'))],
         ];
 

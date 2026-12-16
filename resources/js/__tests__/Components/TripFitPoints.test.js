@@ -5,7 +5,6 @@ import TripFitPoints from "@/Components/Organisms/TripFitPoints.vue";
 const block = {
     fits: ["Je reist graag in je eigen tempo", "Je loopt graag"],
     doesNotFit: ["Je wilt snel ter plaatse zijn"],
-    closingLine: "Twijfel je nog? Vraag het gerust.",
 };
 
 const mountBlock = (props = block) => mount(TripFitPoints, { props });
@@ -36,24 +35,14 @@ describe("TripFitPoints", () => {
         expect(doesNotFit.classes()).toEqual(expect.arrayContaining(["bg-brand-secondary", "flex-[1_1_280px]"]));
     });
 
-    it("shows the closing line below the cards", () => {
-        expect(mountBlock().get("section > p:last-child").text()).toBe(block.closingLine);
-    });
-
     it("shows only the card that has points when the other list is empty", () => {
         const wrapper = mountBlock({ ...block, doesNotFit: [] });
 
         expect(cards(wrapper).map((card) => card.get("h3").text())).toEqual(["Wel, als je"]);
     });
 
-    it("shows the default closing line when the trip has none of its own", () => {
-        const wrapper = mountBlock({ ...block, closingLine: null });
-
-        expect(wrapper.get("section > p:last-child").text()).toBe("Twijfel je? Stel een vraag, dan zeg ik eerlijk of het past.");
-    });
-
     it("renders nothing without any point", () => {
-        const wrapper = mountBlock({ fits: [], doesNotFit: [], closingLine: block.closingLine });
+        const wrapper = mountBlock({ fits: [], doesNotFit: [] });
 
         expect(wrapper.find("section").exists()).toBe(false);
     });
