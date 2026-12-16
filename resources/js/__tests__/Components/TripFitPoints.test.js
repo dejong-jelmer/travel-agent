@@ -19,8 +19,14 @@ describe("TripFitPoints", () => {
         expect(wrapper.get("section").attributes("aria-labelledby")).toBe("trip-fit-heading");
         expect(wrapper.get("#trip-fit-heading").text()).toBe("Past deze reis bij je?");
         expect(cards(wrapper).map((card) => card.get("h3").text())).toEqual(["Wel, als je", "Minder, als je"]);
-        expect(cards(wrapper)[0].findAll("ul[role=list] > li").map((li) => li.text())).toEqual(block.fits);
-        expect(cards(wrapper)[1].findAll("li").map((li) => li.text())).toEqual(block.doesNotFit);
+        expect(cards(wrapper)[0].findAll("ul > li").map((li) => li.text())).toEqual(block.fits);
+        expect(cards(wrapper)[1].findAll("ul > li").map((li) => li.text())).toEqual(block.doesNotFit);
+    });
+
+    it("gives the points amber discs that hang outside the text", () => {
+        for (const card of cards(mountBlock())) {
+            expect(card.get("ul").classes()).toEqual(expect.arrayContaining(["list-disc", "list-outside", "marker:text-brand-accent"]));
+        }
     });
 
     it("puts the fits card on the teal tint and the other on sand, both 280px flexible", () => {
