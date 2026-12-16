@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\DTO\BreadcrumbTrail;
-use App\Enums\Destination\TravelInfo;
 use App\Enums\Trip\ItemType;
 use App\Http\Controllers\Traits\HasPageMetadata;
 use App\Models\BlogPost;
+use App\Models\Destination;
 use App\Models\Faq;
 use App\Models\Testimonial;
 use App\Models\Trip;
@@ -58,6 +58,9 @@ class TripController extends Controller
     {
         $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'itineraries.image', 'items', 'faqs', 'fitPoints', 'prices', 'visibleDepartures', 'tips', 'timetableRows', 'sleepingOptions']);
         $trip->loadTravelMode();
+        // The travel information, the practical facts and the future page of the destinations stay out of the page:
+        // the facts only go along ready for display, in practical
+        $trip->destinations->each->makeHidden(['travel_info', 'practical_facts', 'page_url', 'page_published']);
         [$descriptionSections, $journeySection] = $this->descriptionSections($trip);
 
         $departures = $this->departures->forTrip($trip);
@@ -115,7 +118,8 @@ class TripController extends Controller
             'optionalItems' => $items[ItemType::Optional->value],
             // The "over deze reis" section with only the blocks that have content, null when none has
             'about' => $this->about->forDisplay($trip),
-            'travelInfoSections' => TravelInfo::labels(),
+            // The "praktisch in" blocks, one per destination with practical facts; empty when none has any
+            'practical' => $this->practical($trip),
             'breadcrumbs' => $breadcrumbs->toArray(),
             'seo' => $seo,
         ]);
@@ -220,6 +224,31 @@ class TripController extends Controller
             'fits' => $trip->fitting_points->pluck('text')->values()->all(),
             'doesNotFit' => $trip->less_fitting_points->pluck('text')->values()->all(),
         ];
+    }
+
+    /**
+     * The "praktisch in" blocks: per destination of the trip the facts of its own or, for a region, those of its
+     * country (see Destination::practicalFactsSource()), once per destination they come from. The link goes along
+     * only when that destination has a published page, so the page never shows a dead link.
+     *
+     * @return list<array{name: string, facts: list<array{label: string, value: string}>, pageUrl: string|null}>
+     */
+    private function practical(Trip $trip): array
+    {
+        /** @var \Illuminate\Database\Eloquent\Collection<int, Destination> $destinations */
+        $destinations = $trip->destinations;
+
+        return $destinations
+            ->map(fn (Destination $destination) => $destination->practicalFactsSource())
+            ->filter()
+            ->unique('id')
+            ->map(fn (Destination $source) => [
+                'name' => $source->region ?? $source->name,
+                'facts' => $source->practical_facts,
+                'pageUrl' => $source->page_published && $source->page_url ? $source->page_url : null,
+            ])
+            ->values()
+            ->all();
     }
 
     /**

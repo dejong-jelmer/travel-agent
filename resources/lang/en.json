@@ -739,6 +739,10 @@
                 "travel_info": {
                     "title": "Travel information",
                     "subtitle": "Add useful travel information per section"
+                },
+                "practical": {
+                    "title": "Practical on the trip page",
+                    "subtitle": "Short facts under \"Practical in\" on the page of every trip to this destination"
                 }
             },
             "fields": {
@@ -758,6 +762,18 @@
                 },
                 "travel_info": {
                     "placeholder": "Enter information for {section}"
+                },
+                "practical_facts": {
+                    "label": "Practical facts",
+                    "help": "At most four, each within two lines. Without facts the trip page leaves the block out; a region without facts of its own gets those of the country.",
+                    "count": "{count} of {max}",
+                    "drag": "Drag to change the order",
+                    "item": "Fact {n}",
+                    "label_field": "Label",
+                    "label_placeholder": "E.g. Language and time, Paying, Plugs",
+                    "value": "Text",
+                    "empty": "No facts yet.",
+                    "add": "Add fact"
                 }
             },
             "submit": {
@@ -1280,6 +1296,10 @@
             "fits": "Yes, if you",
             "does_not_fit": "Less so, if you"
         },
+        "practical": {
+            "eyebrow": "Practical in {name}",
+            "more": "Read more about travelling in {name}"
+        },
         "items": {
             "included": "Included",
             "excluded": "Not included",
@@ -1293,7 +1313,6 @@
             "highlights": "Discover",
             "for_whom": "Who it's for",
             "included": "What's included",
-            "country": "About the country",
             "faq": "Frequently asked questions"
         },
         "inquiry": {

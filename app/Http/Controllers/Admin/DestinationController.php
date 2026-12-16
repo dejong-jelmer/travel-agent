@@ -67,6 +67,7 @@ class DestinationController extends Controller
             'name' => CountryService::getTranslatedCountryName($validated['country_code']),
             'region' => $validated['region'],
             'travel_info' => $validated['travel_info'],
+            'practical_facts' => $validated['practical_facts'] ?: null,
         ]);
 
         return redirect()->route('admin.destinations.index')->with('success', __('destination.created'));
@@ -101,6 +102,7 @@ class DestinationController extends Controller
             'name' => CountryService::getTranslatedCountryName($validated['country_code']),
             'region' => $validated['region'],
             'travel_info' => $validated['travel_info'],
+            'practical_facts' => $validated['practical_facts'] ?: null,
         ]);
 
         return redirect()->route('admin.destinations.index')->with('success', __('destination.updated'));

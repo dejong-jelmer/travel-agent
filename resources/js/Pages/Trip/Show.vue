@@ -90,7 +90,12 @@ const props = defineProps({
         type: Object,
         default: null
     },
-    travelInfoSections: Object,
+    // Shape: [{ name, facts, pageUrl }], the "praktisch in" blocks, one per destination with practical facts. See
+    // TripPractical
+    practical: {
+        type: Array,
+        default: () => []
+    },
     breadcrumbs: Array
 })
 
@@ -139,10 +144,6 @@ const openLightbox = (index) => {
 // max-w-screen-desktop) and the default slide width of HorizontalSlider (84% on phones, from tablet on a third of
 // the width minus two 12px gaps). Update this when that layout changes.
 const gallerySizes = '(min-width: 1350px) 297px, (min-width: 900px) calc(33.3vw - 153px), (min-width: 600px) calc(33.3vw - 24px), calc(84vw - 27px)'
-
-const hasCountryInfo = computed(() => (props.trip.destinations ?? [])
-    .some(destination => Object.keys(props.travelInfoSections ?? {}).some(key => destination.travel_info?.[key]))
-)
 
 // The top of the sidebar: the price and the duration, then the trip's own key facts
 const priceLabel = computed(() => {
@@ -296,16 +297,10 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                     <!-- The practical story of the journey, from the travel period down to the local transport -->
                     <TripAboutSection v-if="about" id="over-deze-reis" :class="sectionTargetClass" :about="about" />
 
-                    <!-- The travel information of the countries of the trip -->
-                    <section v-if="hasCountryInfo" id="over-het-land" aria-labelledby="over-het-land-heading"
-                        :class="sectionTargetClass">
-                        <p id="over-het-land-heading" class="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
-                            {{ t('trip_show.section_nav.country') }}
-                        </p>
-                        <div class="space-y-6">
-                            <TripTravelInfo :destinations="trip.destinations" :travel-info-sections="travelInfoSections" />
-                        </div>
-                    </section>
+                    <!-- A few practical facts per destination, after the practical story of the trip; left out without
+                         facts -->
+                    <TripPractical v-for="block in practical" :key="block.name" :name="block.name" :facts="block.facts"
+                        :page-url="block.pageUrl" />
 
                     <!-- Testimonials: right before the plan, as the last nudge before a request -->
                     <TripTestimonials :testimonials="testimonials" />

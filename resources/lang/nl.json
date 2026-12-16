@@ -739,6 +739,10 @@
                 "travel_info": {
                     "title": "Reisinformatie",
                     "subtitle": "Voeg nuttige reisinformatie toe per sectie"
+                },
+                "practical": {
+                    "title": "Praktisch op de trippagina",
+                    "subtitle": "Korte feiten onder \"Praktisch in\" op de pagina van elke reis naar deze bestemming"
                 }
             },
             "fields": {
@@ -758,6 +762,18 @@
                 },
                 "travel_info": {
                     "placeholder": "Voer informatie in voor {section}"
+                },
+                "practical_facts": {
+                    "label": "Praktische feiten",
+                    "help": "Hooguit vier, elk in hooguit twee regels. Zonder feiten laat de trippagina het blok weg; een regio zonder eigen feiten krijgt die van het land.",
+                    "count": "{count} van {max}",
+                    "drag": "Sleep om de volgorde te wijzigen",
+                    "item": "Feit {n}",
+                    "label_field": "Label",
+                    "label_placeholder": "Bijv. Taal en tijd, Betalen, Stopcontact",
+                    "value": "Tekst",
+                    "empty": "Nog geen feiten.",
+                    "add": "Feit toevoegen"
                 }
             },
             "submit": {
@@ -1277,6 +1293,10 @@
             "fits": "Wel, als je",
             "does_not_fit": "Minder, als je"
         },
+        "practical": {
+            "eyebrow": "Praktisch in {name}",
+            "more": "Lees meer over reizen in {name}"
+        },
         "items": {
             "included": "Inbegrepen",
             "excluded": "Niet inbegrepen",
@@ -1290,7 +1310,6 @@
             "highlights": "Ontdekken",
             "for_whom": "Voor wie",
             "included": "Wat zit erbij",
-            "country": "Over het land",
             "faq": "Veelgestelde vragen"
         },
         "inquiry": {
