@@ -1115,7 +1115,7 @@
         "all_trips_link": "Ontdek alle treinreizen",
         "contact_cta": {
             "eyebrow": "Contact",
-            "heading": "Heb je een vraag?",
+            "heading": "Stel een vraag",
             "body": "Ik vertel je graag meer over de routes, de planning of gewoon wat je te wachten staat.",
             "button": "Neem contact op"
         },
@@ -1218,7 +1218,7 @@
             "eyebrow": "Past deze reis bij je?",
             "fits": "Wel, als je",
             "does_not_fit": "Minder, als je",
-            "closing_line_default": "Twijfel je? Stel je vraag, dan zeg ik eerlijk of het past."
+            "closing_line_default": "Twijfel je? Stel een vraag, dan zeg ik eerlijk of het past."
         },
         "items": {
             "included": "Inbegrepen",
@@ -1245,7 +1245,7 @@
             "duration_label": "{duration} reisdagen",
             "cta_make_request": "Vraag een voorstel aan",
             "cta_choose_departure": "Kies een vertrekdatum",
-            "cta_send_message": "Stel je vraag",
+            "cta_send_message": "Stel een vraag",
             "preferred_period_label": "Voorkeursperiode (optioneel)",
             "preferred_period_placeholder": "Bijv. september 2026",
             "expected_group": "Vertrekdata volgen",
@@ -2018,14 +2018,14 @@
         "whatsapp_label": "Stuur me een berichtje via WhatsApp",
         "instagram_label": "Volg Omdat We Reizen op Instagram",
         "linkedin_label": "Volg mij op LinkedIn",
-        "message_button": "Stel je vraag",
+        "message_button": "Stel een vraag",
         "options_heading": "Kies hoe je me bereikt",
         "options": {
             "whatsapp": "WhatsApp",
             "signal": "Signal",
             "meeting": "Plan een gesprek"
         },
-        "trip_question": "Stel je vraag over deze reis",
+        "trip_question": "Stel een vraag over deze reis",
         "trip_message": "Ik heb een vraag over {trip}:",
         "departure_message": "Ik heb een vraag over {trip}, {period}:",
         "departure_message_minimum": "Ik heb een vraag over {trip}, {period} (gaat door vanaf {min} deelnemers):",

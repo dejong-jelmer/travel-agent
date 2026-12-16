@@ -43,7 +43,7 @@ describe("TripFitPoints", () => {
     it("shows the default closing line when the trip has none of its own", () => {
         const wrapper = mountBlock({ ...block, closingLine: null });
 
-        expect(wrapper.get("section > p:last-child").text()).toBe("Twijfel je? Stel je vraag, dan zeg ik eerlijk of het past.");
+        expect(wrapper.get("section > p:last-child").text()).toBe("Twijfel je? Stel een vraag, dan zeg ik eerlijk of het past.");
     });
 
     it("renders nothing without any point", () => {

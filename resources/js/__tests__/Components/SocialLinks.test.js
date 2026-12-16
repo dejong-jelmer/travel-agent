@@ -85,7 +85,7 @@ describe("SocialLinks", () => {
 });
 
 describe("MessageMenu", () => {
-    const mountMenu = (props = {}) => mount(MessageMenu, { props, slots: { default: "Stel je vraag" } });
+    const mountMenu = (props = {}) => mount(MessageMenu, { props, slots: { default: "Stel een vraag" } });
 
     it("offers WhatsApp, Signal and a call once opened, with the message filled in where it fits", async () => {
         const wrapper = mountMenu({ message: "Hoi Jelmer" });
@@ -132,7 +132,7 @@ describe("MessageButton", () => {
     it("opens the menu with the message filled in, and is named on screens that show only its icon", async () => {
         const wrapper = mount(MessageButton, { props: { message: "Hoi Jelmer" } });
 
-        expect(wrapper.get("button").attributes("aria-label")).toBe("Stel je vraag");
+        expect(wrapper.get("button").attributes("aria-label")).toBe("Stel een vraag");
         const options = await openMenu(wrapper);
         expect(options.whatsapp.attributes("href")).toBe("https://wa.me/31614995867?text=Hoi%20Jelmer");
     });
@@ -181,7 +181,7 @@ describe("TripGuide", () => {
         const wrapper = mountCard();
         const question = wrapper.get('[data-testid="trip-question"]');
 
-        expect(question.text()).toBe("Stel je vraag over deze reis");
+        expect(question.text()).toBe("Stel een vraag over deze reis");
         const options = await openMenu(question);
         expect(options.whatsapp.attributes("href")).toBe(
             "https://wa.me/31614995867?text=" +
@@ -200,7 +200,7 @@ describe("Trust", () => {
             },
         });
 
-        expect(wrapper.get("button[aria-expanded]").text()).toContain("Stel je vraag");
+        expect(wrapper.get("button[aria-expanded]").text()).toContain("Stel een vraag");
         const options = await openMenu(wrapper);
         expect(options.whatsapp.attributes("href")).toBe(SOCIALS.whatsapp);
         expect(options.meeting.attributes("href")).toBe("https://calendly.com/jelmer-omdatwereizen/new-meeting");
@@ -227,7 +227,7 @@ describe("TripDepartures", () => {
         const wrapper = mountList([departure(), departure({ id: 8, availability: "full" })]);
         const question = wrapper.get('[data-testid="departure-question-7"]');
 
-        expect(question.text()).toBe("Stel je vraag");
+        expect(question.text()).toBe("Stel een vraag");
         expect(wrapper.find('[data-testid="departure-question-8"]').exists()).toBe(false);
         const options = await openMenu(question);
         const message = encodeURIComponent("Ik heb een vraag over Verona, 20–26 juni 2027: ");
