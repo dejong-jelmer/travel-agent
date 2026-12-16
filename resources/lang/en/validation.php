@@ -51,7 +51,6 @@ return [
         'highlights.*.title.distinct' => 'This title is already used by another highlight.',
         'highlights.*.category.enum' => 'Choose a valid category for this highlight.',
         'highlights.*.category.required_with' => 'Choose a category for this own label.',
-        'highlights.*.label.max' => 'An own label can contain at most :max characters.',
         'key_facts.max' => 'You can enter at most :max points.',
         'key_facts.*.label.required' => 'Enter a label for this point.',
         'key_facts.*.label.max' => 'A label can contain at most :max characters.',
@@ -60,7 +59,6 @@ return [
         'key_facts.*.icon.required' => 'Choose an icon for this point.',
         'key_facts.*.icon.enum' => 'Choose a valid icon for this point.',
         'journey_section.in' => 'Choose a section from the description, or choose "None".',
-        'guide_section.in' => 'Choose a section from the description, or choose "None".',
         'section_images.*.integer' => 'Choose a photo from the gallery of this trip, or choose "No photo".',
         'section_images.*.in' => 'Choose a photo from the gallery of this trip, or choose "No photo".',
         'faqs.*.question.required' => 'Enter a question, or remove this row.',
@@ -68,6 +66,11 @@ return [
         'faqs.*.answer.required' => 'Enter an answer to this question.',
         'faqs.*.answer.max' => 'An answer can contain at most :max characters.',
         'faqs.*.id.exists' => 'This question does not belong to this trip. Reload the page.',
+        'fit_points.fits.required_if_accepted' => 'Add at least one point that suits the traveller, or switch the block off.',
+        'fit_points.*.*.text.required' => 'Enter a point, or remove this row.',
+        'fit_points.*.*.text.max' => 'A point can contain at most :max characters.',
+        // After the rules of the rows: * also matches the dots of fit_points.fits.0.text
+        'fit_points.*.max' => 'A list can contain at most :max points.',
 
         // Main booker
         'main_booker' => [

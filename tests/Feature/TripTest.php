@@ -133,7 +133,7 @@ class TripTest extends TestCase
         $this->assertSame(TripType::Tour, $trip->type);
         $this->assertEquals($tripData['description'], $trip->description);
         $this->assertEquals(
-            array_map(fn (array $highlight) => [...$highlight, 'category' => null, 'label' => null], $tripData['highlights']),
+            array_map(fn (array $highlight) => [...$highlight, 'category' => null], $tripData['highlights']),
             $trip->highlights
         );
         $this->assertTrue($trip->published_at->isSameDay($tripData['published_at']));
@@ -396,19 +396,18 @@ class TripTest extends TestCase
 
         $response->assertSessionHasNoErrors();
         $this->assertEquals([
-            ['title' => 'highlight 1', 'description' => 'description 1', 'category' => null, 'label' => null],
-            ['title' => 'highlight 2', 'description' => null, 'category' => null, 'label' => null],
+            ['title' => 'highlight 1', 'description' => 'description 1', 'category' => null],
+            ['title' => 'highlight 2', 'description' => null, 'category' => null],
         ], $trip->fresh()->highlights);
     }
 
-    public function test_trip_update_saves_highlight_category_and_own_label(): void
+    public function test_trip_update_saves_highlight_category(): void
     {
         $trip = Trip::factory()->create();
         $payload = $this->generateTripUpdatePayload($trip, [
             'highlights' => [
-                ['title' => 'Arena di Verona', 'description' => null, 'category' => 'roman', 'label' => 'Romeins theater'],
-                ['title' => 'Lago di Garda', 'description' => null, 'category' => 'water', 'label' => ''],
-                ['title' => 'Piazza delle Erbe', 'description' => null, 'category' => '', 'label' => ''],
+                ['title' => 'Arena di Verona', 'description' => null, 'category' => 'roman'],
+                ['title' => 'Piazza delle Erbe', 'description' => null, 'category' => ''],
             ],
         ]);
 
@@ -416,10 +415,22 @@ class TripTest extends TestCase
 
         $response->assertSessionHasNoErrors();
         $this->assertEquals([
-            ['title' => 'Arena di Verona', 'description' => null, 'category' => HighlightCategory::Roman, 'label' => 'Romeins theater'],
-            ['title' => 'Lago di Garda', 'description' => null, 'category' => HighlightCategory::Water, 'label' => null],
-            ['title' => 'Piazza delle Erbe', 'description' => null, 'category' => null, 'label' => null],
+            ['title' => 'Arena di Verona', 'description' => null, 'category' => HighlightCategory::Roman],
+            ['title' => 'Piazza delle Erbe', 'description' => null, 'category' => null],
         ], $trip->fresh()->highlights);
+    }
+
+    public function test_trip_highlights_drop_an_own_label_stored_before_it_was_removed(): void
+    {
+        $trip = Trip::factory()->create();
+        DB::table('trips')->where('id', $trip->id)->update([
+            'highlights' => json_encode([['title' => 'Arena di Verona', 'description' => null, 'category' => 'roman', 'label' => 'Romeins theater']]),
+        ]);
+
+        $this->assertEquals(
+            [['title' => 'Arena di Verona', 'description' => null, 'category' => HighlightCategory::Roman]],
+            $trip->fresh()->highlights
+        );
     }
 
     public function test_trip_update_rejects_an_unknown_highlight_category(): void
@@ -427,37 +438,7 @@ class TripTest extends TestCase
         $trip = Trip::factory()->create();
         $payload = $this->generateTripUpdatePayload($trip, [
             'highlights' => [
-                ['title' => 'Arena di Verona', 'description' => null, 'category' => 'colosseum', 'label' => null],
-            ],
-        ]);
-
-        $response = $this->post(route('admin.trips.update', $trip), $payload);
-
-        $response->assertSessionHasErrors('highlights.0.category');
-    }
-
-    public function test_trip_update_rejects_a_highlight_label_that_is_too_long(): void
-    {
-        $trip = Trip::factory()->create();
-        $payload = $this->generateTripUpdatePayload($trip, [
-            'highlights' => [
-                ['title' => 'Arena di Verona', 'description' => null, 'category' => 'roman', 'label' => str_repeat('a', Trip::MAX_HIGHLIGHT_LABEL_LENGTH)],
-                ['title' => 'Teatro Romano', 'description' => null, 'category' => 'roman', 'label' => str_repeat('a', Trip::MAX_HIGHLIGHT_LABEL_LENGTH + 1)],
-            ],
-        ]);
-
-        $response = $this->post(route('admin.trips.update', $trip), $payload);
-
-        $response->assertSessionDoesntHaveErrors('highlights.0.label');
-        $response->assertSessionHasErrors('highlights.1.label');
-    }
-
-    public function test_trip_update_rejects_an_own_label_without_category(): void
-    {
-        $trip = Trip::factory()->create();
-        $payload = $this->generateTripUpdatePayload($trip, [
-            'highlights' => [
-                ['title' => 'Arena di Verona', 'description' => null, 'category' => '', 'label' => 'Romeins theater'],
+                ['title' => 'Arena di Verona', 'description' => null, 'category' => 'colosseum'],
             ],
         ]);
 
@@ -534,9 +515,10 @@ class TripTest extends TestCase
                 ->where('trip.subtitle', 'Met de nachttrein naar Verona')
                 ->missing('trip.description')
                 ->where('descriptionSections', [
-                    ['key' => 'de-reis', 'title' => 'De reis', 'html' => '<p>Vooraf.</p><p>Een <strong>nachttrein</strong>.</p>', 'variant' => 'light', 'guide' => false, 'image_id' => null],
-                    ['key' => 'de-stad', 'title' => 'De stad', 'html' => '<p>Verona.</p>', 'variant' => 'light', 'guide' => false, 'image_id' => null],
+                    ['key' => 'de-reis', 'title' => 'De reis', 'html' => '<p>Vooraf.</p><p>Een <strong>nachttrein</strong>.</p>', 'image_id' => null],
+                    ['key' => 'de-stad', 'title' => 'De stad', 'html' => '<p>Verona.</p>', 'image_id' => null],
                 ])
+                ->where('journeySection', null)
         );
     }
 
@@ -632,7 +614,7 @@ class TripTest extends TestCase
     }
 
     // Highlights display tests
-    public function test_trip_show_passes_highlights_with_the_icon_and_default_label_of_their_category(): void
+    public function test_trip_show_passes_highlights_with_the_icon_of_their_category(): void
     {
         $trip = Trip::factory()->create(['highlights' => [
             ['title' => 'Arena di Verona', 'description' => 'Een Romeins amfitheater midden in de stad.', 'category' => 'roman'],
@@ -653,45 +635,26 @@ class TripTest extends TestCase
                         'description' => 'Een Romeins amfitheater midden in de stad.',
                         'category' => 'roman',
                         'icon' => 'Landmark',
-                        'label' => HighlightCategory::Roman->label(),
                     ],
                     [
                         'title' => 'Lascaux IV',
                         'description' => null,
                         'category' => 'prehistory',
                         'icon' => 'LascauxHorse',
-                        'label' => HighlightCategory::Prehistory->label(),
                     ],
                     [
                         'title' => 'Grotte de Font-de-Gaume',
                         'description' => null,
                         'category' => 'cave',
                         'icon' => 'Cave',
-                        'label' => HighlightCategory::Cave->label(),
                     ],
                 ])
         );
     }
 
-    public function test_trip_show_passes_the_own_label_of_a_highlight_instead_of_the_default_label(): void
+    public function test_trip_show_passes_no_icon_for_a_highlight_without_category(): void
     {
-        $trip = Trip::factory()->create(['highlights' => [
-            ['title' => 'Arena di Verona', 'description' => null, 'category' => 'roman', 'label' => 'Romeins theater'],
-        ]]);
-
-        $response = $this->get(route('trips.show', $trip));
-
-        $response->assertOk();
-        $response->assertInertia(
-            fn (AssertableInertia $page) => $page
-                ->where('highlights.0.icon', 'Landmark')
-                ->where('highlights.0.label', 'Romeins theater')
-        );
-    }
-
-    public function test_trip_show_passes_no_icon_and_no_label_for_a_highlight_without_category(): void
-    {
-        // A highlight stored before categories existed has no category or label keys at all
+        // A highlight stored before categories existed has no category key at all
         $trip = Trip::factory()->create();
         DB::table('trips')->where('id', $trip->id)->update([
             'highlights' => json_encode([['title' => 'Lago di Garda', 'description' => 'Het grootste meer van Italië.']]),
@@ -708,7 +671,6 @@ class TripTest extends TestCase
                         'description' => 'Het grootste meer van Italië.',
                         'category' => null,
                         'icon' => null,
-                        'label' => null,
                     ],
                 ])
         );
@@ -740,11 +702,11 @@ class TripTest extends TestCase
             fn (AssertableInertia $page) => $page
                 ->component('Trip/Show')
                 ->missing('trip.highlights_title')
-                ->where('highlightsHeading', 'Wat je in Verona beleeft')
+                ->where('highlightsTitle', 'Wat je in Verona beleeft')
         );
     }
 
-    public function test_trip_show_passes_the_default_heading_without_highlights_title(): void
+    public function test_trip_show_passes_no_heading_without_highlights_title(): void
     {
         $trip = Trip::factory()->create(['highlights_title' => null]);
 
@@ -754,7 +716,7 @@ class TripTest extends TestCase
         $response->assertInertia(
             fn (AssertableInertia $page) => $page
                 ->component('Trip/Show')
-                ->where('highlightsHeading', 'Wat je er kunt ontdekken')
+                ->where('highlightsTitle', null)
         );
     }
 
@@ -1392,12 +1354,14 @@ class TripTest extends TestCase
         $response->assertSessionHasErrors('journey_section');
     }
 
-    public function test_trip_show_gives_the_journey_section_the_dark_variant(): void
+    public function test_trip_show_gives_the_journey_section_of_a_night_train_trip_the_night_train_variant(): void
     {
         $trip = Trip::factory()->create([
             'description' => self::JOURNEY_DESCRIPTION,
             'journey_section' => 'met-de-nachttrein-naar-verona',
         ]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::NightTrain, 'day_from' => 1]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::Stay, 'day_from' => 2]);
 
         $response = $this->get(route('trips.show', $trip));
 
@@ -1405,16 +1369,55 @@ class TripTest extends TestCase
         $response->assertInertia(
             fn (AssertableInertia $page) => $page
                 ->component('Trip/Show')
+                ->where('journeySection', [
+                    'key' => 'met-de-nachttrein-naar-verona',
+                    'title' => 'Met de nachttrein naar Verona',
+                    'html' => '<p>Een <a href="https://example.com">nachttrein</a>.</p>',
+                    'image_id' => null,
+                    'variant' => 'night_train',
+                ])
+                // Taken out of the cards, which keep their order
+                ->has('descriptionSections', 2)
                 ->where('descriptionSections.0.key', 'welkom-in-verona')
-                ->where('descriptionSections.0.variant', 'light')
-                ->where('descriptionSections.1.key', 'met-de-nachttrein-naar-verona')
-                ->where('descriptionSections.1.variant', 'dark')
-                ->where('descriptionSections.2.key', 'aankomst')
-                ->where('descriptionSections.2.variant', 'light')
+                ->where('descriptionSections.1.key', 'aankomst')
         );
     }
 
-    public function test_trip_show_keeps_all_sections_light_for_an_outdated_journey_section(): void
+    public function test_trip_show_gives_the_journey_section_of_a_day_train_trip_the_day_train_variant(): void
+    {
+        $trip = Trip::factory()->create([
+            'description' => self::JOURNEY_DESCRIPTION,
+            'journey_section' => 'met-de-nachttrein-naar-verona',
+        ]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::Train, 'day_from' => 1]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::Stay, 'day_from' => 2]);
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('journeySection.key', 'met-de-nachttrein-naar-verona')
+                ->where('journeySection.variant', 'day_train')
+                ->has('descriptionSections', 2)
+        );
+    }
+
+    public function test_trip_show_passes_no_journey_section_without_one_chosen(): void
+    {
+        $trip = Trip::factory()->create(['description' => self::JOURNEY_DESCRIPTION, 'journey_section' => null]);
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('journeySection', null)
+                ->has('descriptionSections', 3)
+        );
+    }
+
+    public function test_trip_show_passes_no_journey_section_for_an_outdated_key(): void
     {
         // The title of the journey section was changed after it was chosen
         $trip = Trip::factory()->create([
@@ -1428,14 +1431,12 @@ class TripTest extends TestCase
         $response->assertInertia(
             fn (AssertableInertia $page) => $page
                 ->component('Trip/Show')
+                ->where('journeySection', null)
                 ->has('descriptionSections', 3)
-                ->where('descriptionSections.0.variant', 'light')
-                ->where('descriptionSections.1.variant', 'light')
-                ->where('descriptionSections.2.variant', 'light')
         );
     }
 
-    public function test_trip_show_keeps_the_first_section_light_as_journey_section(): void
+    public function test_trip_show_keeps_the_first_section_as_intro_when_it_is_the_journey_section(): void
     {
         // The chosen section became the first one after the sections were reordered
         $trip = Trip::factory()->create([
@@ -1448,96 +1449,9 @@ class TripTest extends TestCase
         $response->assertOk();
         $response->assertInertia(
             fn (AssertableInertia $page) => $page
+                ->where('journeySection', null)
                 ->where('descriptionSections.0.key', 'welkom-in-verona')
-                ->where('descriptionSections.0.variant', 'light')
-        );
-    }
-
-    // Guide section tests
-
-    public function test_trip_update_saves_a_guide_section_from_the_submitted_description(): void
-    {
-        $trip = Trip::factory()->create(['description' => '<h2>Welkom in Verona</h2><p>De stad.</p>']);
-        $payload = $this->generateTripUpdatePayload($trip, [
-            'description' => self::JOURNEY_DESCRIPTION,
-            'guide_section' => 'aankomst',
-        ]);
-
-        $response = $this->post(route('admin.trips.update', $trip), $payload);
-
-        $response->assertSessionHasNoErrors();
-        $this->assertSame('aankomst', $trip->fresh()->guide_section);
-    }
-
-    public function test_trip_update_saves_an_empty_guide_section_as_null(): void
-    {
-        $trip = Trip::factory()->create([
-            'description' => self::JOURNEY_DESCRIPTION,
-            'guide_section' => 'aankomst',
-        ]);
-        $payload = $this->generateTripUpdatePayload($trip, ['guide_section' => '']);
-
-        $response = $this->post(route('admin.trips.update', $trip), $payload);
-
-        $response->assertSessionHasNoErrors();
-        $this->assertNull($trip->fresh()->guide_section);
-    }
-
-    public function test_trip_update_rejects_a_guide_section_that_is_not_in_the_submitted_description(): void
-    {
-        $trip = Trip::factory()->create(['description' => self::JOURNEY_DESCRIPTION]);
-        $payload = $this->generateTripUpdatePayload($trip, ['guide_section' => 'onbekende-sectie']);
-
-        $response = $this->post(route('admin.trips.update', $trip), $payload);
-
-        $response->assertSessionHasErrors('guide_section');
-        $this->assertNull($trip->fresh()->guide_section);
-    }
-
-    public function test_trip_update_rejects_the_first_section_as_guide_section(): void
-    {
-        $trip = Trip::factory()->create(['description' => self::JOURNEY_DESCRIPTION]);
-        $payload = $this->generateTripUpdatePayload($trip, ['guide_section' => 'welkom-in-verona']);
-
-        $response = $this->post(route('admin.trips.update', $trip), $payload);
-
-        $response->assertSessionHasErrors('guide_section');
-    }
-
-    public function test_trip_show_marks_only_the_guide_section(): void
-    {
-        $trip = Trip::factory()->create([
-            'description' => self::JOURNEY_DESCRIPTION,
-            'guide_section' => 'aankomst',
-        ]);
-
-        $response = $this->get(route('trips.show', $trip));
-
-        $response->assertOk();
-        $response->assertInertia(
-            fn (AssertableInertia $page) => $page
-                ->where('descriptionSections.0.guide', false)
-                ->where('descriptionSections.1.guide', false)
-                ->where('descriptionSections.2.key', 'aankomst')
-                ->where('descriptionSections.2.guide', true)
-        );
-    }
-
-    public function test_trip_show_never_marks_the_first_section_as_guide_section(): void
-    {
-        // The chosen section became the first one after the sections were reordered
-        $trip = Trip::factory()->create([
-            'description' => self::JOURNEY_DESCRIPTION,
-            'guide_section' => 'welkom-in-verona',
-        ]);
-
-        $response = $this->get(route('trips.show', $trip));
-
-        $response->assertOk();
-        $response->assertInertia(
-            fn (AssertableInertia $page) => $page
-                ->where('descriptionSections.0.key', 'welkom-in-verona')
-                ->where('descriptionSections.0.guide', false)
+                ->has('descriptionSections', 3)
         );
     }
 
@@ -1752,6 +1666,43 @@ class TripTest extends TestCase
             fn (AssertableInertia $page) => $page
                 ->where('descriptionSections.0.image_id', null)
                 ->where('descriptionSections.2.image_id', null)
+        );
+    }
+
+    public function test_trip_show_passes_the_photo_of_the_journey_section(): void
+    {
+        $trip = Trip::factory()->create([
+            'description' => self::JOURNEY_DESCRIPTION,
+            'journey_section' => 'met-de-nachttrein-naar-verona',
+        ]);
+        [$image] = $this->createGalleryImages($trip, 1);
+        $trip->update(['section_images' => ['met-de-nachttrein-naar-verona' => $image->id]]);
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('journeySection.key', 'met-de-nachttrein-naar-verona')
+                ->where('journeySection.image_id', $image->id)
+        );
+    }
+
+    public function test_trip_show_passes_no_photo_for_the_journey_section_with_an_image_outside_the_gallery(): void
+    {
+        $trip = Trip::factory()->create([
+            'description' => self::JOURNEY_DESCRIPTION,
+            'journey_section' => 'met-de-nachttrein-naar-verona',
+        ]);
+        [$otherImage] = $this->createGalleryImages(Trip::factory()->create(), 1);
+        $trip->update(['section_images' => ['met-de-nachttrein-naar-verona' => $otherImage->id]]);
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('journeySection.image_id', null)
         );
     }
 

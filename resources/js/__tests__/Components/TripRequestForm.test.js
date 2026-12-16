@@ -134,6 +134,6 @@ describe("TripRequestForm for an individual trip", () => {
         expect(wrapper.find("#departure_station").exists()).toBe(true);
         expect(wrapper.find("#departure_id").exists()).toBe(false);
         expect(wrapper.findAll("#travelers_count option").map((option) => option.text())).toContain("Meer dan 6");
-        expect(wrapper.text()).toContain("Vraag voorstel aan");
+        expect(wrapper.text()).toContain("Vraag een voorstel aan");
     });
 });

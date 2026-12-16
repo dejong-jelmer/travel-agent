@@ -78,6 +78,5 @@ const hasTripsRow = computed(() => props.trips.length <= 3)
         <DecorativeLine />
         <!-- The testimonials take the place of the quote; without them the quote stays -->
         <HomeTestimonials v-if="testimonials.length" :testimonials="testimonials" />
-        <PullQuote v-else />
     </Layout>
 </template>

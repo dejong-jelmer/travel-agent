@@ -26,7 +26,7 @@ const points = [
 
 <template>
     <div class="bg-brand-secondary rounded-2xl p-8 tablet:p-10">
-        <h3 class="font-poppins text-base tablet:text-lg font-medium text-brand-primary mb-8">
+        <h3 class="text-base tablet:text-lg font-medium text-brand-primary mb-8">
             {{ t('about_trust.trust_heading') }}
         </h3>
 
@@ -34,10 +34,10 @@ const points = [
             <div v-for="(point, index) in points" :key="index"
                 class="flex flex-col items-center text-center gap-3">
                 <component :is="point.icon" class="w-7 h-7 text-brand-primary" :stroke-width="1.75" />
-                <h4 class="font-poppins font-semibold text-brand-text">
+                <h4 class="font-semibold text-brand-text">
                     {{ t(point.titleKey) }}
                 </h4>
-                <p class="font-poppins text-sm text-brand-text/80 leading-relaxed">
+                <p class="text-sm text-brand-text/80 leading-relaxed">
                     {{ t(point.lineKey) }}
                 </p>
             </div>

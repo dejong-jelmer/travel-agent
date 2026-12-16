@@ -41,7 +41,7 @@ const props = defineProps({
         type: Boolean,
         default: false
     },
-    // Shape: [{ id, name }], the sections of the saved description that can become the journey or the guide section
+    // Shape: [{ id, name }], the sections of the saved description that can become the journey section
     journeySectionOptions: {
         type: Array,
         default: () => []
@@ -52,8 +52,6 @@ const props = defineProps({
         default: () => []
     },
     practicalSections: Object,
-    // The heading above the highlights of a trip without its own, named in the help text of highlights_title
-    highlightsHeadingDefault: String,
 });
 
 const destinationOptions = computed(() => (
@@ -94,7 +92,7 @@ watch([minAdvanceValue, minAdvanceUnit], ([val, unit]) => {
 // Keep in sync with Trip::MAX_KEY_FACTS, Trip::MAX_KEY_FACT_LABEL_LENGTH and Trip::MAX_KEY_FACT_VALUE_LENGTH
 const KEY_FACTS_MAX = 6
 const KEY_FACT_LABEL_MAX_LENGTH = 20
-const KEY_FACT_VALUE_MAX_LENGTH = 60
+const KEY_FACT_VALUE_MAX_LENGTH = 80
 
 // Matches KeyFactIcon::default()
 const KEY_FACT_DEFAULT_ICON = 'info'
@@ -119,7 +117,7 @@ const keyFactFields = computed(() => [
     },
 ])
 
-// The sections that can become the journey or the guide section follow the H2 headings in the editor: the content
+// The sections that can become the journey section follow the H2 headings in the editor: the content
 // parser on the server splits the description, so the keys match the ones the trip page and the validation use
 const sectionOptions = ref(props.journeySectionOptions)
 const sectionSelectOptions = computed(() => [
@@ -140,10 +138,8 @@ const refreshSectionOptions = debounce((description) => {
             sectionOptions.value = options
 
             // A renamed or removed heading is no longer a section, so the choice falls back to none
-            for (const field of ['journey_section', 'guide_section']) {
-                if (props.form[field] && !options.some(option => option.id === props.form[field])) {
-                    props.form[field] = ''
-                }
+            if (props.form.journey_section && !options.some(option => option.id === props.form.journey_section)) {
+                props.form.journey_section = ''
             }
         })
         .catch((error) => console.error(error))
@@ -167,13 +163,6 @@ const setSectionImage = (sectionKey, imageId) => {
     props.form.section_images[sectionKey] = imageId
 }
 
-// Keep in sync with Trip::MAX_HIGHLIGHT_LABEL_LENGTH
-const HIGHLIGHT_LABEL_MAX_LENGTH = 24
-
-// The own label shows the default label of the chosen category as its placeholder
-const highlightCategoryLabel = (category) =>
-    props.highlightCategoryOptions.find(option => option.id === category)?.name ?? null
-
 const highlightFields = computed(() => [
     {
         key: 'category',
@@ -187,11 +176,6 @@ const highlightFields = computed(() => [
         iconComponent: 'HighlightIcon',
     },
     {
-        key: 'label',
-        label: t('forms.trip.fields.highlights.label_field.label'),
-        placeholder: (item) => highlightCategoryLabel(item?.category) ?? t('forms.trip.fields.highlights.label_field.label'),
-    },
-    {
         key: 'title',
         label: t('forms.trip.fields.highlights.title.label'),
         placeholder: t('forms.trip.fields.highlights.title.placeholder'),
@@ -200,6 +184,8 @@ const highlightFields = computed(() => [
         key: 'description',
         label: t('forms.trip.fields.highlights.description.label'),
         placeholder: t('forms.trip.fields.highlights.description.placeholder'),
+        // Alone on the second row of the two columns, so it takes the full width
+        class: 'tablet:col-span-2',
     }
 ])
 
@@ -244,6 +230,14 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                             ? 'border-primary-default text-primary-default'
                                             : 'border-transparent text-gray-700/50 hover:text-gray-700 hover:border-gray-300'">
                                         {{ t('forms.trip.tabs.basic') }}
+                                    </div>
+                                </Tab>
+                                <Tab v-slot="{ selected }" class="outline-none">
+                                    <div class="py-4 px-1 border-b-2 font-medium text-sm transition-colors cursor-pointer"
+                                        :class="selected
+                                            ? 'border-primary-default text-primary-default'
+                                            : 'border-transparent text-gray-700/50 hover:text-gray-700 hover:border-gray-300'">
+                                        {{ t('forms.trip.tabs.fit_points') }}
                                     </div>
                                 </Tab>
                                 <Tab v-slot="{ selected }" class="outline-none">
@@ -303,20 +297,11 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                     </p>
                                 </div>
                                 <div>
-                                    <Select name="guide_section" v-model="form.guide_section"
-                                        :label="t('forms.trip.fields.guide_section.label')"
-                                        :options="sectionSelectOptions"
-                                        :feedback="form.errors.guide_section" />
-                                    <p class="mt-2 text-xs text-gray-700/30">
-                                        {{ t('forms.trip.fields.guide_section.help') }}
-                                    </p>
-                                </div>
-                                <div>
                                     <Input type="text" name="highlights_title"
                                         :label="t('forms.trip.fields.highlights_title.label')"
                                         v-model="form.highlights_title" :feedback="form.errors.highlights_title" />
                                     <p class="mt-2 text-xs text-gray-700/30">
-                                        {{ t('forms.trip.fields.highlights_title.help', { heading: highlightsHeadingDefault }) }}
+                                        {{ t('forms.trip.fields.highlights_title.help', { heading: t('trip_highlights.heading_default') }) }}
                                     </p>
                                 </div>
                                 <div>
@@ -325,7 +310,7 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                         :fields="highlightFields" :sortable="true"
                                         :feedback="form.errors" />
                                     <p class="mt-2 text-xs text-gray-700/30">
-                                        {{ t('forms.trip.fields.highlights.help', { label: HIGHLIGHT_LABEL_MAX_LENGTH }) }}
+                                        {{ t('forms.trip.fields.highlights.help') }}
                                     </p>
                                 </div>
                                 <div>
@@ -339,6 +324,10 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                         {{ t('forms.trip.fields.key_facts.help', { max: KEY_FACTS_MAX, label: KEY_FACT_LABEL_MAX_LENGTH, value: KEY_FACT_VALUE_MAX_LENGTH }) }}
                                     </p>
                                 </div>
+                            </TabPanel>
+
+                            <TabPanel class="p-6">
+                                <TripFitPointsManager :form="form" />
                             </TabPanel>
 
                             <TabPanel class="p-6">

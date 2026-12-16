@@ -95,11 +95,10 @@
         "travel_day": "Travel day",
         "accommodation": "Accommodation",
         "accommodation_text": "You will stay at",
-        "transport": "Transport",
-        "expand_all": "Expand all",
-        "collapse_all": "Collapse all"
+        "transport": "Transport"
     },
     "trip_highlights": {
+        "heading_default": "What you can discover there",
         "show_more": "Show {count} more",
         "show_less": "Show less"
     },
@@ -234,6 +233,7 @@
             "tabs": {
                 "basic": "Trip Details",
                 "media": "Media",
+                "fit_points": "Does this trip suit you",
                 "items": "Inclusive/exclusive",
                 "faqs": "Frequently asked questions",
                 "practical": "Praktische info",
@@ -301,6 +301,25 @@
                 "price": {
                     "label": "Price per person",
                     "placeholder": "e.g. 1499"
+                },
+                "show_fit_points": {
+                    "label": "Show the block on the trip page",
+                    "help": "With the block on, at least one point that suits the traveller is needed."
+                },
+                "fit_points": {
+                    "label": "Does this trip suit you",
+                    "help": "Two short lists on the trip page: who this trip suits, and who it suits less. Short enough to scan: at most {length} characters per point and {max} points per list. Drag a point by its handle to move it.",
+                    "fits": "Suits you",
+                    "does_not_fit": "Suits you less",
+                    "count": "{count} of {max}",
+                    "item": "{heading}, point {n}",
+                    "drag": "Drag to change the order",
+                    "empty": "No points yet",
+                    "add": "Add point"
+                },
+                "fit_closing_line": {
+                    "label": "Closing line",
+                    "help": "Shown below the lists. Left empty, it reads: “{line}”"
                 },
                 "faqs": {
                     "label": "Frequently asked questions",
@@ -381,10 +400,7 @@
                         "label": "Category",
                         "none": "None"
                     },
-                    "label_field": {
-                        "label": "Own label (optional)"
-                    },
-                    "help": "Enter unique experiences and attractions of this trip. A category adds an icon and a label above the title; an own label (up to {label} characters) replaces the default label."
+                    "help": "Enter unique experiences and attractions of this trip. The category sets the icon of a highlight; without a category it gets a neutral icon."
                 },
                 "key_facts": {
                     "label": "Your trip at a glance",
@@ -404,11 +420,7 @@
                 "journey_section": {
                     "label": "Section about the journey",
                     "none": "None",
-                    "help": "This section of the description gets a dark card on the trip page. The choices are the H2 headings in the description, except the first: that one always sits in the top card."
-                },
-                "guide_section": {
-                    "label": "Section in the first person",
-                    "help": "On the trip page this section of the description ends with your photo and name, so the reader knows who is telling, and a button to ask a question. The choices are the same as for the section about the journey."
+                    "help": "This section of the description spans the full width of the trip page below the other sections, with its chosen photo on the right: dark for a trip with a night train in its itinerary, sand-coloured for a day train trip. The choices are the H2 headings in the description, except the first: that one always sits in the top card."
                 },
                 "section_images": {
                     "label": "Photos with the description",
@@ -945,8 +957,9 @@
         }
     },
     "hero": {
+        "sub_title": "Meer mens. Omdat we reizen.",
         "title": "Train journeys through Europe",
-        "tagline": "For those to whom travel is more than a checklist",
+        "tagline": "For those to whom travel is more than a checklist.",
         "cta": "View the trips"
     },
     "footer": {
@@ -1177,15 +1190,12 @@
             "expected_group": "Departure dates to follow"
         },
         "about_trip": "About this trip",
+        "journey_eyebrow": "Getting there",
         "gallery_image_alt": "Photo {position} of {trip}",
         "gallery_label": "Photos of {trip}",
-        "itinerary_heading": "This trip day by day",
+        "itinerary_heading": "Day by day",
         "sidebar_sections": {
-            "about": "About this trip",
-            "travel_and_stay": "Travel & stay",
-            "included": "What's included",
-            "country": "More about {country}",
-            "more_info": "All trip information"
+            "more_info": "Your trip at a glance"
         },
         "tab_content": {
             "extra_placeholder": "Extra information about this trip comes here."
@@ -1207,12 +1217,36 @@
         },
         "testimonials_label": "Testimonials",
         "key_facts_heading": "Your trip at a glance",
+        "trip_items_heading": "What's included",
+        "fit": {
+            "eyebrow": "Does this trip suit you?",
+            "fits": "Yes, if you",
+            "does_not_fit": "Less so, if you",
+            "closing_line_default": "Not sure? Ask your question, and I'll tell you honestly whether it fits."
+        },
+        "items": {
+            "included": "Included",
+            "excluded": "Not included",
+            "optional": "Optional extras"
+        },
         "faq_heading": "Frequently asked questions",
+        "section_nav": {
+            "label": "On this page",
+            "about": "About this trip",
+            "itinerary": "Day by day",
+            "highlights": "Discover",
+            "for_whom": "Who it's for",
+            "included": "What's included",
+            "country": "About the country",
+            "faq": "Frequently asked questions"
+        },
         "inquiry": {
             "title": "Plan this trip",
-            "price_from": "From €{price},- p.p.",
+            "price_label": "Price",
+            "price_from": "€{price},- guide price p.p.",
             "expected": "Price on request",
-            "duration_label": "{duration} days",
+            "duration_heading": "Duration",
+            "duration_label": "{duration} travel days",
             "cta_make_request": "Make a request",
             "cta_choose_departure": "Choose a departure date",
             "cta_send_message": "Send a message",
@@ -1993,13 +2027,8 @@
         "options": {
             "whatsapp": "WhatsApp",
             "signal": "Signal",
-            "sms": "Text message",
-            "email": "Send an e-mail",
-            "contact_form": "Contact form",
             "meeting": "Schedule a call"
         },
-        "copy_email": "Copy the e-mail address",
-        "email_copied": "Copied",
         "trip_question": "Ask a question about this trip",
         "trip_message": "I have a question about {trip}:",
         "departure_message": "I have a question about {trip}, {period}:",

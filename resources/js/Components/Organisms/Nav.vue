@@ -55,21 +55,27 @@ const links = computed(() => ({
 <template>
     <nav class="relative py-2 transition-colors duration-300"
         :class="scrolled ? 'bg-white border-b border-brand-accent' : 'bg-transparent'">
-        <div class="max-w-screen-wide laptop:max-w-screen-desktop mx-auto h-20 laptop:h-24 px-6 laptop:px-8 flex items-center justify-between">
+        <div class="max-w-screen-wide laptop:max-w-screen-desktop mx-auto h-20 laptop:h-16 px-6 laptop:px-8 flex items-center justify-between">
             <!-- Logo -->
             <div class="hover:drop-shadow-xl hover:scale-[1.01] transition-all ease-in duration-200">
                 <Link :href="route('home')" class="block">
                     <LogoWhite v-if="light"
-                        class="w-[150px] laptop:w-[200px] h-auto" />
+                        class="w-[150px] laptop:w-[130px] h-auto" />
                     <Logo v-else
-                        class="w-[150px] laptop:w-[200px]" />
+                        class="w-[150px] laptop:w-[130px]" />
                 </Link>
             </div>
 
             <!-- Desktop Navigation Links -->
-            <div class="hidden tablet:flex items-center gap-x-8 laptop:gap-x-12">
+            <div class="hidden tablet:flex items-center gap-x-8 laptop:gap-x-10 desktop:gap-x-12">
                 <NavLink v-for="link in links" v-show="link.path !== route('home')" :key="link.label" :href="link.path" :label="link.label" variant="desktop" :light="light" />
                 <NavDropdown :label="$t('nav.more')" :items="moreItems" variant="desktop" :light="light" />
+                <!-- A message or a call; the menu lines up with the right edge, as the button ends the nav. From laptop
+                     only: on a tablet the links leave no room for it. -->
+                <MessageMenu align="right" class="hidden laptop:block"
+                    button-class="inline-flex items-center bg-brand-accent hover:bg-brand-accent/90 text-white font-bold text-base whitespace-nowrap px-5 py-2 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent">
+                    {{ $t('socials.message_button') }}
+                </MessageMenu>
             </div>
 
             <!-- Mobile Menu -->

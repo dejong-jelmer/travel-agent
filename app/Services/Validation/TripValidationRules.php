@@ -3,6 +3,7 @@
 namespace App\Services\Validation;
 
 use App\Enums\Transport;
+use App\Enums\Trip\FitKind;
 use App\Enums\Trip\HeroFocus;
 use App\Enums\Trip\HighlightCategory;
 use App\Enums\Trip\ItemType;
@@ -12,6 +13,7 @@ use App\Enums\Trip\TripFormat;
 use App\Enums\Trip\TripType;
 use App\Models\Faq;
 use App\Models\Trip;
+use App\Models\TripFitPoint;
 use App\Rules\NoOverlappingPricePeriods;
 use App\Services\TripContentParser;
 use Illuminate\Validation\Rule;
@@ -24,19 +26,16 @@ class TripValidationRules
             'name' => ['required', 'string', 'max:255'],
             'highlights_title' => ['nullable', 'string', 'max:'.Trip::MAX_HIGHLIGHTS_TITLE_LENGTH],
             'highlights' => ['nullable', 'array'],
-            'highlights.*.title' => ['nullable', 'string', 'max:255', 'distinct:ignore_case', 'required_with:highlights.*.description,highlights.*.label'],
+            'highlights.*.title' => ['nullable', 'string', 'max:255', 'distinct:ignore_case', 'required_with:highlights.*.description'],
             'highlights.*.description' => ['nullable', 'string', 'max:500'],
-            // An own label replaces the default label of the category, so without a category it is never shown
-            'highlights.*.category' => ['nullable', 'string', Rule::enum(HighlightCategory::class), 'required_with:highlights.*.label'],
-            'highlights.*.label' => ['nullable', 'string', 'max:'.Trip::MAX_HIGHLIGHT_LABEL_LENGTH],
+            'highlights.*.category' => ['nullable', 'string', Rule::enum(HighlightCategory::class)],
             'subtitle' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
         ];
     }
 
     /**
-     * The journey section and the guide section are each empty or the key of a section in the submitted
-     * description. The first section opens the trip page in the top card and cannot be chosen.
+     * The journey section is empty or the key of a section in the submitted description. The first section opens the trip page in the top card and cannot be chosen.
      */
     public static function storySections(mixed $description): array
     {
@@ -47,7 +46,6 @@ class TripValidationRules
 
         return [
             'journey_section' => ['nullable', 'string', Rule::in($keys)],
-            'guide_section' => ['nullable', 'string', Rule::in($keys)],
         ];
     }
 
@@ -209,6 +207,42 @@ class TripValidationRules
             'faqs.*.question' => ['required', 'string', 'max:'.Faq::MAX_QUESTION_LENGTH],
             'faqs.*.answer' => ['required', 'string', 'max:'.Faq::MAX_ANSWER_LENGTH],
         ];
+    }
+
+    /**
+     * The "past deze reis bij je" block: whether it shows, its own closing line, and per kind its points in display
+     * order. A block that shows needs at least one point that fits.
+     */
+    public static function fitPoints(): array
+    {
+        $rules = [
+            'show_fit_points' => ['boolean'],
+            'fit_closing_line' => ['nullable', 'string', 'max:'.Trip::MAX_FIT_CLOSING_LINE_LENGTH],
+            'fit_points' => ['array:'.implode(',', array_column(FitKind::cases(), 'value'))],
+        ];
+
+        foreach (FitKind::cases() as $kind) {
+            $rules["fit_points.{$kind->value}"] = ['array', 'max:'.TripFitPoint::MAX_PER_KIND];
+            $rules["fit_points.{$kind->value}.*.text"] = ['required', 'string', 'max:'.TripFitPoint::MAX_TEXT_LENGTH];
+        }
+
+        $rules['fit_points.'.FitKind::Fits->value][] = 'required_if_accepted:show_fit_points';
+
+        return $rules;
+    }
+
+    /**
+     * The submitted points with a list for every kind: FormData leaves out an empty list, so a kind without points is
+     * missing altogether.
+     *
+     * @return array<string, mixed>
+     */
+    public static function fitPointsInput(mixed $input): array
+    {
+        return array_merge(
+            array_fill_keys(array_column(FitKind::cases(), 'value'), []),
+            is_array($input) ? $input : [],
+        );
     }
 
     public static function practicalInfo(): array

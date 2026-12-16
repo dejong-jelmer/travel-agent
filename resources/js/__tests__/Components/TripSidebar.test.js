@@ -5,7 +5,7 @@ import TripSidebar from "@/Components/Organisms/TripSidebar.vue";
 let wrapper = null;
 
 // Mounted in the document next to other page content, which the open panel makes inert
-const mountSidebar = () => {
+const mountSidebar = ({ withBlocks = true } = {}) => {
     const page = document.createElement("main");
     page.id = "page";
     page.innerHTML = '<a href="#">Elders op de pagina</a>';
@@ -13,10 +13,10 @@ const mountSidebar = () => {
     document.body.replaceChildren(page, container);
 
     wrapper = mount(TripSidebar, {
-        props: { price: "Richtprijs €995,- p.p.", details: "Dordogne, Frankrijk · 6 dagen" },
         slots: {
-            cta: '<button type="button" data-testid="cta">Vraag voorstel aan</button>',
-            default: "<p>Over deze reis</p>",
+            summary: '<p data-testid="facts">Prijs €995,- richtprijs p.p.</p>',
+            cta: '<button type="button" data-testid="cta">Vraag een voorstel aan</button>',
+            ...(withBlocks ? { default: "<p>Over deze reis</p>" } : {}),
         },
         attachTo: container,
     });
@@ -36,16 +36,22 @@ afterEach(() => {
 });
 
 describe("TripSidebar", () => {
-    it("shows the price, the details, the request button and the blocks it is given", () => {
+    it("shows the summary, the request button and the blocks it is given", () => {
         mountSidebar();
 
-        expect(wrapper.text()).toContain("Richtprijs €995,- p.p.");
-        expect(wrapper.text()).toContain("Dordogne, Frankrijk · 6 dagen");
         expect(wrapper.find('[data-testid="cta"]').exists()).toBe(true);
+        expect(summary().find('[data-testid="facts"]').exists()).toBe(true);
         expect(sections().text()).toContain("Over deze reis");
     });
 
-    it("keeps the panel collapsed at first, with the price and the blocks folded away under the grip", () => {
+    it("leaves the blocks area out without blocks, and the grip controls only the summary", () => {
+        mountSidebar({ withBlocks: false });
+
+        expect(sections().exists()).toBe(false);
+        expect(grip().attributes("aria-controls")).toBe(summary().attributes("id"));
+    });
+
+    it("keeps the panel collapsed at first, with the summary and the blocks folded away under the grip", () => {
         mountSidebar();
 
         expect(isOpen()).toBe(false);
@@ -102,22 +108,6 @@ describe("TripSidebar", () => {
         await grip().trigger("pointerdown", { clientY: 200 });
         await grip().trigger("pointerup", { clientY: 300 });
         expect(isOpen()).toBe(false);
-    });
-
-    it("fades the bottom edge of the blocks while there is more below", async () => {
-        mountSidebar();
-        const area = sections().element.firstElementChild;
-        const fade = () => wrapper.find('[data-testid="sidebar-fade"]').classes();
-        Object.defineProperty(area, "clientHeight", { configurable: true, value: 400 });
-        Object.defineProperty(area, "scrollHeight", { configurable: true, value: 900 });
-
-        area.scrollTop = 0;
-        await sections().find("div").trigger("scroll");
-        expect(fade()).toContain("opacity-100");
-
-        area.scrollTop = 500;
-        await sections().find("div").trigger("scroll");
-        expect(fade()).toContain("opacity-0");
     });
 
     it("closes when the request button is used, before the page acts on it", async () => {

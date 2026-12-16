@@ -4,25 +4,20 @@ import { useI18n } from 'vue-i18n'
 import { ChevronUp } from '@lucide/vue'
 import screens from '@/screens.js'
 
-// The sidebar of a trip page: the price, a line with the region and the duration, the request button (slot cta) and
-// below it the blocks the page passes in the default slot, usually AccordionSections.
+// The sidebar of a trip page: what the page puts at the top (slot summary, such as the price and the key facts), the
+// request button (slot cta) and below it the blocks the page passes in the default slot, usually AccordionSections.
+// Without blocks that area is left out.
 //
-// From laptop up a card that sticks below the header while the page scrolls. Its height is capped at the window: the
-// price and the button stay at the top, the blocks scroll within the card. Chosen over letting go of sticky once the
-// card is taller than the window, as that would make the card jump the moment a block is opened, and send the button
-// out of view with it.
+// From laptop up a card that sticks below the header while the page scrolls. Its height is capped at the window, with
+// as much room below it as above: the button stays in view, and the summary and the blocks give way. A column of flex
+// boxes with min-h-0 passes the room down to the summary, where the part that scrolls takes it (the key facts list).
+// Chosen over letting go of sticky once the card is taller than the window, as that would make the card jump the
+// moment a block is opened, and send the button out of view with it.
 //
 // Below laptop the same card is a panel fixed at the bottom of the window: collapsed it shows only the grip and the
-// button, a tap on the grip or a drag upward opens it to at most 80% of the window, with the price and the line above
-// the button and the blocks below it. Open, an overlay covers the
+// button, a tap on the grip or a drag upward opens it to at most 80% of the window, with the summary above the button
+// and the blocks below it. Open, an overlay covers the
 // page, which is inert meanwhile, so the focus cannot reach it; a tap on the overlay or Escape closes the panel.
-defineProps({
-    // The price line, e.g. "Richtprijs €995,- p.p."
-    price: { type: String, required: true },
-    // The region, country and duration on one line, e.g. "Dordogne, Frankrijk · 6 dagen"
-    details: { type: String, default: '' },
-})
-
 const { t } = useI18n()
 
 const expanded = ref(false)
@@ -31,7 +26,7 @@ const grip = ref(null)
 const summaryId = useId()
 const sectionsId = useId()
 
-// What is folded away below laptop while the panel is collapsed: the price with its line and the blocks. Grid rows
+// What is folded away below laptop while the panel is collapsed: the summary and the blocks. Grid rows
 // from 0fr to 1fr slide it to its own height, as in AccordionSection; visibility hides it from the keyboard and
 // screen readers once the slide is over. From laptop up always shown.
 const foldClass = computed(() => [
@@ -118,17 +113,6 @@ function onGripClick(event) {
     expanded.value = !expanded.value
 }
 
-// Whether the blocks run on below the bottom of their scroll area: a fade over the bottom edge then shows there is
-// more. Checked on scroll and whenever the area or its content changes size, as when a block opens or closes.
-const scroller = ref(null)
-const moreBelow = ref(false)
-let scrollerObserver = null
-
-function updateMoreBelow() {
-    const el = scroller.value
-    moreBelow.value = el.scrollHeight - el.scrollTop - el.clientHeight > 1
-}
-
 // The panel only exists below laptop: close it when the window grows past that, which also lifts the inert page
 let laptopQuery = null
 const onLaptopChange = (event) => {
@@ -140,15 +124,10 @@ const onLaptopChange = (event) => {
 onMounted(() => {
     laptopQuery = window.matchMedia(`(min-width: ${screens.laptop})`)
     laptopQuery.addEventListener('change', onLaptopChange)
-
-    scrollerObserver = new ResizeObserver(updateMoreBelow)
-    scrollerObserver.observe(scroller.value)
-    scrollerObserver.observe(scroller.value.firstElementChild)
 })
 
 onBeforeUnmount(() => {
     laptopQuery?.removeEventListener('change', onLaptopChange)
-    scrollerObserver?.disconnect()
     if (expanded.value) {
         setPageInert(false)
         document.documentElement.classList.remove('overflow-hidden')
@@ -165,11 +144,11 @@ onBeforeUnmount(() => {
             aria-hidden="true" @click="collapse({ focusGrip: true })"></div>
 
         <div data-testid="sidebar-panel"
-            class="fixed inset-x-0 bottom-0 flex flex-col max-h-[80dvh] bg-white border-t border-brand-primary/20 rounded-t-2xl shadow-[0_-4px_16px_rgba(30,45,61,0.12)] laptop:static laptop:max-h-[calc(100vh-theme(header-height.laptop)-32px)] laptop:border laptop:border-brand-accent/20 laptop:rounded-2xl laptop:shadow-none"
+            class="fixed inset-x-0 bottom-0 flex flex-col max-h-[80dvh] bg-white border-t border-brand-primary/20 rounded-t-2xl shadow-[0_-4px_16px_rgba(30,45,61,0.12)] laptop:static laptop:max-h-[calc(100vh-theme(header-height.laptop)-32px)] laptop:rounded-2xl laptop:shadow-none"
             :class="expanded ? 'z-[60]' : 'z-40'">
             <!-- The grip: a tap or a drag upward opens the panel. Only below laptop, where the blocks are folded away. -->
             <button ref="grip" type="button" data-testid="sidebar-grip" :aria-expanded="expanded"
-                :aria-controls="`${summaryId} ${sectionsId}`"
+                :aria-controls="$slots.default ? `${summaryId} ${sectionsId}` : summaryId"
                 class="laptop:hidden shrink-0 w-full min-h-[44px] flex flex-col items-center justify-center gap-1 pt-2 pb-1 text-sm font-medium text-brand-primary touch-none rounded-t-2xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-primary"
                 @pointerdown="onPointerDown" @pointerup="onPointerUp" @pointercancel="dragStartY = null"
                 @click="onGripClick">
@@ -181,34 +160,28 @@ onBeforeUnmount(() => {
                 </span>
             </button>
 
-            <div class="shrink-0 px-4 pb-4 laptop:p-6">
-                <div :id="summaryId" data-testid="sidebar-summary" :class="foldClass">
-                    <div class="min-h-0 overflow-hidden">
-                        <p class="pb-3 laptop:pb-4 space-y-0.5 text-brand-primary">
-                            <span class="block text-base laptop:text-lg font-bold">{{ price }}</span>
-                            <span v-if="details" class="block text-sm laptop:text-base">{{ details }}</span>
-                        </p>
+            <div class="shrink-0 px-4 pb-4 laptop:p-6 laptop:shrink laptop:min-h-0 laptop:flex laptop:flex-col">
+                <div :id="summaryId" data-testid="sidebar-summary" class="laptop:flex laptop:flex-col laptop:min-h-0"
+                    :class="foldClass">
+                    <div class="min-h-0 overflow-hidden laptop:flex laptop:flex-col">
+                        <slot name="summary"></slot>
                     </div>
                 </div>
                 <!-- The button takes the visitor to the form or the departures: the panel closes along. In the capture
                      phase, so the page is no longer inert when the button's own handler moves the focus there. -->
-                <div @click.capture="collapse()">
+                <div class="shrink-0" @click.capture="collapse()">
                     <slot name="cta"></slot>
                 </div>
             </div>
 
             <!-- The blocks, below laptop folded away until the panel opens. Their own scroll area in both, as the panel
                  and the card have a maximum height. -->
-            <div :id="sectionsId" data-testid="sidebar-sections" class="relative min-h-0" :class="foldClass">
-                <div ref="scroller" class="min-h-0 overflow-y-auto overscroll-contain" @scroll.passive="updateMoreBelow">
+            <div v-if="$slots.default" :id="sectionsId" data-testid="sidebar-sections" class="min-h-0" :class="foldClass">
+                <div class="min-h-0 overflow-y-auto overscroll-contain">
                     <div class="px-4 pb-4 laptop:px-6 laptop:pb-6 space-y-3">
                         <slot></slot>
                     </div>
                 </div>
-                <!-- The fade over the bottom edge while there is more below, rounded along the card from laptop up -->
-                <div data-testid="sidebar-fade" aria-hidden="true"
-                    class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white laptop:rounded-b-2xl motion-safe:transition-opacity motion-safe:duration-200"
-                    :class="moreBelow ? 'opacity-100' : 'opacity-0'"></div>
             </div>
         </div>
     </div>

@@ -51,7 +51,6 @@ return [
         'highlights.*.title.distinct' => 'Deze titel is al gebruikt bij een ander hoogtepunt.',
         'highlights.*.category.enum' => 'Kies een geldige categorie bij dit hoogtepunt.',
         'highlights.*.category.required_with' => 'Kies een categorie bij dit eigen label.',
-        'highlights.*.label.max' => 'Een eigen label mag maximaal :max tekens bevatten.',
         'key_facts.max' => 'Je kunt maximaal :max punten invullen.',
         'key_facts.*.label.required' => 'Vul een label in bij dit punt.',
         'key_facts.*.label.max' => 'Een label mag maximaal :max tekens bevatten.',
@@ -60,7 +59,6 @@ return [
         'key_facts.*.icon.required' => 'Kies een icoon bij dit punt.',
         'key_facts.*.icon.enum' => 'Kies een geldig icoon bij dit punt.',
         'journey_section.in' => 'Kies een sectie die in de beschrijving staat, of kies "Geen".',
-        'guide_section.in' => 'Kies een sectie die in de beschrijving staat, of kies "Geen".',
         'section_images.*.integer' => 'Kies een foto uit de galerij van deze reis, of kies "Geen foto".',
         'section_images.*.in' => 'Kies een foto uit de galerij van deze reis, of kies "Geen foto".',
         'faqs.*.question.required' => 'Vul een vraag in, of verwijder deze rij.',
@@ -68,6 +66,11 @@ return [
         'faqs.*.answer.required' => 'Vul een antwoord in bij deze vraag.',
         'faqs.*.answer.max' => 'Een antwoord mag maximaal :max tekens bevatten.',
         'faqs.*.id.exists' => 'Deze vraag hoort niet bij deze reis. Laad de pagina opnieuw.',
+        'fit_points.fits.required_if_accepted' => 'Voeg minstens één punt toe dat bij de reiziger past, of zet het blok uit.',
+        'fit_points.*.*.text.required' => 'Vul een punt in, of verwijder deze rij.',
+        'fit_points.*.*.text.max' => 'Een punt mag maximaal :max tekens bevatten.',
+        // After the rules of the rows: * also matches the dots of fit_points.fits.0.text
+        'fit_points.*.max' => 'Een lijst mag maximaal :max punten bevatten.',
 
         // Main booker
         'main_booker' => [

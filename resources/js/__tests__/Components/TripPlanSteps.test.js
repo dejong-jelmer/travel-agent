@@ -29,13 +29,13 @@ describe("TripPlanSteps", () => {
     it("puts the request button after the steps", () => {
         const html = mountCard().html();
 
-        expect(html.indexOf("</ol>")).toBeLessThan(html.indexOf("Vraag voorstel aan"));
+        expect(html.indexOf("</ol>")).toBeLessThan(html.indexOf("Vraag een voorstel aan"));
     });
 
     it("opens the request form of an individual trip", async () => {
         const wrapper = mountCard();
 
-        expect(wrapper.text()).toContain("Vraag voorstel aan");
+        expect(wrapper.text()).toContain("Vraag een voorstel aan");
         await wrapper.find("button").trigger("click");
 
         expect(wrapper.emitted("request")).toHaveLength(1);

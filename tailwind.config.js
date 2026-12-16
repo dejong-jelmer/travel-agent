@@ -15,11 +15,14 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                poppins: [
+                // The body font: Preflight sets it on html, so text only needs a class to switch to the display font
+                sans: [
                     "Poppins",
                     "system-ui",
                     ...defaultTheme.fontFamily.sans,
                 ],
+                // Headings (h1 to h4 get it in app.css) and what looks like one, such as a price or a day number
+                display: ["Fraunces", "Georgia", "serif"],
                 caveat: [
                     "Caveat",
                     "system-ui",
@@ -32,6 +35,8 @@ export default {
                     primary: "#2d5f6e",
                     accent: "#f59e0b",
                     secondary: "#f5f0e8",
+                    // Surface of the journey section on a day train trip
+                    sand: "#f7f2ea",
                     text: "#1e2d3d",
                     light: "#4d6f80",
                     subtle: "#afcb98",
@@ -51,9 +56,9 @@ export default {
             "topbar-height": {
                 DEFAULT: "45px",
             },
-            // Height of the sticky header while scrolled (Nav: h-24 + py-2 + border-b)
+            // Height of the sticky header while scrolled (Nav: h-16 + py-2 + border-b)
             "header-height": {
-                laptop: "113px",
+                laptop: "81px",
             },
             screens: screens, // {phone: '0px', tablet: '600px', laptop: '900px', desktop: '1350px', wide: '1600px'}
             typography: ({ theme }) => ({

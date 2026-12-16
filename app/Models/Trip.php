@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Booking\Status as BookingStatus;
 use App\Enums\Transport;
+use App\Enums\Trip\FitKind;
 use App\Enums\Trip\HeroFocus;
 use App\Enums\Trip\HighlightCategory;
 use App\Enums\Trip\ItineraryType;
@@ -40,6 +41,9 @@ use Illuminate\Support\Str;
  * @property HeroFocus|null $hero_focus
  * @property \Illuminate\Database\Eloquent\Collection<int, Itinerary> $itineraries
  * @property \Illuminate\Database\Eloquent\Collection<int, Faq> $faqs
+ * @property \Illuminate\Database\Eloquent\Collection<int, TripFitPoint> $fitPoints
+ * @property \Illuminate\Support\Collection<int, TripFitPoint> $fitting_points
+ * @property \Illuminate\Support\Collection<int, TripFitPoint> $less_fitting_points
  * @property array<int, array{value: string, label: string}> $transport_formatted
  * @property bool|null $has_night_train
  * @property TripType $type
@@ -58,11 +62,11 @@ class Trip extends Model
 
     public const MAX_KEY_FACT_LABEL_LENGTH = 20;
 
-    public const MAX_KEY_FACT_VALUE_LENGTH = 60;
-
-    public const MAX_HIGHLIGHT_LABEL_LENGTH = 24;
+    public const MAX_KEY_FACT_VALUE_LENGTH = 80;
 
     public const MAX_HIGHLIGHTS_TITLE_LENGTH = 80;
+
+    public const MAX_FIT_CLOSING_LINE_LENGTH = 160;
 
     protected $perPage = 10;
 
@@ -76,7 +80,6 @@ class Trip extends Model
         'subtitle',
         'description',
         'journey_section',
-        'guide_section',
         'section_images',
         'hero_focus',
         'type',
@@ -86,6 +89,8 @@ class Trip extends Model
         'published_at',
         'highlights_title',
         'highlights',
+        'show_fit_points',
+        'fit_closing_line',
         'key_facts',
         'practical_info',
         'blocked_dates',
@@ -113,6 +118,7 @@ class Trip extends Model
         'min_advance_days' => 'integer',
         'published_at' => 'date',
         'featured' => 'boolean',
+        'show_fit_points' => 'boolean',
         'type' => TripType::class,
         'format' => TripFormat::class,
         // Null keeps the hero image centred
@@ -174,6 +180,9 @@ class Trip extends Model
         return $this->belongsToMany(Destination::class)->withTimestamps();
     }
 
+    /**
+     * @return HasMany<TripItem, $this>
+     */
     public function items(): HasMany
     {
         return $this->hasMany(TripItem::class);
@@ -204,9 +213,27 @@ class Trip extends Model
     #[Scope]
     protected function withTravelMode(Builder $query): void
     {
-        $query->withExists([
+        $query->withExists(self::nightTrainExists());
+    }
+
+    /**
+     * Add has_night_train to a trip that is already loaded, as the withTravelMode() scope does on a query.
+     */
+    public function loadTravelMode(): static
+    {
+        return $this->loadExists(self::nightTrainExists());
+    }
+
+    /**
+     * Whether the trip has a night train item in its itinerary, as has_night_train: what travel_mode is derived from.
+     *
+     * @return array<string, \Closure>
+     */
+    private static function nightTrainExists(): array
+    {
+        return [
             'itineraries as has_night_train' => fn (Builder $itineraries) => $itineraries->where('type', ItineraryType::NightTrain),
-        ]);
+        ];
     }
 
     protected function publishedAtFormatted(): Attribute
@@ -250,6 +277,40 @@ class Trip extends Model
     public function faqs(): HasMany
     {
         return $this->hasMany(Faq::class)->orderBy('order');
+    }
+
+    /**
+     * The points of the "past deze reis bij je" block, of both kinds, in the order set in the admin.
+     *
+     * @return HasMany<TripFitPoint, $this>
+     */
+    public function fitPoints(): HasMany
+    {
+        return $this->hasMany(TripFitPoint::class)->orderBy('order');
+    }
+
+    /**
+     * The points that fit the traveller, in their order.
+     */
+    protected function fittingPoints(): Attribute
+    {
+        return Attribute::get(fn () => $this->fitPointsOfKind(FitKind::Fits));
+    }
+
+    /**
+     * The points that fit the traveller less well, in their order.
+     */
+    protected function lessFittingPoints(): Attribute
+    {
+        return Attribute::get(fn () => $this->fitPointsOfKind(FitKind::DoesNotFit));
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<int, TripFitPoint>
+     */
+    private function fitPointsOfKind(FitKind $kind): \Illuminate\Support\Collection
+    {
+        return $this->fitPoints->filter(fn (TripFitPoint $point) => $point->kind === $kind)->values()->toBase();
     }
 
     /**
@@ -560,7 +621,8 @@ class Trip extends Model
 
     /**
      * Get how the trip travels, as shown on the trip cards: by night train when its itinerary has a night train item,
-     * otherwise by day train, with value 'night_train' or 'day_train'. Needs the withTravelMode() scope on the query.
+     * otherwise by day train, with value 'night_train' or 'day_train'. Needs the withTravelMode() scope on the query,
+     * or loadTravelMode() on a loaded trip.
      *
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<array{value: string, label: string}, never>
      */
@@ -597,31 +659,12 @@ class Trip extends Model
     }
 
     /**
-     * The heading shown above the highlights: the trip's own highlights_title, or else the default heading. Unlike
-     * meta_title, the stored value keeps its own attribute, so the admin form never saves the default as its own.
-     *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
-     */
-    protected function highlightsHeading(): Attribute
-    {
-        return Attribute::get(fn () => $this->highlights_title ?: self::defaultHighlightsHeading());
-    }
-
-    /**
-     * The heading above the highlights of a trip without its own highlights_title.
-     */
-    public static function defaultHighlightsHeading(): string
-    {
-        return __('trip.highlights_heading_default');
-    }
-
-    /**
-     * Get the trip highlights, stored as a list of ['title' => ..., 'description' => ..., 'category' => ..., 'label' => ...]
+     * Get the trip highlights, stored as a list of ['title' => ..., 'description' => ..., 'category' => ...]
      *
      * The category is cast to a HighlightCategory; highlights stored before categories existed, or with a category
-     * that no longer exists, get none. The label is the own label that replaces the default label of the category.
+     * that no longer exists, get none. An own label stored while highlights had one is dropped.
      *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<array<int, array{title: string, description: string|null, category: HighlightCategory|null, label: string|null}>|null, mixed>
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<array<int, array{title: string, description: string|null, category: HighlightCategory|null}>|null, mixed>
      */
     protected function highlights(): Attribute
     {
@@ -631,7 +674,6 @@ class Trip extends Model
                     'title' => $highlight['title'],
                     'description' => $highlight['description'] ?? null,
                     'category' => HighlightCategory::tryFrom((string) ($highlight['category'] ?? '')),
-                    'label' => $highlight['label'] ?? null,
                 ])
                 ->all(),
             set: fn ($value) => json_encode(
@@ -642,7 +684,6 @@ class Trip extends Model
                         'category' => ($highlight['category'] ?? null) instanceof HighlightCategory
                             ? $highlight['category']->value
                             : HighlightCategory::tryFrom((string) ($highlight['category'] ?? ''))?->value,
-                        'label' => trim((string) ($highlight['label'] ?? '')) ?: null,
                     ])
                     ->filter(fn (array $highlight) => $highlight['title'] !== '')
                     ->values()

@@ -32,7 +32,7 @@ const paddingClasses = {
     <component :is="as" class="border rounded-2xl"
         :class="[
             paddingClasses[padding],
-            variant === 'dark' ? 'bg-brand-text border-brand-text' : 'bg-white border-brand-accent/20'
+            variant === 'dark' ? 'bg-brand-text border-brand-text' : 'bg-white'
         ]">
         <slot></slot>
     </component>

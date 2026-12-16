@@ -1,6 +1,6 @@
 <?php
 
-// The phone number for WhatsApp and SMS, in international format without plus sign or leading zeros
+// The phone number for WhatsApp, in international format without plus sign or leading zeros
 $phone = env('SOC_PHONE');
 // Other links
 $linkedIn = env('SOC_LINKEDIN');
@@ -16,6 +16,5 @@ return [
     'instagram' => $insta ? "https://www.instagram.com/{$insta}" : null,
     'linkedin' => $linkedIn ? "https://www.linkedin.com/in/{$linkedIn}" : null,
     'whatsapp' => $phone ? "https://wa.me/{$phone}" : null,
-    'sms' => $phone ? "sms:+{$phone}" : null,
     'signal' => $signal ? "https://signal.me/#eu/{$signal}" : null,
 ];

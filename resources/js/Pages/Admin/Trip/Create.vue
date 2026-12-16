@@ -8,7 +8,6 @@ const props = defineProps({
     priceLabelOptions: Object,
     keyFactIconOptions: Array,
     highlightCategoryOptions: Array,
-    highlightsHeadingDefault: String,
     heroFocusOptions: Array,
     tripTypeOptions: Array,
     tripFormatOptions: Array,
@@ -29,7 +28,6 @@ const form = useForm({
     subtitle: "",
     description: "",
     journey_section: "",
-    guide_section: "",
     duration: "",
     type: props.tripTypeOptions?.[0]?.id ?? "",
     format: props.tripFormatOptions?.[0]?.id ?? "",
@@ -46,6 +44,9 @@ const form = useForm({
     key_facts: [],
     items: [],
     faqs: [],
+    show_fit_points: false,
+    fit_closing_line: "",
+    fit_points: { fits: [], does_not_fit: [] },
     prices: [],
     blocked_dates: { dates: [], weekdays: [] },
     practical_info: initializePracticalInfo(),
@@ -68,7 +69,6 @@ function submit() {
             :price-label-options="priceLabelOptions"
             :key-fact-icon-options="keyFactIconOptions"
             :highlight-category-options="highlightCategoryOptions"
-            :highlights-heading-default="highlightsHeadingDefault"
             :hero-focus-options="heroFocusOptions"
             :trip-type-options="tripTypeOptions"
             :trip-format-options="tripFormatOptions"

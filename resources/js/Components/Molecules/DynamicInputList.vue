@@ -9,7 +9,8 @@ const props = defineProps({
     name: String,
     placeholder: String,
     // Optional: renders an input per field, items become objects instead of strings.
-    // Shape: [{ key, label, placeholder }], where placeholder can also be a function that gets the row's item
+    // Shape: [{ key, label, placeholder, class }], where placeholder can also be a function that gets the row's item,
+    // and the optional class goes on the field's cell in the grid of the row, such as a column span
     // A field of type 'icon' renders an IconSelect instead: [{ key, label, type: 'icon', options, default, iconComponent }].
     // It starts on its default and does not count when deciding whether a row is blank.
     fields: {
@@ -135,7 +136,7 @@ const move = (index, offset) => {
             </div>
             <div class="flex-1" :class="fields ? `grid gap-2 ${fieldsClass}` : ''">
                 <template v-if="fields">
-                    <template v-for="field in fields" :key="field.key">
+                    <div v-for="field in fields" :key="field.key" :class="field.class">
                         <IconSelect
                             v-if="field.type === 'icon'"
                             :label="field.label"
@@ -155,7 +156,7 @@ const move = (index, offset) => {
                             :feedback="feedback[`${name}.${index}.${field.key}`] ?? null"
                             @keyup="handleInput(index)"
                         />
-                    </template>
+                    </div>
                 </template>
                 <Input
                     v-else
