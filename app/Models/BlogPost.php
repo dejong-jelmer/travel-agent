@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\BlogPost\Status;
+use App\Models\Traits\KeepsOldSlugs;
 use App\Models\Traits\ManagesImages;
 use App\Models\Traits\Sortable;
 use Carbon\CarbonInterface;
@@ -21,6 +22,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class BlogPost extends Model
 {
     use HasFactory,
+        KeepsOldSlugs,
         ManagesImages,
         SoftDeletes,
         Sortable;

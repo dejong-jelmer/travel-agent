@@ -12,6 +12,7 @@ use App\Enums\Trip\PracticalInfo;
 use App\Enums\Trip\TripFormat;
 use App\Enums\Trip\TripType;
 use App\Models\Traits\HasFormattedDates;
+use App\Models\Traits\KeepsOldSlugs;
 use App\Models\Traits\ManagesImages;
 use App\Models\Traits\Sortable;
 use App\Services\DepartureListing;
@@ -48,6 +49,7 @@ class Trip extends Model
 {
     use HasFactory,
         HasFormattedDates,
+        KeepsOldSlugs,
         ManagesImages,
         SoftDeletes,
         Sortable;

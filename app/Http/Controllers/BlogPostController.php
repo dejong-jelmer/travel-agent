@@ -8,6 +8,7 @@ use App\Models\BlogPost;
 use App\Models\Trip;
 use App\Services\OgImageService;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -33,12 +34,17 @@ class BlogPostController extends Controller
         ]);
     }
 
-    public function show(string $slug): Response
+    public function show(string $slug): Response|RedirectResponse
     {
         $post = BlogPost::published()
             ->where('slug', $slug)
             ->with('heroImage')
-            ->firstOrFail();
+            ->first();
+
+        // The URL of a renamed post, which links and search results may still point to
+        if (! $post) {
+            return to_route('blog.show', BlogPost::published()->formerlyKnownAs($slug)->firstOrFail(), 301);
+        }
 
         $overrides = [
             'title' => ($post->meta_title ?: $post->title).' | '.config('app.name'),
