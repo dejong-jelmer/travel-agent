@@ -326,7 +326,7 @@ class TripTest extends TestCase
         $trip->update([
             'practical_info' => [
                 'travel_period' => 'Juni - September',
-                'transport' => 'Trein',
+                'local_transport' => '<p>Trein</p>',
             ],
         ]);
 
@@ -338,9 +338,9 @@ class TripTest extends TestCase
         }
 
         $this->assertEquals('Juni - September', $info['travel_period']);
-        $this->assertEquals('Trein', $info['transport']);
+        $this->assertEquals('<p>Trein</p>', $info['local_transport']);
         $this->assertSame('', $info['departure_dates']);
-        $this->assertSame('', $info['outbound_return']);
+        $this->assertSame('', $info['outward_journey']);
         $this->assertSame('', $info['accommodation']);
     }
 

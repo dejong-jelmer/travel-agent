@@ -8,12 +8,17 @@ use App\Enums\Trip\HeroFocus;
 use App\Enums\Trip\HighlightCategory;
 use App\Enums\Trip\ItemType;
 use App\Enums\Trip\KeyFactIcon;
+use App\Enums\Trip\PracticalInfo;
 use App\Enums\Trip\PriceLabel;
+use App\Enums\Trip\TimetableDirection;
 use App\Enums\Trip\TripFormat;
 use App\Enums\Trip\TripType;
 use App\Models\Faq;
+use App\Models\SleepingOption;
 use App\Models\Trip;
 use App\Models\TripFitPoint;
+use App\Models\TripTimetableRow;
+use App\Models\TripTip;
 use App\Rules\NoOverlappingPricePeriods;
 use App\Services\TripContentParser;
 use Illuminate\Validation\Rule;
@@ -210,14 +215,13 @@ class TripValidationRules
     }
 
     /**
-     * The "past deze reis bij je" block: whether it shows, its own closing line, and per kind its points in display
-     * order. A block that shows needs at least one point that fits.
+     * The "past deze reis bij je" block: whether it shows, and per kind its points in display order. A block that shows
+     * needs at least one point that fits.
      */
     public static function fitPoints(): array
     {
         $rules = [
             'show_fit_points' => ['boolean'],
-            'fit_closing_line' => ['nullable', 'string', 'max:'.Trip::MAX_FIT_CLOSING_LINE_LENGTH],
             'fit_points' => ['array:'.implode(',', array_column(FitKind::cases(), 'value'))],
         ];
 
@@ -245,12 +249,79 @@ class TripValidationRules
         );
     }
 
+    /**
+     * The texts of the "over deze reis" section: a short line for the travel period and the departure dates, rich
+     * text for the others.
+     */
     public static function practicalInfo(): array
     {
-        return [
-            'practical_info' => ['nullable', 'array'],
-            'practical_info.*' => ['nullable', 'string', 'max:5000'],
+        $rules = [
+            'practical_info' => ['nullable', 'array:'.implode(',', array_column(PracticalInfo::cases(), 'value'))],
         ];
+
+        foreach (PracticalInfo::cases() as $section) {
+            $max = $section->isShortText() ? PracticalInfo::MAX_SHORT_TEXT_LENGTH : PracticalInfo::MAX_RICH_TEXT_LENGTH;
+            $rules["practical_info.{$section->value}"] = ['nullable', 'string', 'max:'.$max];
+        }
+
+        return $rules;
+    }
+
+    /**
+     * The rest of the "over deze reis" section: its heading, the tips in display order, the timetable per direction in
+     * display order with its disclaimer, and the sleeping options the trip offers in display order, with what differs
+     * on this route.
+     */
+    public static function about(): array
+    {
+        $rules = [
+            'about_title' => ['nullable', 'string', 'max:80'],
+            'tips' => ['array', 'max:'.TripTip::MAX_PER_TRIP],
+            'tips.*.title' => ['required', 'string', 'max:'.TripTip::MAX_TITLE_LENGTH],
+            'tips.*.text' => ['required', 'string', 'max:'.TripTip::MAX_TEXT_LENGTH],
+            'timetable' => ['array:'.implode(',', array_column(TimetableDirection::cases(), 'value'))],
+            'timetable_disclaimer' => ['nullable', 'string', 'max:255'],
+            'sleeping_options' => ['array'],
+            'sleeping_options.*' => ['integer', 'distinct', Rule::exists(SleepingOption::class, 'id')],
+            'route_exceptions' => ['nullable', 'string', 'max:500'],
+        ];
+
+        foreach (TimetableDirection::cases() as $direction) {
+            $rules["timetable.{$direction->value}"] = ['array', 'max:'.TripTimetableRow::MAX_PER_DIRECTION];
+            $rules["timetable.{$direction->value}.*.station"] = ['required', 'string', 'max:'.TripTimetableRow::MAX_STATION_LENGTH];
+            $rules["timetable.{$direction->value}.*.time"] = ['required', 'date_format:H:i'];
+        }
+
+        return $rules;
+    }
+
+    /**
+     * The submitted tips with the text of a tip left empty in the editor as null, so it counts as missing.
+     *
+     * @return array<int|string, mixed>
+     */
+    public static function tipsInput(mixed $input): array
+    {
+        return collect(is_array($input) ? $input : [])
+            ->map(fn (mixed $tip) => is_array($tip) && isset($tip['text'])
+                && preg_replace('/\s+/u', '', html_entity_decode(strip_tags((string) $tip['text']))) === ''
+                    ? [...$tip, 'text' => null]
+                    : $tip)
+            ->all();
+    }
+
+    /**
+     * The submitted timetable with a list for every direction: FormData leaves out an empty list, so a direction
+     * without rows is missing altogether.
+     *
+     * @return array<string, mixed>
+     */
+    public static function timetableInput(mixed $input): array
+    {
+        return array_merge(
+            array_fill_keys(array_column(TimetableDirection::cases(), 'value'), []),
+            is_array($input) ? $input : [],
+        );
     }
 
     public static function blockedDates(): array

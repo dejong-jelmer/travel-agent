@@ -20,6 +20,7 @@ const form = useForm({
     region: "",
     name: "",
     travel_info: initializeTravelInfo(),
+    practical_facts: [],
 });
 
 function submit() {

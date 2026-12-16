@@ -98,7 +98,6 @@ class TripFitPointTest extends TestCase
 
         $this->post(route('admin.trips.store'), $this->baseTripData([
             'show_fit_points' => '1',
-            'fit_closing_line' => 'Twijfel je nog? Vraag het gerust.',
             'fit_points' => [
                 'fits' => $this->rows('Je reist graag in je eigen tempo', 'Je loopt graag'),
                 'does_not_fit' => $this->rows('Je wilt snel ter plaatse zijn'),
@@ -108,7 +107,6 @@ class TripFitPointTest extends TestCase
         $trip = Trip::latest('id')->first();
 
         $this->assertTrue($trip->show_fit_points);
-        $this->assertSame('Twijfel je nog? Vraag het gerust.', $trip->fit_closing_line);
         $this->assertSame([
             ['fits', 'Je reist graag in je eigen tempo', 1],
             ['fits', 'Je loopt graag', 2],
@@ -180,17 +178,6 @@ class TripFitPointTest extends TestCase
         $this->update(['show_fit_points' => '0'])->assertSessionHasNoErrors();
 
         $this->assertSame(0, $this->trip->fitPoints()->count());
-    }
-
-    public function test_trip_update_clears_the_closing_line_back_to_the_default(): void
-    {
-        $this->actingAsAdmin();
-        $this->trip->update(['fit_closing_line' => 'Een eigen slotzin.']);
-
-        $this->update(['fit_closing_line' => ''])->assertSessionHasNoErrors();
-
-        $this->trip->refresh();
-        $this->assertNull($this->trip->fit_closing_line);
     }
 
     public function test_trip_edit_passes_the_points_in_their_order(): void
@@ -293,14 +280,6 @@ class TripFitPointTest extends TestCase
         ])->assertSessionHasNoErrors();
     }
 
-    public function test_trip_update_rejects_a_closing_line_that_is_too_long(): void
-    {
-        $this->actingAsAdmin();
-
-        $this->update(['fit_closing_line' => Str::repeat('a', Trip::MAX_FIT_CLOSING_LINE_LENGTH + 1)])
-            ->assertSessionHasErrors('fit_closing_line');
-    }
-
     public function test_trip_update_rejects_an_unknown_kind(): void
     {
         $this->actingAsAdmin();
@@ -348,22 +327,11 @@ class TripFitPointTest extends TestCase
                 ->where('fitPoints', [
                     'fits' => ['Eerste', 'Tweede'],
                     'doesNotFit' => ['Minder'],
-                    'closingLine' => null,
                 ])
                 // Only ready for display, not twice
                 ->missing('trip.fit_points')
                 ->missing('trip.show_fit_points')
-                ->missing('trip.fit_closing_line')
             );
-    }
-
-    public function test_trip_show_passes_the_trips_own_closing_line(): void
-    {
-        $this->trip->update(['show_fit_points' => true, 'fit_closing_line' => 'Een eigen slotzin.']);
-        TripFitPoint::factory()->fits()->create(['trip_id' => $this->trip->id]);
-
-        $this->get(route('trips.show', $this->trip))
-            ->assertInertia(fn (AssertableInertia $page) => $page->where('fitPoints.closingLine', 'Een eigen slotzin.'));
     }
 
     public function test_trip_show_passes_no_block_when_it_is_switched_off(): void

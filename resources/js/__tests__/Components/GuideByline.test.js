@@ -13,6 +13,7 @@ describe("GuideByline", () => {
         const byline = mount(GuideByline, { props: { questionMessage: "Ik heb een vraag over Verona: " } });
 
         expect(byline.text()).toContain("Jelmer de Jong");
+        expect(byline.text()).toContain("Twijfel je? Stel je vraag, dan zeg ik of het past.");
         expect(byline.find("img").attributes("alt")).toBe("");
 
         const question = byline.get("button[aria-expanded]");

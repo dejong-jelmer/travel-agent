@@ -15,6 +15,8 @@ const props = defineProps({
     formatLocked: Boolean,
     journeySectionOptions: Array,
     practicalSections: Object,
+    sleepingOptionOptions: Array,
+    aboutDefaults: Object,
 });
 
 // Initialize practical_info with all keys from practicalSections, merging with existing data
@@ -29,6 +31,10 @@ const initializePracticalInfo = () => {
 const fitPointsOf = (kind) => (props.trip.fit_points ?? [])
     .filter((point) => point.kind === kind)
     .map(({ text }) => ({ text }));
+
+const timetableOf = (direction) => (props.trip.timetable_rows ?? [])
+    .filter((row) => row.direction === direction)
+    .map(({ station, time }) => ({ station, time }));
 
 const form = useForm({
     ...props.trip,
@@ -55,6 +61,17 @@ const form = useForm({
         label: p.label,
     })) ?? [],
     practical_info: initializePracticalInfo(),
+    about_title: props.trip.about_title ?? "",
+    tips: props.trip.tips?.map(({ title, text }) => ({ title, text })) ?? [],
+    // The rows of the timetable per direction, in their order
+    timetable: {
+        outbound: timetableOf('outbound'),
+        return: timetableOf('return'),
+    },
+    timetable_disclaimer: props.trip.timetable_disclaimer ?? "",
+    // The ids of the sleeping options the trip offers, in their order
+    sleeping_options: props.trip.sleeping_options?.map(({ id }) => id) ?? [],
+    route_exceptions: props.trip.route_exceptions ?? "",
     blocked_dates: JSON.parse(JSON.stringify(props.trip.blocked_dates ?? { dates: [], weekdays: [] })),
 });
 
@@ -81,6 +98,8 @@ function submit() {
             :journey-section-options="journeySectionOptions"
             :gallery-images="trip.images"
             :practical-sections="practicalSections"
+            :sleeping-option-options="sleepingOptionOptions"
+            :about-defaults="aboutDefaults"
             @submit="submit" />
     </Admin>
 </template>

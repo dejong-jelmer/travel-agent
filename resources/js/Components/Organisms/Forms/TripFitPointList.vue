@@ -99,7 +99,7 @@ onBeforeUnmount(() => sortable?.destroy())
         <FormFeedback v-if="errors?.[`fit_points.${kind}`]" :message="errors[`fit_points.${kind}`]" />
 
         <ol v-if="points.length" ref="list" class="space-y-2">
-            <li v-for="(point, index) in points" :key="keyOf(point)" class="flex items-start gap-2">
+            <li v-for="(point, index) in points" :key="keyOf(point)" class="group flex items-start gap-2">
                 <span class="fit-point-handle mt-2 p-1 -ml-1 cursor-grab active:cursor-grabbing text-gray-400 hover:text-gray-700"
                     :title="t('forms.trip.fields.fit_points.drag')">
                     <GripVertical class="w-4 h-4" aria-hidden="true" />

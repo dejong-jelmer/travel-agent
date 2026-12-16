@@ -19,6 +19,7 @@ const initializeTravelInfo = () => {
 const form = useForm({
     ...props.destination,
     travel_info: initializeTravelInfo(),
+    practical_facts: props.destination.practical_facts ?? [],
 });
 
 function submit() {

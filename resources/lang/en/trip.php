@@ -113,8 +113,9 @@ return [
         'sections' => [
             'travel_period' => 'Travel period',
             'departure_dates' => 'Departure dates',
-            'outbound_return' => 'Outbound and return',
-            'transport' => 'Transport',
+            'outward_journey' => 'Outward journey',
+            'return_journey' => 'Return journey',
+            'local_transport' => 'Local transport',
             'accommodation' => 'Accommodation',
             'additional' => 'Additional',
         ],

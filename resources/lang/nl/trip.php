@@ -113,8 +113,9 @@ return [
         'sections' => [
             'travel_period' => 'Reisperiode',
             'departure_dates' => 'Vertrekdata',
-            'outbound_return' => 'Heen- en terugreis',
-            'transport' => 'Vervoer tijdens de reis',
+            'outward_journey' => 'Heenreis',
+            'return_journey' => 'Terugreis',
+            'local_transport' => 'Vervoer ter plaatse',
             'accommodation' => 'Logies',
             'additional' => 'Overige',
         ],

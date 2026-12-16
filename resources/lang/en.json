@@ -236,7 +236,7 @@
                 "fit_points": "Does this trip suit you",
                 "items": "Inclusive/exclusive",
                 "faqs": "Frequently asked questions",
-                "practical": "Praktische info",
+                "practical": "About this trip",
                 "meta": "Meta"
             },
             "character_counter": {
@@ -316,10 +316,6 @@
                     "drag": "Drag to change the order",
                     "empty": "No points yet",
                     "add": "Add point"
-                },
-                "fit_closing_line": {
-                    "label": "Closing line",
-                    "help": "Shown below the lists. Left empty, it reads: “{line}”"
                 },
                 "faqs": {
                     "label": "Frequently asked questions",
@@ -478,6 +474,52 @@
                 "subtitle": {
                     "label": "Subtitle",
                     "placeholder": "Write a short subtitle…"
+                },
+                "about": {
+                    "label": "About this trip",
+                    "help": "The practical story of the trip, from travel period to local transport. A block without content is left off the page, and without any content the whole section disappears."
+                },
+                "about_title": {
+                    "label": "Section heading",
+                    "help": "Default: {title}. Leave it empty for a section without a heading."
+                },
+                "tips": {
+                    "label": "Tips",
+                    "count": "{count} of {max}",
+                    "drag": "Drag to change the order",
+                    "item": "Tip {n}",
+                    "title": "Title",
+                    "text": "Text",
+                    "empty": "No tips yet.",
+                    "add": "Add tip"
+                },
+                "timetable": {
+                    "outbound": "Outward: departure times",
+                    "return": "Return: arrival times",
+                    "count": "{count} of {max}",
+                    "drag": "Drag to change the order",
+                    "station": "{heading}, station {n}",
+                    "station_placeholder": "Dutch station",
+                    "time": "{heading}, time {n}",
+                    "empty": "No times yet.",
+                    "add": "Add station"
+                },
+                "timetable_disclaimer": {
+                    "label": "Disclaimer below the timetable",
+                    "help": "Leave empty for the default text."
+                },
+                "sleeping_options": {
+                    "label": "Sleeping options on the night train",
+                    "manage": "Manage sleeping options",
+                    "drag": "Drag to change the order",
+                    "empty": "This trip offers no sleeping options: the comparison is left off the page.",
+                    "add": "Add sleeping option",
+                    "choose": "Choose a sleeping option",
+                    "none_exist": "There are no sleeping options yet. Create them under Sleeping options."
+                },
+                "route_exceptions": {
+                    "label": "Exceptions on this route",
+                    "help": "What differs on this route from the notes of the sleeping options. Shown below the comparison, so only when the trip offers sleeping options."
                 }
             },
             "submit": {
@@ -697,6 +739,10 @@
                 "travel_info": {
                     "title": "Travel information",
                     "subtitle": "Add useful travel information per section"
+                },
+                "practical": {
+                    "title": "Practical on the trip page",
+                    "subtitle": "Short facts under \"Practical in\" on the page of every trip to this destination"
                 }
             },
             "fields": {
@@ -716,6 +762,18 @@
                 },
                 "travel_info": {
                     "placeholder": "Enter information for {section}"
+                },
+                "practical_facts": {
+                    "label": "Practical facts",
+                    "help": "At most four, each within two lines. Without facts the trip page leaves the block out; a region without facts of its own gets those of the country.",
+                    "count": "{count} of {max}",
+                    "drag": "Drag to change the order",
+                    "item": "Fact {n}",
+                    "label_field": "Label",
+                    "label_placeholder": "E.g. Language and time, Paying, Plugs",
+                    "value": "Text",
+                    "empty": "No facts yet.",
+                    "add": "Add fact"
                 }
             },
             "submit": {
@@ -838,6 +896,20 @@
             "submit": {
                 "create": "Create testimonial",
                 "update": "Update testimonial"
+            }
+        },
+        "sleeping_option": {
+            "new_heading": "New sleeping option",
+            "edit_heading": "Edit sleeping option",
+            "subheading": "The texts of a sleeping option apply to every night train trip that offers it.",
+            "fields": {
+                "label": "Name",
+                "note": "Note",
+                "note_help": "A practical line below the comparison, on every trip that offers this option."
+            },
+            "submit": {
+                "create": "Create sleeping option",
+                "update": "Save sleeping option"
             }
         }
     },
@@ -1057,7 +1129,8 @@
             "home": "Home",
             "settings": "Settings",
             "logout": "Logout",
-            "departures": "Departures"
+            "departures": "Departures",
+            "sleeping_options": "Sleeping options"
         }
     },
     "about": {
@@ -1221,8 +1294,11 @@
         "fit": {
             "eyebrow": "Does this trip suit you?",
             "fits": "Yes, if you",
-            "does_not_fit": "Less so, if you",
-            "closing_line_default": "Not sure? Ask your question, and I'll tell you honestly whether it fits."
+            "does_not_fit": "Less so, if you"
+        },
+        "practical": {
+            "eyebrow": "Practical in {name}",
+            "more": "Read more about travelling in {name}"
         },
         "items": {
             "included": "Included",
@@ -1237,7 +1313,6 @@
             "highlights": "Discover",
             "for_whom": "Who it's for",
             "included": "What's included",
-            "country": "About the country",
             "faq": "Frequently asked questions"
         },
         "inquiry": {
@@ -1279,6 +1354,23 @@
             "full_interest": "Would you like to hear when a place comes free?",
             "cta": "Request",
             "fees": "Prices are per person. Each booking pays {amount} on top: {items}."
+        },
+        "about": {
+            "sleeping": {
+                "heading": "Sleeping on the night train",
+                "caption": "The sleeping options side by side",
+                "rows": {
+                    "space": "Space",
+                    "lockable": "Lockable",
+                    "washing": "Washing",
+                    "bed": "Bed",
+                    "breakfast": "Breakfast"
+                }
+            },
+            "timetable": {
+                "outbound": "Outward, departure",
+                "return": "Return, arrival"
+            }
         }
     },
     "trip_request": {
@@ -2015,6 +2107,20 @@
                 "seats": "{count} place requested | {count} places requested",
                 "interest": "{count} waiting for a free place | {count} waiting for a free place"
             }
+        },
+        "sleeping_options": {
+            "index": {
+                "title": "Sleeping options",
+                "help": "The ways to sleep on the night train. They apply to every trip that offers them: a change here shows on all those trips at once.",
+                "trips": "Offered on {count} trip(s)",
+                "empty": "You have not added any sleeping options yet."
+            },
+            "actions": {
+                "create": "Add a sleeping option",
+                "edit": "Edit this sleeping option",
+                "delete": "Delete this sleeping option",
+                "delete_confirm": "Are you sure you want to delete this sleeping option? It also disappears from the trips that offer it."
+            }
         }
     },
     "socials": {
@@ -2023,13 +2129,13 @@
         "instagram_label": "Follow Omdat We Reizen on Instagram",
         "linkedin_label": "Follow me on LinkedIn",
         "message_button": "Ask a question",
+        "byline_prompt": "Not sure? Ask your question, and I'll tell you whether it fits.",
         "options_heading": "Choose how to reach me",
         "options": {
             "whatsapp": "WhatsApp",
             "signal": "Signal",
             "meeting": "Schedule a call"
         },
-        "trip_question": "Ask a question about this trip",
         "trip_message": "I have a question about {trip}:",
         "departure_message": "I have a question about {trip}, {period}:",
         "departure_message_minimum": "I have a question about {trip}, {period} (goes ahead from {min} participants):",

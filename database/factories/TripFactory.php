@@ -175,8 +175,10 @@ class TripFactory extends Factory
         return $this->afterCreating(function (Trip $trip) {
             $trip->update([
                 'practical_info' => collect(PracticalInfo::cases())
-                    ->mapWithKeys(fn ($case) => [
-                        $case->value => fake()->text(fake()->numberBetween(50, 250)),
+                    ->mapWithKeys(fn (PracticalInfo $case) => [
+                        $case->value => $case->isShortText()
+                            ? fake()->sentence(4)
+                            : '<p>'.fake()->text(fake()->numberBetween(50, 250)).'</p>',
                     ])
                     ->all(),
             ]);

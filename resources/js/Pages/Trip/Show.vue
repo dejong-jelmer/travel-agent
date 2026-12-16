@@ -79,14 +79,23 @@ const props = defineProps({
         type: Array,
         default: () => []
     },
-    // Shape: { fits, doesNotFit, closingLine }, the "past deze reis bij je" block with the texts of its points; null when
+    // Shape: { fits, doesNotFit }, the "past deze reis bij je" block with the texts of its points; null when
     // the block is switched off. See TripFitPoints
     fitPoints: {
         type: Object,
         default: null
     },
-    practicalSections: Object,
-    travelInfoSections: Object,
+    // The "over deze reis" section with only the blocks that have content, null when none has. See TripAboutSection
+    about: {
+        type: Object,
+        default: null
+    },
+    // Shape: [{ name, facts, pageUrl }], the "praktisch in" blocks, one per destination with practical facts. See
+    // TripPractical
+    practical: {
+        type: Array,
+        default: () => []
+    },
     breadcrumbs: Array
 })
 
@@ -135,14 +144,6 @@ const openLightbox = (index) => {
 // max-w-screen-desktop) and the default slide width of HorizontalSlider (84% on phones, from tablet on a third of
 // the width minus two 12px gaps). Update this when that layout changes.
 const gallerySizes = '(min-width: 1350px) 297px, (min-width: 900px) calc(33.3vw - 153px), (min-width: 600px) calc(33.3vw - 24px), calc(84vw - 27px)'
-
-const hasCountryInfo = computed(() => (props.trip.destinations ?? [])
-    .some(destination => Object.keys(props.travelInfoSections ?? {}).some(key => destination.travel_info?.[key]))
-)
-
-const hasPracticalInfo = computed(() =>
-    Object.keys(props.practicalSections ?? {}).some(key => props.trip.practical_info?.[key])
-)
 
 // The top of the sidebar: the price and the duration, then the trip's own key facts
 const priceLabel = computed(() => {
@@ -266,9 +267,6 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                             </HorizontalSlider>
                             <LightBox ref="lightboxRef" :images="trip.images" />
                         </div>
-
-                        <!-- Who tells the story, with a question about the trip -->
-                        <GuideByline :question-message="tripMessage" />
                     </section>
 
                     <!-- The section menu, sticky below the site header down the content column -->
@@ -286,50 +284,30 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
 
                     <!-- Who the trip suits and who it suits less -->
                     <TripFitPoints id="voor-wie" :class="sectionTargetClass" :fits="fitPoints?.fits"
-                        :does-not-fit="fitPoints?.doesNotFit" :closing-line="fitPoints?.closingLine" />
+                        :does-not-fit="fitPoints?.doesNotFit" />
+
+                    <!-- Who arranges the trip, with a question about it: 26px below who it suits, closer than the 48px
+                         between sections, so it reads as the answer to a doubt there -->
+                    <GuideByline class="!mt-[26px]" :question-message="tripMessage" />
 
                     <!-- What is and is not included -->
                     <TripIncluded id="wat-zit-erbij" :class="sectionTargetClass" :included-items="includedItems"
                         :excluded-items="excludedItems" :optional-items="optionalItems" />
 
-                    <!-- The trip's practical information: travel and stay -->
-                    <section v-if="hasPracticalInfo" id="over-deze-reis" aria-labelledby="over-deze-reis-heading"
-                        :class="sectionTargetClass">
-                        <p id="over-deze-reis-heading" class="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
-                            {{ t('trip_show.section_nav.about') }}
-                        </p>
-                        <div class="space-y-6">
-                            <template v-for="(label, key) in practicalSections" :key="key">
-                                <div v-if="trip.practical_info?.[key]">
-                                    <h3 class="text-base tablet:text-lg font-semibold text-brand-primary">
-                                        {{ label }}
-                                    </h3>
-                                    <div class="prose prose-brand max-w-none" v-html="trip.practical_info[key]"></div>
-                                </div>
-                            </template>
-                        </div>
-                    </section>
+                    <!-- The practical story of the journey, from the travel period down to the local transport -->
+                    <TripAboutSection v-if="about" id="over-deze-reis" :class="sectionTargetClass" :about="about" />
 
-                    <!-- The travel information of the countries of the trip -->
-                    <section v-if="hasCountryInfo" id="over-het-land" aria-labelledby="over-het-land-heading"
-                        :class="sectionTargetClass">
-                        <p id="over-het-land-heading" class="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
-                            {{ t('trip_show.section_nav.country') }}
-                        </p>
-                        <div class="space-y-6">
-                            <TripTravelInfo :destinations="trip.destinations" :travel-info-sections="travelInfoSections" />
-                        </div>
-                    </section>
+                    <!-- A few practical facts per destination, after the practical story of the trip; left out without
+                         facts -->
+                    <TripPractical v-for="block in practical" :key="block.name" :name="block.name" :facts="block.facts"
+                        :page-url="block.pageUrl" />
 
-                    <!-- Testimonials: right before the guide and the plan, as the last nudge before a request -->
+                    <!-- Testimonials: right before the plan, as the last nudge before a request -->
                     <TripTestimonials :testimonials="testimonials" />
 
-                    <!-- Plan this trip: who arranges it, then how a request goes and the request button -->
-                    <div class="space-y-8">
-                        <TripGuide v-reveal :trip-name="trip.name" />
-                        <TripPlanSteps v-reveal :is-group-trip="isGroupTrip" @request="openRequest"
-                            @choose-departure="jumpToDepartures" />
-                    </div>
+                    <!-- Plan this trip: how a request goes and the request button -->
+                    <TripPlanSteps v-reveal :is-group-trip="isGroupTrip" @request="openRequest"
+                        @choose-departure="jumpToDepartures" />
 
                     <!-- Frequently asked questions: after the plan, as reference once the request has been pointed out -->
                     <TripFaq id="veelgestelde-vragen" :class="sectionTargetClass" :faqs="faqs" />

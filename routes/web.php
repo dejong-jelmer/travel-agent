@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\ItineraryController;
 use App\Http\Controllers\Admin\Newsletter\CampaignController;
 use App\Http\Controllers\Admin\Newsletter\SubscriberController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\SleepingOptionController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TripController as AdminTripController;
 use App\Http\Controllers\Admin\TripRequestController as AdminTripRequestController;
@@ -117,6 +118,9 @@ Route::prefix('admin')
 
         // Destination resource routes
         Route::resource('destinations', DestinationController::class)->except(['show']);
+
+        // The ways to sleep in a night train, shared by the trips
+        Route::resource('sleeping-options', SleepingOptionController::class)->except(['show']);
 
         // Settings routes (singleton resource)
         Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');

@@ -9,7 +9,6 @@ const ITEMS = [
     { id: 'voor-wie', label: 'trip_show.section_nav.for_whom' },
     { id: 'wat-zit-erbij', label: 'trip_show.section_nav.included' },
     { id: 'over-deze-reis', label: 'trip_show.section_nav.about' },
-    { id: 'over-het-land', label: 'trip_show.section_nav.country' },
     { id: 'veelgestelde-vragen', label: 'trip_show.section_nav.faq' },
 ];
 

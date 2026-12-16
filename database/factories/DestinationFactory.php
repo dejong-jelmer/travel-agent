@@ -40,6 +40,21 @@ class DestinationFactory extends Factory
     }
 
     /**
+     * A destination with practical facts for the trip page: the given ones, or that many made up
+     *
+     * @param  int|list<array{label: string, value: string}>  $facts
+     */
+    public function withPracticalFacts(int|array $facts = 3): static
+    {
+        return $this->state(fn () => [
+            'practical_facts' => is_array($facts) ? $facts : array_map(fn () => [
+                'label' => fake()->words(2, true),
+                'value' => fake()->sentence(),
+            ], range(1, $facts)),
+        ]);
+    }
+
+    /**
      * Update destination with travel infromation with section headers
      * defined in App\Enums\Destination\TravelInfo
      */
