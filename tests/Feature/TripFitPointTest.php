@@ -191,10 +191,9 @@ class TripFitPointTest extends TestCase
 
         $this->trip->refresh();
         $this->assertNull($this->trip->fit_closing_line);
-        $this->assertSame(Trip::defaultFitClosingLine(), $this->trip->fit_closing);
     }
 
-    public function test_trip_edit_passes_the_points_and_the_default_closing_line(): void
+    public function test_trip_edit_passes_the_points_in_their_order(): void
     {
         $this->actingAsAdmin();
         $second = TripFitPoint::factory()->fits()->create(['trip_id' => $this->trip->id, 'order' => 2]);
@@ -207,7 +206,6 @@ class TripFitPointTest extends TestCase
                 ->has('trip.fit_points', 2)
                 ->where('trip.fit_points.0.id', $first->id)
                 ->where('trip.fit_points.1.id', $second->id)
-                ->where('fitClosingLineDefault', Trip::defaultFitClosingLine())
             );
     }
 
@@ -350,7 +348,7 @@ class TripFitPointTest extends TestCase
                 ->where('fitPoints', [
                     'fits' => ['Eerste', 'Tweede'],
                     'doesNotFit' => ['Minder'],
-                    'closingLine' => Trip::defaultFitClosingLine(),
+                    'closingLine' => null,
                 ])
                 // Only ready for display, not twice
                 ->missing('trip.fit_points')

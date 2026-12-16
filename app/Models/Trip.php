@@ -43,7 +43,6 @@ use Illuminate\Support\Str;
  * @property \Illuminate\Database\Eloquent\Collection<int, TripFitPoint> $fitPoints
  * @property \Illuminate\Support\Collection<int, TripFitPoint> $fitting_points
  * @property \Illuminate\Support\Collection<int, TripFitPoint> $less_fitting_points
- * @property string $fit_closing
  * @property array<int, array{value: string, label: string}> $transport_formatted
  * @property bool|null $has_night_train
  * @property TripType $type
@@ -636,41 +635,6 @@ class Trip extends Model
         return Attribute::make(
             get: fn () => $this->format->isShownToVisitors() ? $this->format->toDisplay() : null
         );
-    }
-
-    /**
-     * The heading shown above the highlights: the trip's own highlights_title, or else the default heading. Unlike
-     * meta_title, the stored value keeps its own attribute, so the admin form never saves the default as its own.
-     *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
-     */
-    protected function highlightsHeading(): Attribute
-    {
-        return Attribute::get(fn () => $this->highlights_title ?: self::defaultHighlightsHeading());
-    }
-
-    /**
-     * The heading above the highlights of a trip without its own highlights_title.
-     */
-    public static function defaultHighlightsHeading(): string
-    {
-        return __('trip.highlights_heading_default');
-    }
-
-    /**
-     * The line that closes the "past deze reis bij je" block: the trip's own fit_closing_line, or else the default.
-     */
-    protected function fitClosing(): Attribute
-    {
-        return Attribute::get(fn () => $this->fit_closing_line ?: self::defaultFitClosingLine());
-    }
-
-    /**
-     * The closing line of the "past deze reis bij je" block of a trip without its own fit_closing_line.
-     */
-    public static function defaultFitClosingLine(): string
-    {
-        return __('trip.fit_closing_line_default');
     }
 
     /**

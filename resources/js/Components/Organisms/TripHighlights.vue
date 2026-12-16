@@ -5,8 +5,8 @@ const props = defineProps({
     // Shape: [{ title, description, category, icon }], description null when the highlight only has a title; category
     // and icon null without a category. A trip without highlights passes an empty list and the section is not shown.
     highlights: { type: Array, default: () => [] },
-    // The trip's own heading or the default one, always filled by the server; shown as the eyebrow of the section
-    heading: { type: String, required: true },
+    // The trip's own heading, shown as the eyebrow of the section; without it the default heading
+    heading: { type: String, default: null },
     // How many highlights show before "Toon nog"; with no more than this, there is no button
     initialCount: { type: Number, default: 6 },
 });
@@ -39,7 +39,7 @@ const toggle = async () => {
 <template>
     <section v-if="highlights?.length" ref="section" aria-labelledby="trip-highlights-heading">
         <p id="trip-highlights-heading" class="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
-            {{ heading }}
+            {{ heading || $t('trip_highlights.heading_default') }}
         </p>
 
         <!-- Two columns from 640px on, in reading order across the row; one below. A hidden item takes no grid cell.

@@ -5,7 +5,7 @@ import TripFitPoints from "@/Components/Organisms/TripFitPoints.vue";
 const block = {
     fits: ["Je reist graag in je eigen tempo", "Je loopt graag"],
     doesNotFit: ["Je wilt snel ter plaatse zijn"],
-    closingLine: "Twijfel je? Stel je vraag, dan zeg ik eerlijk of het past.",
+    closingLine: "Twijfel je nog? Vraag het gerust.",
 };
 
 const mountBlock = (props = block) => mount(TripFitPoints, { props });
@@ -38,6 +38,12 @@ describe("TripFitPoints", () => {
         const wrapper = mountBlock({ ...block, doesNotFit: [] });
 
         expect(cards(wrapper).map((card) => card.get("h3").text())).toEqual(["Wel, als je"]);
+    });
+
+    it("shows the default closing line when the trip has none of its own", () => {
+        const wrapper = mountBlock({ ...block, closingLine: null });
+
+        expect(wrapper.get("section > p:last-child").text()).toBe("Twijfel je? Stel je vraag, dan zeg ik eerlijk of het past.");
     });
 
     it("renders nothing without any point", () => {

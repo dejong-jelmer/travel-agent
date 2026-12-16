@@ -5,8 +5,8 @@ import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
 
 // The "past deze reis bij je" block: who the trip suits next to who it suits less, as a pair rather than a warning, and
-// the closing line of the trip. The texts come from the trip (see TripController::fitPoints()); without any point the
-// block is left out.
+// the closing line: the trip's own, or else the default one. The texts come from the trip (see
+// TripController::fitPoints()); without any point the block is left out.
 const props = defineProps({
     fits: { type: Array, default: () => [] },
     doesNotFit: { type: Array, default: () => [] },
@@ -39,6 +39,6 @@ const cards = computed(() => [
             </div>
         </div>
 
-        <p v-if="closingLine" class="mt-5 text-[15px] text-brand-light">{{ closingLine }}</p>
+        <p class="mt-5 text-[15px] text-brand-light">{{ closingLine || t('trip_show.fit.closing_line_default') }}</p>
     </section>
 </template>

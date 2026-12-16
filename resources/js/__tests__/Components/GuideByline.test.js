@@ -16,7 +16,7 @@ describe("GuideByline", () => {
         expect(byline.find("img").attributes("alt")).toBe("");
 
         const question = byline.get("button[aria-expanded]");
-        expect(question.text()).toBe("Stel een vraag");
+        expect(question.text()).toBe("Stel je vraag");
         await question.trigger("click");
         expect(byline.get('[data-testid="message-whatsapp"]').attributes("href")).toBe(
             "https://wa.me/31614995867?text=" + encodeURIComponent("Ik heb een vraag over Verona: "),

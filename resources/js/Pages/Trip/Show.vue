@@ -22,10 +22,10 @@ const props = defineProps({
         type: Array,
         default: () => []
     },
-    // The heading above the highlights: the trip's own or the default one, always filled by the server
-    highlightsHeading: {
+    // The trip's own heading above the highlights, null for the default one (see TripHighlights)
+    highlightsTitle: {
         type: String,
-        required: true
+        default: null
     },
     // Shape: [{ id, type, day_from, day_to, title, description, accommodation_label, remark, image }], the itinerary
     // ready for display, see TripItinerary
@@ -267,7 +267,7 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                     <TripItinerary id="dag-tot-dag" :class="sectionTargetClass" :items="itinerary" />
 
                     <!-- Highlights: what there is to discover, right after the day-by-day itinerary -->
-                    <TripHighlights id="ontdekken" :class="sectionTargetClass" :highlights="highlights" :heading="highlightsHeading" />
+                    <TripHighlights id="ontdekken" :class="sectionTargetClass" :highlights="highlights" :heading="highlightsTitle" />
 
                     <!-- Who the trip suits and who it suits less -->
                     <TripFitPoints id="voor-wie" :class="sectionTargetClass" :fits="fitPoints?.fits"

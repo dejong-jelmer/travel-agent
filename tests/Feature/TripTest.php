@@ -701,11 +701,11 @@ class TripTest extends TestCase
             fn (AssertableInertia $page) => $page
                 ->component('Trip/Show')
                 ->missing('trip.highlights_title')
-                ->where('highlightsHeading', 'Wat je in Verona beleeft')
+                ->where('highlightsTitle', 'Wat je in Verona beleeft')
         );
     }
 
-    public function test_trip_show_passes_the_default_heading_without_highlights_title(): void
+    public function test_trip_show_passes_no_heading_without_highlights_title(): void
     {
         $trip = Trip::factory()->create(['highlights_title' => null]);
 
@@ -715,7 +715,7 @@ class TripTest extends TestCase
         $response->assertInertia(
             fn (AssertableInertia $page) => $page
                 ->component('Trip/Show')
-                ->where('highlightsHeading', 'Wat je er kunt ontdekken')
+                ->where('highlightsTitle', null)
         );
     }
 

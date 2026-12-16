@@ -69,8 +69,7 @@ onBeforeUnmount(() => window.removeEventListener('load', startVideo))
             class="absolute inset-0 bg-gradient-to-r from-[rgba(20,30,40,0.55)] to-transparent to-60% pointer-events-none">
         </div>
         <!-- Darkens the top so the transparent nav stays readable on light footage -->
-        <div
-            class="absolute inset-0 bg-gradient-to-tr from-brand-text/70 via-brand-text/30 to-transparent">
+        <div class="absolute inset-0 bg-gradient-to-tr from-brand-text/70 via-brand-text/30 to-transparent">
         </div>
 
         <!-- The text sits low on the left, where the eye lands after taking in the image, and clear of the scroll
@@ -79,19 +78,20 @@ onBeforeUnmount(() => window.removeEventListener('load', startVideo))
              window rather than jump at the breakpoints, and stay modest on a laptop beside the text-base nav. -->
         <div class="relative w-full max-w-screen-desktop mx-auto">
             <div class="absolute inset-x-0 bottom-[12%] tablet:bottom-[16%] flex flex-col items-start">
-                <div v-bind="reveal(100)" :class="visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
+                <div v-bind="reveal(100)"
+                    :class="[visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4', textShadow]"
                     class="flex flex-col items-start transition-all duration-[600ms] ease-out">
-                    <p class="flex items-center gap-3 text-xs tablet:text-sm font-semibold uppercase tracking-[0.2em] text-brand-secondary"
-                        :class="textShadow">
+                    <p
+                        class="flex items-center gap-3 text-xs tablet:text-sm font-semibold uppercase tracking-[0.2em] text-brand-secondary/90">
                         <span class="w-8 h-0.5 rounded-full bg-brand-accent" aria-hidden="true"></span>
                         {{ t('hero.sub_title') }}
                     </p>
-                    <h1 class="mt-4 tablet:mt-5 text-brand-secondary text-[clamp(2.125rem,9.5vw,2.75rem)] tablet:text-[clamp(2.5rem,1.5rem+2.5vw,3.5rem)] leading-[1.05] tracking-tight text-balance select-none"
-                        :class="textShadow">
+                    <h1
+                        class="mt-4 tablet:mt-5 text-brand-secondary/90 text-[clamp(2.125rem,1.25rem+3.5vw,3.5rem)] leading-[1.05] tracking-tight text-balance">
                         {{ t('hero.title') }}
                     </h1>
-                    <p class="mt-4 tablet:mt-5 max-w-[34ch] laptop:max-w-[46ch] text-white/90 text-[clamp(1.0625rem,0.95rem+0.45vw,1.375rem)] leading-relaxed text-balance"
-                        :class="textShadow">
+                    <p
+                        class="mt-4 tablet:mt-5 max-w-[34ch] laptop:max-w-[46ch] text-brand-secondary/90 text-[clamp(1.0625rem,0.95rem+0.45vw,1.375rem)] leading-relaxed text-pretty">
                         {{ t('hero.tagline') }}
                     </p>
                 </div>
@@ -103,7 +103,9 @@ onBeforeUnmount(() => window.removeEventListener('load', startVideo))
                     <a href="#reizen"
                         class="group inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-accent/90 text-white font-bold text-base px-7 py-3 laptop:px-5 laptop:py-2 rounded-full shadow-lg shadow-black/25 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                         {{ t('hero.cta') }}
-                        <ArrowDown class="w-4 h-4 motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5" aria-hidden="true" />
+                        <ArrowDown
+                            class="w-4 h-4 motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5"
+                            aria-hidden="true" />
                     </a>
                     <!-- A message or a call, on frosted glass so it reads on any footage. The border takes the place of
                          2px of padding, so both buttons are the same size. The menu opens upward: the hero clips what

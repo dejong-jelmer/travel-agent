@@ -52,10 +52,6 @@ const props = defineProps({
         default: () => []
     },
     practicalSections: Object,
-    // The heading above the highlights of a trip without its own, named in the help text of highlights_title
-    highlightsHeadingDefault: String,
-    // The closing line of the "past deze reis bij je" block of a trip without its own
-    fitClosingLineDefault: String,
 });
 
 const destinationOptions = computed(() => (
@@ -305,7 +301,7 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                         :label="t('forms.trip.fields.highlights_title.label')"
                                         v-model="form.highlights_title" :feedback="form.errors.highlights_title" />
                                     <p class="mt-2 text-xs text-gray-700/30">
-                                        {{ t('forms.trip.fields.highlights_title.help', { heading: highlightsHeadingDefault }) }}
+                                        {{ t('forms.trip.fields.highlights_title.help', { heading: t('trip_highlights.heading_default') }) }}
                                     </p>
                                 </div>
                                 <div>
@@ -331,7 +327,7 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                             </TabPanel>
 
                             <TabPanel class="p-6">
-                                <TripFitPointsManager :form="form" :closing-line-default="fitClosingLineDefault" />
+                                <TripFitPointsManager :form="form" />
                             </TabPanel>
 
                             <TabPanel class="p-6">

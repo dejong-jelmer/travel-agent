@@ -72,8 +72,6 @@ class TripController extends Controller
             'priceLabelOptions' => PriceLabel::options(),
             'keyFactIconOptions' => KeyFactIcon::options(),
             'highlightCategoryOptions' => HighlightCategory::options(),
-            'highlightsHeadingDefault' => Trip::defaultHighlightsHeading(),
-            'fitClosingLineDefault' => Trip::defaultFitClosingLine(),
             'heroFocusOptions' => HeroFocus::options(),
             'tripTypeOptions' => TripType::options(),
             'tripFormatOptions' => TripFormat::options(),
@@ -130,7 +128,7 @@ class TripController extends Controller
     public function show(Trip $trip): Response
     {
         return Inertia::render('Admin/Trip/Show', [
-            'trip' => $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'items', 'prices'])->append('highlights_heading'),
+            'trip' => $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'items', 'prices']),
             'tripItems' => $this->tripItemService::aggregate($trip),
             'priceLabelOptions' => PriceLabel::options(),
             'practicalSections' => PracticalInfo::labels(),
@@ -151,8 +149,6 @@ class TripController extends Controller
             'priceLabelOptions' => PriceLabel::options(),
             'keyFactIconOptions' => KeyFactIcon::options(),
             'highlightCategoryOptions' => HighlightCategory::options(),
-            'highlightsHeadingDefault' => Trip::defaultHighlightsHeading(),
-            'fitClosingLineDefault' => Trip::defaultFitClosingLine(),
             'heroFocusOptions' => HeroFocus::options(),
             'tripTypeOptions' => TripType::options(),
             'tripFormatOptions' => TripFormat::options(),

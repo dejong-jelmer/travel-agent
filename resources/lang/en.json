@@ -98,6 +98,7 @@
         "transport": "Transport"
     },
     "trip_highlights": {
+        "heading_default": "What you can discover there",
         "show_more": "Show {count} more",
         "show_less": "Show less"
     },
@@ -958,7 +959,7 @@
     "hero": {
         "sub_title": "Meer mens. Omdat we reizen.",
         "title": "Train journeys through Europe",
-        "tagline": "For those to whom travel is more than a checklist",
+        "tagline": "For those to whom travel is more than a checklist.",
         "cta": "View the trips"
     },
     "footer": {
@@ -1219,7 +1220,8 @@
         "fit": {
             "eyebrow": "Does this trip suit you?",
             "fits": "Yes, if you",
-            "does_not_fit": "Less so, if you"
+            "does_not_fit": "Less so, if you",
+            "closing_line_default": "Not sure? Ask your question, and I'll tell you honestly whether it fits."
         },
         "items": {
             "included": "Included",

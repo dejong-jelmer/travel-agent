@@ -12,11 +12,6 @@ defineProps({
         type: Object,
         required: true,
     },
-    // The closing line of a trip without its own, named in the help text of fit_closing_line
-    closingLineDefault: {
-        type: String,
-        default: '',
-    },
 })
 
 // Keep in sync with Trip::MAX_FIT_CLOSING_LINE_LENGTH, TripFitPoint::MAX_TEXT_LENGTH and TripFitPoint::MAX_PER_KIND
@@ -56,7 +51,7 @@ const MAX_POINTS = 8
                 :maxlength="CLOSING_LINE_MAX_LENGTH" v-model="form.fit_closing_line"
                 :feedback="form.errors.fit_closing_line" />
             <p class="mt-2 text-xs text-gray-700/30">
-                {{ t('forms.trip.fields.fit_closing_line.help', { line: closingLineDefault }) }}
+                {{ t('forms.trip.fields.fit_closing_line.help', { line: t('trip_show.fit.closing_line_default') }) }}
             </p>
         </div>
     </div>

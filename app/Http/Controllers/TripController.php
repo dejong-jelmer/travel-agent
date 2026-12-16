@@ -83,7 +83,7 @@ class TripController extends Controller
 
         return Inertia::render('Trip/Show', [
             'title' => $seo['title'],
-            // The description is only sent split into sections, the highlights, their heading, the itinerary, the
+            // The description is only sent split into sections, the highlights, their title, the itinerary, the
             // questions, the items and the fit points only ready for display, so none of them goes along twice
             'trip' => $trip->makeHidden(['description', 'highlights', 'highlights_title', 'itineraries', 'faqs', 'items', 'fitPoints', 'show_fit_points', 'fit_closing_line', 'visibleDepartures'])->append(['type_display', 'format_display']),
             // The departures of a group trip that can still be requested; empty for an individual trip
@@ -91,8 +91,8 @@ class TripController extends Controller
             'departureFees' => $this->departures->feesPerBooking(),
             'descriptionSections' => $this->descriptionSections($trip),
             'highlights' => $this->highlights($trip),
-            // Always filled: the trip's own heading or the default one
-            'highlightsHeading' => $trip->highlights_heading,
+            // The trip's own heading above the highlights, null for the default one of the page
+            'highlightsTitle' => $trip->highlights_title,
             'itinerary' => $this->itineraries->forDisplay($trip),
             'testimonials' => $this->testimonials($trip),
             'faqs' => $this->faqs($trip),
@@ -185,9 +185,9 @@ class TripController extends Controller
 
     /**
      * The "past deze reis bij je" block ready for display: the texts of the points of each kind in their order, and
-     * the closing line. Null when the block is switched off.
+     * the trip's own closing line, null for the default one of the page. Null when the block is switched off.
      *
-     * @return array{fits: list<string>, doesNotFit: list<string>, closingLine: string}|null
+     * @return array{fits: list<string>, doesNotFit: list<string>, closingLine: string|null}|null
      */
     private function fitPoints(Trip $trip): ?array
     {
@@ -198,7 +198,7 @@ class TripController extends Controller
         return [
             'fits' => $trip->fitting_points->pluck('text')->values()->all(),
             'doesNotFit' => $trip->less_fitting_points->pluck('text')->values()->all(),
-            'closingLine' => $trip->fit_closing,
+            'closingLine' => $trip->fit_closing_line,
         ];
     }
 

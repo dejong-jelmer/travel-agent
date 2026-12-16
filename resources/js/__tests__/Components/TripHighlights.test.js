@@ -61,6 +61,10 @@ describe("TripHighlights", () => {
         expect(button.text()).toBe("Toon nog 14");
     });
 
+    it("shows the default heading when the trip has none of its own", () => {
+        expect(mountHighlights({ heading: null }).get("#trip-highlights-heading").text()).toBe("Wat je er kunt ontdekken");
+    });
+
     it("shows every highlight and no button with six highlights or fewer", () => {
         const three = mountHighlights({ highlights: highlightList(3) });
         expect(shownTitles(three)).toHaveLength(3);

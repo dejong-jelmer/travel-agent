@@ -204,7 +204,7 @@ const specialRequestsRetentionLabel = computed(() =>
                                 <div class="mb-6">
                                     <h3 class="text-xl font-semibold text-brand-text mb-3">F. Een bericht sturen via
                                         WhatsApp, Signal of sms</h3>
-                                    <p class="text-brand-text/80 mb-3">Wanneer je via 'Stel een vraag' kiest voor
+                                    <p class="text-brand-text/80 mb-3">Wanneer je via 'Stel je vraag' kiest voor
                                         WhatsApp, Signal of sms, opent die app op je eigen apparaat. Stuur je een bericht,
                                         dan ontvangt Omdat We Reizen:</p>
                                     <ul class="list-disc pl-6 mb-4 text-brand-text/80 space-y-1">
@@ -570,7 +570,7 @@ const specialRequestsRetentionLabel = computed(() =>
                                             van derden. De bezoekersstatistieken (zie punt 2G) werken zonder cookies.
                                         </li>
                                         <li class="mt-2">
-                                            Kies je onder 'Stel een vraag' voor 'Plan een gesprek', dan opent de agenda
+                                            Kies je onder 'Stel je vraag' voor 'Plan een gesprek', dan opent de agenda
                                             van Calendly. Pas dan
                                             plaatst Calendly zijn eigen cookies. Voor cookies die niet noodzakelijk zijn
                                             vraagt Calendly zelf om je toestemming. Lees meer in de
