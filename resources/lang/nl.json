@@ -236,7 +236,7 @@
                 "fit_points": "Past deze reis bij je",
                 "items": "Inclusief/exclusief",
                 "faqs": "Veelgestelde vragen",
-                "practical": "Praktische info",
+                "practical": "Over deze reis",
                 "meta": "Meta"
             },
             "character_counter": {
@@ -478,6 +478,52 @@
                 "subtitle": {
                     "label": "Ondertitel",
                     "placeholder": "Schrijf een korte ondertitel…"
+                },
+                "about": {
+                    "label": "Over deze reis",
+                    "help": "Het praktische verhaal van de reis, van reisperiode tot vervoer ter plaatse. Een blok zonder inhoud staat niet op de pagina, en zonder inhoud verdwijnt de hele sectie."
+                },
+                "about_title": {
+                    "label": "Kop van de sectie",
+                    "help": "Standaard: {title}. Laat je hem leeg, dan heeft de sectie geen kop."
+                },
+                "tips": {
+                    "label": "Tips",
+                    "count": "{count} van {max}",
+                    "drag": "Sleep om de volgorde te wijzigen",
+                    "item": "Tip {n}",
+                    "title": "Titel",
+                    "text": "Tekst",
+                    "empty": "Nog geen tips.",
+                    "add": "Tip toevoegen"
+                },
+                "timetable": {
+                    "outbound": "Heenreis: vertrektijden",
+                    "return": "Terugreis: aankomsttijden",
+                    "count": "{count} van {max}",
+                    "drag": "Sleep om de volgorde te wijzigen",
+                    "station": "{heading}, station {n}",
+                    "station_placeholder": "Nederlands station",
+                    "time": "{heading}, tijd {n}",
+                    "empty": "Nog geen tijden.",
+                    "add": "Station toevoegen"
+                },
+                "timetable_disclaimer": {
+                    "label": "Disclaimer onder de dienstregeling",
+                    "help": "Leeg laten voor de standaardtekst."
+                },
+                "sleeping_options": {
+                    "label": "Slaapopties in de nachttrein",
+                    "manage": "Slaapopties beheren",
+                    "drag": "Sleep om de volgorde te wijzigen",
+                    "empty": "Deze reis biedt geen slaapopties: de vergelijking staat niet op de pagina.",
+                    "add": "Slaapoptie toevoegen",
+                    "choose": "Kies een slaapoptie",
+                    "none_exist": "Er zijn nog geen slaapopties. Maak ze aan onder Slaapopties."
+                },
+                "route_exceptions": {
+                    "label": "Uitzonderingen op deze route",
+                    "help": "Wat op deze route anders is dan in de notities van de slaapopties. Staat onder de vergelijking, dus alleen als de reis slaapopties biedt."
                 }
             },
             "submit": {
@@ -839,6 +885,20 @@
                 "create": "Ervaring aanmaken",
                 "update": "Ervaring bijwerken"
             }
+        },
+        "sleeping_option": {
+            "new_heading": "Nieuwe slaapoptie",
+            "edit_heading": "Slaapoptie bewerken",
+            "subheading": "De teksten van een slaapoptie gelden voor elke nachttreinreis die haar aanbiedt.",
+            "fields": {
+                "label": "Naam",
+                "note": "Notitie",
+                "note_help": "Een praktische regel onder de vergelijking, op elke reis die deze optie aanbiedt."
+            },
+            "submit": {
+                "create": "Slaapoptie aanmaken",
+                "update": "Slaapoptie opslaan"
+            }
         }
     },
     "booking_steps": {
@@ -1057,7 +1117,8 @@
             "home": "Home",
             "settings": "Instellingen",
             "logout": "Uitloggen",
-            "departures": "Vertrekken"
+            "departures": "Vertrekken",
+            "sleeping_options": "Slaapopties"
         }
     },
     "about": {
@@ -1276,6 +1337,23 @@
             "full_interest": "Wil je horen als er een plek vrijkomt?",
             "cta": "Vraag aan",
             "fees": "Prijzen zijn per persoon. Per boeking komt daar {amount} bij: {items}."
+        },
+        "about": {
+            "sleeping": {
+                "heading": "Slapen in de nachttrein",
+                "caption": "De slaapopties naast elkaar",
+                "rows": {
+                    "space": "Ruimte",
+                    "lockable": "Afsluitbaar",
+                    "washing": "Wassen",
+                    "bed": "Bed",
+                    "breakfast": "Ontbijt"
+                }
+            },
+            "timetable": {
+                "outbound": "Heenreis, vertrek",
+                "return": "Terugreis, aankomst"
+            }
         }
     },
     "trip_request": {
@@ -2011,6 +2089,20 @@
             "requests": {
                 "seats": "{count} plek aangevraagd | {count} plekken aangevraagd",
                 "interest": "{count} wacht op een vrije plek | {count} wachten op een vrije plek"
+            }
+        },
+        "sleeping_options": {
+            "index": {
+                "title": "Slaapopties",
+                "help": "De manieren om te slapen in de nachttrein. Ze gelden voor elke reis die ze aanbiedt: een wijziging hier staat meteen op al die reizen.",
+                "trips": "Aangeboden op {count} reis/reizen",
+                "empty": "Je hebt nog geen slaapopties toegevoegd."
+            },
+            "actions": {
+                "create": "Voeg een slaapoptie toe",
+                "edit": "Bewerk deze slaapoptie",
+                "delete": "Verwijder deze slaapoptie",
+                "delete_confirm": "Weet je zeker dat je deze slaapoptie wilt verwijderen? Ze verdwijnt ook van de reizen die haar aanbieden."
             }
         }
     },

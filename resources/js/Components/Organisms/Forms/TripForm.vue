@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n';
 import { debounce } from 'lodash';
 import { fetchApi } from '@/fetchApi';
 import TripItemsTab from './TripItemsTab.vue';
+import TripAboutManager from './TripAboutManager.vue';
 
 const emit = defineEmits(['submit']);
 const props = defineProps({
@@ -52,6 +53,16 @@ const props = defineProps({
         default: () => []
     },
     practicalSections: Object,
+    // Shape: [{ id, name }], every sleeping option a night train trip can offer
+    sleepingOptionOptions: {
+        type: Array,
+        default: () => []
+    },
+    // Shape: { title, timetable_disclaimer }, the defaults of the "over deze reis" section
+    aboutDefaults: {
+        type: Object,
+        default: () => ({})
+    },
 });
 
 const destinationOptions = computed(() => (
@@ -334,12 +345,9 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                 <TripItemsTab :form="form" :type-options="typeOptions" />
                             </TabPanel>
 
-                            <TabPanel class="p-6 space-y-6">
-                                <template v-for="(label, key) in practicalSections" :key="key">
-                                    <TipTap :name="`practical_info.${key}`" :label="label"
-                                        v-model="form.practical_info[key]"
-                                        :feedback="form.errors[`practical_info.${key}`]" />
-                                </template>
+                            <TabPanel class="p-6">
+                                <TripAboutManager :form="form" :practical-sections="practicalSections"
+                                    :sleeping-option-options="sleepingOptionOptions" :about-defaults="aboutDefaults" />
                             </TabPanel>
 
                             <TabPanel class="p-6">

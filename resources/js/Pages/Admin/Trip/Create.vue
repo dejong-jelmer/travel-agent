@@ -12,6 +12,8 @@ const props = defineProps({
     tripTypeOptions: Array,
     tripFormatOptions: Array,
     practicalSections: Object,
+    sleepingOptionOptions: Array,
+    aboutDefaults: Object,
 });
 
 // Initialize practical_info with all keys from practicalSections
@@ -50,6 +52,13 @@ const form = useForm({
     prices: [],
     blocked_dates: { dates: [], weekdays: [] },
     practical_info: initializePracticalInfo(),
+    // A new trip starts with the default heading of the "over deze reis" section
+    about_title: props.aboutDefaults?.title ?? "",
+    tips: [],
+    timetable: { outbound: [], return: [] },
+    timetable_disclaimer: "",
+    sleeping_options: [],
+    route_exceptions: "",
     meta_title: "",
     meta_description: "",
 });
@@ -73,6 +82,8 @@ function submit() {
             :trip-type-options="tripTypeOptions"
             :trip-format-options="tripFormatOptions"
             :practical-sections="practicalSections"
+            :sleeping-option-options="sleepingOptionOptions"
+            :about-defaults="aboutDefaults"
             @submit="submit" />
     </Admin>
 </template>

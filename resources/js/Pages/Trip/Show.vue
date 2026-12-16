@@ -85,7 +85,11 @@ const props = defineProps({
         type: Object,
         default: null
     },
-    practicalSections: Object,
+    // The "over deze reis" section with only the blocks that have content, null when none has. See TripAboutSection
+    about: {
+        type: Object,
+        default: null
+    },
     travelInfoSections: Object,
     breadcrumbs: Array
 })
@@ -138,10 +142,6 @@ const gallerySizes = '(min-width: 1350px) 297px, (min-width: 900px) calc(33.3vw 
 
 const hasCountryInfo = computed(() => (props.trip.destinations ?? [])
     .some(destination => Object.keys(props.travelInfoSections ?? {}).some(key => destination.travel_info?.[key]))
-)
-
-const hasPracticalInfo = computed(() =>
-    Object.keys(props.practicalSections ?? {}).some(key => props.trip.practical_info?.[key])
 )
 
 // The top of the sidebar: the price and the duration, then the trip's own key facts
@@ -292,23 +292,8 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                     <TripIncluded id="wat-zit-erbij" :class="sectionTargetClass" :included-items="includedItems"
                         :excluded-items="excludedItems" :optional-items="optionalItems" />
 
-                    <!-- The trip's practical information: travel and stay -->
-                    <section v-if="hasPracticalInfo" id="over-deze-reis" aria-labelledby="over-deze-reis-heading"
-                        :class="sectionTargetClass">
-                        <p id="over-deze-reis-heading" class="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-accent">
-                            {{ t('trip_show.section_nav.about') }}
-                        </p>
-                        <div class="space-y-6">
-                            <template v-for="(label, key) in practicalSections" :key="key">
-                                <div v-if="trip.practical_info?.[key]">
-                                    <h3 class="text-base tablet:text-lg font-semibold text-brand-primary">
-                                        {{ label }}
-                                    </h3>
-                                    <div class="prose prose-brand max-w-none" v-html="trip.practical_info[key]"></div>
-                                </div>
-                            </template>
-                        </div>
-                    </section>
+                    <!-- The practical story of the journey, from the travel period down to the local transport -->
+                    <TripAboutSection v-if="about" id="over-deze-reis" :class="sectionTargetClass" :about="about" />
 
                     <!-- The travel information of the countries of the trip -->
                     <section v-if="hasCountryInfo" id="over-het-land" aria-labelledby="over-het-land-heading"

@@ -41,6 +41,9 @@ use Illuminate\Support\Str;
  * @property \Illuminate\Database\Eloquent\Collection<int, Itinerary> $itineraries
  * @property \Illuminate\Database\Eloquent\Collection<int, Faq> $faqs
  * @property \Illuminate\Database\Eloquent\Collection<int, TripFitPoint> $fitPoints
+ * @property \Illuminate\Database\Eloquent\Collection<int, TripTip> $tips
+ * @property \Illuminate\Database\Eloquent\Collection<int, TripTimetableRow> $timetableRows
+ * @property \Illuminate\Database\Eloquent\Collection<int, SleepingOption> $sleepingOptions
  * @property \Illuminate\Support\Collection<int, TripFitPoint> $fitting_points
  * @property \Illuminate\Support\Collection<int, TripFitPoint> $less_fitting_points
  * @property array<int, array{value: string, label: string}> $transport_formatted
@@ -91,6 +94,9 @@ class Trip extends Model
         'fit_closing_line',
         'key_facts',
         'practical_info',
+        'about_title',
+        'timetable_disclaimer',
+        'route_exceptions',
         'blocked_dates',
         'min_advance_days',
         'meta_title',
@@ -285,6 +291,36 @@ class Trip extends Model
     public function fitPoints(): HasMany
     {
         return $this->hasMany(TripFitPoint::class)->orderBy('order');
+    }
+
+    /**
+     * The tips of the "over deze reis" section, in their order.
+     *
+     * @return HasMany<TripTip, $this>
+     */
+    public function tips(): HasMany
+    {
+        return $this->hasMany(TripTip::class)->orderBy('order');
+    }
+
+    /**
+     * The rows of the timetable, both directions, each in its order.
+     *
+     * @return HasMany<TripTimetableRow, $this>
+     */
+    public function timetableRows(): HasMany
+    {
+        return $this->hasMany(TripTimetableRow::class)->orderBy('order');
+    }
+
+    /**
+     * The ways to sleep in the night train this trip offers, in the order of the trip.
+     *
+     * @return BelongsToMany<SleepingOption, $this>
+     */
+    public function sleepingOptions(): BelongsToMany
+    {
+        return $this->belongsToMany(SleepingOption::class)->withPivot('order')->orderByPivot('order');
     }
 
     /**

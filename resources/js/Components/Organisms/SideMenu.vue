@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { Link, usePage } from "@inertiajs/vue3"
 import { Dialog, DialogPanel, DialogTitle, TransitionChild, TransitionRoot } from '@headlessui/vue'
-import { LayoutPanelTop, Library, MessageSquareText, Quote } from '@lucide/vue'
+import { BedDouble, LayoutPanelTop, Library, MessageSquareText, Quote } from '@lucide/vue'
 import {
     XMarkIcon,
     ChevronRightIcon,
@@ -123,6 +123,11 @@ const menuGroups = computed(() => [
                         label: t('admin_menu.items.new_trip'),
                         path: new URL(route('admin.trips.create'), window.location.origin).pathname,
                         icon: PlusIcon,
+                    },
+                    {
+                        label: t('admin_menu.items.sleeping_options'),
+                        path: new URL(route('admin.sleeping-options.index'), window.location.origin).pathname,
+                        icon: BedDouble,
                     },
                 ]
             },

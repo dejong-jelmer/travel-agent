@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\DTO\BreadcrumbTrail;
 use App\Enums\Destination\TravelInfo;
 use App\Enums\Trip\ItemType;
-use App\Enums\Trip\PracticalInfo;
 use App\Http\Controllers\Traits\HasPageMetadata;
 use App\Models\BlogPost;
 use App\Models\Faq;
@@ -15,6 +14,7 @@ use App\Services\CountryService;
 use App\Services\DepartureListing;
 use App\Services\ItineraryService;
 use App\Services\OgImageService;
+use App\Services\TripAboutService;
 use App\Services\TripContentParser;
 use App\Services\TripItemService;
 use Inertia\Inertia;
@@ -30,6 +30,7 @@ class TripController extends Controller
         private readonly TripContentParser $contentParser,
         private readonly ItineraryService $itineraries,
         private readonly DepartureListing $departures,
+        private readonly TripAboutService $about,
     ) {}
 
     /**
@@ -55,7 +56,7 @@ class TripController extends Controller
      */
     public function show(Trip $trip): Response
     {
-        $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'itineraries.image', 'items', 'faqs', 'fitPoints', 'prices', 'visibleDepartures']);
+        $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'itineraries.image', 'items', 'faqs', 'fitPoints', 'prices', 'visibleDepartures', 'tips', 'timetableRows', 'sleepingOptions']);
         $trip->loadTravelMode();
         [$descriptionSections, $journeySection] = $this->descriptionSections($trip);
 
@@ -86,8 +87,13 @@ class TripController extends Controller
         return Inertia::render('Trip/Show', [
             'title' => $seo['title'],
             // The description is only sent split into sections, the highlights, their title, the itinerary, the
-            // questions, the items and the fit points only ready for display, so none of them goes along twice
-            'trip' => $trip->makeHidden(['description', 'highlights', 'highlights_title', 'itineraries', 'faqs', 'items', 'fitPoints', 'show_fit_points', 'fit_closing_line', 'visibleDepartures'])->append(['type_display', 'format_display']),
+            // questions, the items, the fit points and the "over deze reis" section only ready for display, so none
+            // of them goes along twice
+            'trip' => $trip->makeHidden([
+                'description', 'highlights', 'highlights_title', 'itineraries', 'faqs', 'items', 'fitPoints',
+                'show_fit_points', 'fit_closing_line', 'visibleDepartures', 'practical_info', 'about_title',
+                'timetable_disclaimer', 'route_exceptions', 'tips', 'timetableRows', 'sleepingOptions',
+            ])->append(['type_display', 'format_display']),
             // The departures of a group trip that can still be requested; empty for an individual trip
             'departures' => $departures,
             'departureFees' => $this->departures->feesPerBooking(),
@@ -107,7 +113,8 @@ class TripController extends Controller
             'includedItems' => $items[ItemType::Inclusion->value],
             'excludedItems' => $items[ItemType::Exclusion->value],
             'optionalItems' => $items[ItemType::Optional->value],
-            'practicalSections' => PracticalInfo::labels(),
+            // The "over deze reis" section with only the blocks that have content, null when none has
+            'about' => $this->about->forDisplay($trip),
             'travelInfoSections' => TravelInfo::labels(),
             'breadcrumbs' => $breadcrumbs->toArray(),
             'seo' => $seo,
