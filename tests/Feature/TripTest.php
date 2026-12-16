@@ -720,6 +720,57 @@ class TripTest extends TestCase
         );
     }
 
+    // Plan intro tests
+    public function test_trip_update_saves_a_plan_intro_of_the_maximum_length(): void
+    {
+        $trip = Trip::factory()->create();
+        $intro = str_repeat('a', Trip::MAX_PLAN_INTRO_LENGTH);
+        $payload = $this->generateTripUpdatePayload($trip, ['plan_intro' => $intro]);
+
+        $response = $this->post(route('admin.trips.update', $trip), $payload);
+
+        $response->assertSessionHasNoErrors();
+        $this->assertSame($intro, $trip->fresh()->plan_intro);
+    }
+
+    public function test_trip_update_rejects_a_plan_intro_that_is_too_long(): void
+    {
+        $trip = Trip::factory()->create(['plan_intro' => 'Verona in je eigen tempo.']);
+        $payload = $this->generateTripUpdatePayload($trip, [
+            'plan_intro' => str_repeat('a', Trip::MAX_PLAN_INTRO_LENGTH + 1),
+        ]);
+
+        $response = $this->post(route('admin.trips.update', $trip), $payload);
+
+        $response->assertSessionHasErrors('plan_intro');
+        $this->assertSame('Verona in je eigen tempo.', $trip->fresh()->plan_intro);
+    }
+
+    public function test_trip_update_clears_the_plan_intro_when_left_empty(): void
+    {
+        $trip = Trip::factory()->create(['plan_intro' => 'Verona in je eigen tempo.']);
+        $payload = $this->generateTripUpdatePayload($trip, ['plan_intro' => '']);
+
+        $response = $this->post(route('admin.trips.update', $trip), $payload);
+
+        $response->assertSessionHasNoErrors();
+        $this->assertNull($trip->fresh()->plan_intro);
+    }
+
+    public function test_trip_show_passes_the_plan_intro_with_the_trip(): void
+    {
+        $trip = Trip::factory()->create(['plan_intro' => 'Verona in je eigen tempo.']);
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Trip/Show')
+                ->where('trip.plan_intro', 'Verona in je eigen tempo.')
+        );
+    }
+
     // Itinerary display tests
     public function test_trip_show_passes_the_itinerary_in_the_order_set_in_the_admin(): void
     {

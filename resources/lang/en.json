@@ -378,6 +378,10 @@
                     "confirm": "Add",
                     "cancel": "Cancel"
                 },
+                "plan_intro": {
+                    "label": "Intro line of \"Plan this trip\"",
+                    "help": "Leave empty for the default line: {intro}"
+                },
                 "highlights_title": {
                     "label": "Heading above highlights",
                     "help": "Leave empty for the default heading: {heading}"
@@ -1325,6 +1329,9 @@
             "cta_make_request": "Make a request",
             "cta_choose_departure": "Choose a departure date",
             "cta_send_message": "Send a message",
+            "cta_ask_first": "Ask a question first",
+            "intro": "Like the sound of this trip? I tailor it to your dates and wishes.",
+            "intro_group": "Like the sound of this trip? Choose a departure and I will arrange the rest.",
             "preferred_period_label": "Preferred period (optional)",
             "preferred_period_placeholder": "E.g. September 2026",
             "expected_group": "Departure dates to follow",

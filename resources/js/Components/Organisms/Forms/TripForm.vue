@@ -335,6 +335,14 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                         {{ t('forms.trip.fields.key_facts.help', { max: KEY_FACTS_MAX, label: KEY_FACT_LABEL_MAX_LENGTH, value: KEY_FACT_VALUE_MAX_LENGTH }) }}
                                     </p>
                                 </div>
+                                <div>
+                                    <Input type="text" name="plan_intro"
+                                        :label="t('forms.trip.fields.plan_intro.label')"
+                                        v-model="form.plan_intro" :feedback="form.errors.plan_intro" />
+                                    <p class="mt-2 text-xs text-gray-700/30">
+                                        {{ t('forms.trip.fields.plan_intro.help', { intro: t(form.format === 'group' ? 'trip_show.inquiry.intro_group' : 'trip_show.inquiry.intro') }) }}
+                                    </p>
+                                </div>
                             </TabPanel>
 
                             <TabPanel class="p-6">

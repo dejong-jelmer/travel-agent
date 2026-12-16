@@ -378,6 +378,10 @@
                     "confirm": "Toevoegen",
                     "cancel": "Annuleren"
                 },
+                "plan_intro": {
+                    "label": "Introzin bij \"Plan deze reis\"",
+                    "help": "Laat leeg voor de standaardzin: {intro}"
+                },
                 "highlights_title": {
                     "label": "Kop boven highlights",
                     "help": "Laat leeg voor de standaardkop: {heading}"
@@ -1322,6 +1326,9 @@
             "cta_make_request": "Vraag een voorstel aan",
             "cta_choose_departure": "Kies een vertrekdatum",
             "cta_send_message": "Stel een vraag",
+            "cta_ask_first": "Stel eerst een vraag",
+            "intro": "Zin in deze reis? Ik stem hem af op jouw data en wensen.",
+            "intro_group": "Zin in deze reis? Kies een vertrek en ik regel de rest.",
             "preferred_period_label": "Voorkeursperiode (optioneel)",
             "preferred_period_placeholder": "Bijv. september 2026",
             "expected_group": "Vertrekdata volgen",
