@@ -56,6 +56,8 @@ class TripController extends Controller
     public function show(Trip $trip): Response
     {
         $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'itineraries.image', 'items', 'faqs', 'fitPoints', 'prices', 'visibleDepartures']);
+        $trip->loadTravelMode();
+        [$descriptionSections, $journeySection] = $this->descriptionSections($trip);
 
         $departures = $this->departures->forTrip($trip);
         $items = TripItemService::forDisplay($trip);
@@ -89,7 +91,9 @@ class TripController extends Controller
             // The departures of a group trip that can still be requested; empty for an individual trip
             'departures' => $departures,
             'departureFees' => $this->departures->feesPerBooking(),
-            'descriptionSections' => $this->descriptionSections($trip),
+            'descriptionSections' => $descriptionSections,
+            // The section about the journey there, full width below the cards; null without one
+            'journeySection' => $journeySection,
             'highlights' => $this->highlights($trip),
             // The trip's own heading above the highlights, null for the default one of the page
             'highlightsTitle' => $trip->highlights_title,
@@ -111,13 +115,18 @@ class TripController extends Controller
     }
 
     /**
-     * Split the description into sections and give each a variant: the journey section is shown dark, all others
-     * light. The first section opens the page in the top card and always stays light, as does every section when
-     * the stored key no longer matches a title.
+     * Split the description into sections, and take the journey section out of them. The first section opens the
+     * page in the top card and is never the journey section; without a journey section, or when the stored key no
+     * longer matches a title, the journey section is null and every section stays in the list.
      *
-     * Every section after the first also gets the id of the gallery image shown next to it, or null without one.
+     * Every section after the first, the journey section included, gets the id of the gallery image shown next to
+     * it, or null without one. The journey section gets the trip's travel mode as its variant, so it looks the same on
+     * every trip that travels the same way.
      *
-     * @return list<array{key: string, title: string|null, html: string, variant: 'light'|'dark', image_id: int|null}>
+     * @return array{
+     *     list<array{key: string, title: string|null, html: string, image_id: int|null}>,
+     *     array{key: string, title: string|null, html: string, image_id: int|null, variant: string}|null,
+     * }
      */
     private function descriptionSections(Trip $trip): array
     {
@@ -125,15 +134,20 @@ class TripController extends Controller
         $sectionImages = $trip->section_images;
         $galleryIds = $trip->images->modelKeys();
 
-        return array_map(function (array $section, int $index) use ($trip, $sectionImages, $galleryIds) {
+        $journeySection = null;
+        $list = [];
+        foreach ($sections as $index => $section) {
             $imageId = $index > 0 ? ($sectionImages[$section['key']] ?? null) : null;
+            $section = [...$section, 'image_id' => in_array($imageId, $galleryIds, true) ? $imageId : null];
 
-            return [
-                ...$section,
-                'variant' => $index > 0 && $section['key'] === $trip->journey_section ? 'dark' : 'light',
-                'image_id' => in_array($imageId, $galleryIds, true) ? $imageId : null,
-            ];
-        }, $sections, array_keys($sections));
+            if ($index > 0 && $section['key'] === $trip->journey_section) {
+                $journeySection = [...$section, 'variant' => $trip->travel_mode['value']];
+            } else {
+                $list[] = $section;
+            }
+        }
+
+        return [$list, $journeySection];
     }
 
     /**

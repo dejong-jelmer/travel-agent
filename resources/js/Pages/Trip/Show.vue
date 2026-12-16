@@ -11,11 +11,17 @@ const props = defineProps({
         type: Object,
         required: true
     },
-    // Shape: [{ key, title, html, variant, image_id }], the description split on its H2 headings, variant light or
-    // dark, image_id the gallery image shown next to the section or null
+    // Shape: [{ key, title, html, image_id }], the description split on its H2 headings without the journey section,
+    // image_id the gallery image shown next to the section or null
     descriptionSections: {
         type: Array,
         default: () => []
+    },
+    // Shape: { key, title, html, image_id, variant }, the section about the journey there with the trip's travel mode
+    // as variant (see TripJourneySection), or null when none is chosen
+    journeySection: {
+        type: Object,
+        default: null
     },
     // Shape: [{ title, description, category, icon }], the highlights ready for display, see TripHighlights
     highlights: {
@@ -168,8 +174,8 @@ const traits = computed(() => [props.trip.format_display, props.trip.type_displa
 
 // The first section of the description opens the page as its intro
 const leadSection = computed(() => props.descriptionSections[0] ?? null)
-// The others get a card each. A card can have a photo from the gallery on top, with the same alt text as in the slider.
-const storySections = computed(() => props.descriptionSections.slice(1).map((section) => {
+// Adds the gallery photo chosen for a section, with the same alt text as in the slider, or null without one
+const withImage = (section) => {
     const index = props.trip.images?.findIndex(image => image.id === section.image_id) ?? -1
     if (index === -1) {
         return { ...section, image: null }
@@ -180,7 +186,12 @@ const storySections = computed(() => props.descriptionSections.slice(1).map((sec
         image: props.trip.images[index],
         imageAlt: t('trip_show.gallery_image_alt', { trip: props.trip.name, position: index + 1 }),
     }
-}))
+}
+
+// The others get a card each. A card can have a photo from the gallery on top.
+const storySections = computed(() => props.descriptionSections.slice(1).map(withImage))
+// The journey section can have a photo too, on its right
+const journeySection = computed(() => props.journeySection ? withImage(props.journeySection) : null)
 
 // The sections TripSectionNav links to keep the site header and the menu clear when it jumps to them (the heights in
 // app.css). The menu moves the focus to the section it jumps to, which needs no outline.
@@ -232,9 +243,13 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                              one below. Grid items stretch, so the cards in a row are equally high. -->
                         <div v-if="storySections.length" class="grid grid-cols-1 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3 gap-5">
                             <TripStorySection v-for="section in storySections" :key="section.key" :section="section"
-                                :variant="section.variant"
                                 :image="section.image" :image-alt="section.imageAlt" />
                         </div>
+
+                        <!-- The journey there, over the full width of the content column below the cards -->
+                        <TripJourneySection v-if="journeySection" :section="journeySection"
+                            :variant="journeySection.variant" :image="journeySection.image"
+                            :image-alt="journeySection.imageAlt" />
 
                         <div>
                             <HorizontalSlider :items="trip.images" :label="t('trip_show.gallery_label', { trip: trip.name })">

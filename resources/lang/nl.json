@@ -420,7 +420,7 @@
                 "journey_section": {
                     "label": "Sectie over de reis",
                     "none": "Geen",
-                    "help": "Deze sectie van de beschrijving krijgt op de reispagina een donkere kaart. De keuzes zijn de H2-koppen in de beschrijving, behalve de eerste: die staat altijd in de bovenste kaart."
+                    "help": "Deze sectie van de beschrijving staat op de reispagina over de volle breedte onder de andere secties, met de gekozen foto rechts: donker bij een reis met een nachttrein in het dagprogramma, zandkleurig bij een reis met de dagtrein. De keuzes zijn de H2-koppen in de beschrijving, behalve de eerste: die staat altijd in de bovenste kaart."
                 },
                 "section_images": {
                     "label": "Foto's bij de beschrijving",
@@ -1187,6 +1187,7 @@
             "expected_group": "Vertrekdata volgen"
         },
         "about_trip": "Waarom deze reis",
+        "journey_eyebrow": "De reis ernaartoe",
         "gallery_image_alt": "Foto {position} van {trip}",
         "gallery_label": "Foto's van {trip}",
         "itinerary_heading": "Dag tot dag",

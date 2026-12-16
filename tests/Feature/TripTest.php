@@ -515,9 +515,10 @@ class TripTest extends TestCase
                 ->where('trip.subtitle', 'Met de nachttrein naar Verona')
                 ->missing('trip.description')
                 ->where('descriptionSections', [
-                    ['key' => 'de-reis', 'title' => 'De reis', 'html' => '<p>Vooraf.</p><p>Een <strong>nachttrein</strong>.</p>', 'variant' => 'light', 'image_id' => null],
-                    ['key' => 'de-stad', 'title' => 'De stad', 'html' => '<p>Verona.</p>', 'variant' => 'light', 'image_id' => null],
+                    ['key' => 'de-reis', 'title' => 'De reis', 'html' => '<p>Vooraf.</p><p>Een <strong>nachttrein</strong>.</p>', 'image_id' => null],
+                    ['key' => 'de-stad', 'title' => 'De stad', 'html' => '<p>Verona.</p>', 'image_id' => null],
                 ])
+                ->where('journeySection', null)
         );
     }
 
@@ -1353,12 +1354,14 @@ class TripTest extends TestCase
         $response->assertSessionHasErrors('journey_section');
     }
 
-    public function test_trip_show_gives_the_journey_section_the_dark_variant(): void
+    public function test_trip_show_gives_the_journey_section_of_a_night_train_trip_the_night_train_variant(): void
     {
         $trip = Trip::factory()->create([
             'description' => self::JOURNEY_DESCRIPTION,
             'journey_section' => 'met-de-nachttrein-naar-verona',
         ]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::NightTrain, 'day_from' => 1]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::Stay, 'day_from' => 2]);
 
         $response = $this->get(route('trips.show', $trip));
 
@@ -1366,16 +1369,55 @@ class TripTest extends TestCase
         $response->assertInertia(
             fn (AssertableInertia $page) => $page
                 ->component('Trip/Show')
+                ->where('journeySection', [
+                    'key' => 'met-de-nachttrein-naar-verona',
+                    'title' => 'Met de nachttrein naar Verona',
+                    'html' => '<p>Een <a href="https://example.com">nachttrein</a>.</p>',
+                    'image_id' => null,
+                    'variant' => 'night_train',
+                ])
+                // Taken out of the cards, which keep their order
+                ->has('descriptionSections', 2)
                 ->where('descriptionSections.0.key', 'welkom-in-verona')
-                ->where('descriptionSections.0.variant', 'light')
-                ->where('descriptionSections.1.key', 'met-de-nachttrein-naar-verona')
-                ->where('descriptionSections.1.variant', 'dark')
-                ->where('descriptionSections.2.key', 'aankomst')
-                ->where('descriptionSections.2.variant', 'light')
+                ->where('descriptionSections.1.key', 'aankomst')
         );
     }
 
-    public function test_trip_show_keeps_all_sections_light_for_an_outdated_journey_section(): void
+    public function test_trip_show_gives_the_journey_section_of_a_day_train_trip_the_day_train_variant(): void
+    {
+        $trip = Trip::factory()->create([
+            'description' => self::JOURNEY_DESCRIPTION,
+            'journey_section' => 'met-de-nachttrein-naar-verona',
+        ]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::Train, 'day_from' => 1]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::Stay, 'day_from' => 2]);
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('journeySection.key', 'met-de-nachttrein-naar-verona')
+                ->where('journeySection.variant', 'day_train')
+                ->has('descriptionSections', 2)
+        );
+    }
+
+    public function test_trip_show_passes_no_journey_section_without_one_chosen(): void
+    {
+        $trip = Trip::factory()->create(['description' => self::JOURNEY_DESCRIPTION, 'journey_section' => null]);
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('journeySection', null)
+                ->has('descriptionSections', 3)
+        );
+    }
+
+    public function test_trip_show_passes_no_journey_section_for_an_outdated_key(): void
     {
         // The title of the journey section was changed after it was chosen
         $trip = Trip::factory()->create([
@@ -1389,14 +1431,12 @@ class TripTest extends TestCase
         $response->assertInertia(
             fn (AssertableInertia $page) => $page
                 ->component('Trip/Show')
+                ->where('journeySection', null)
                 ->has('descriptionSections', 3)
-                ->where('descriptionSections.0.variant', 'light')
-                ->where('descriptionSections.1.variant', 'light')
-                ->where('descriptionSections.2.variant', 'light')
         );
     }
 
-    public function test_trip_show_keeps_the_first_section_light_as_journey_section(): void
+    public function test_trip_show_keeps_the_first_section_as_intro_when_it_is_the_journey_section(): void
     {
         // The chosen section became the first one after the sections were reordered
         $trip = Trip::factory()->create([
@@ -1409,8 +1449,9 @@ class TripTest extends TestCase
         $response->assertOk();
         $response->assertInertia(
             fn (AssertableInertia $page) => $page
+                ->where('journeySection', null)
                 ->where('descriptionSections.0.key', 'welkom-in-verona')
-                ->where('descriptionSections.0.variant', 'light')
+                ->has('descriptionSections', 3)
         );
     }
 
@@ -1625,6 +1666,43 @@ class TripTest extends TestCase
             fn (AssertableInertia $page) => $page
                 ->where('descriptionSections.0.image_id', null)
                 ->where('descriptionSections.2.image_id', null)
+        );
+    }
+
+    public function test_trip_show_passes_the_photo_of_the_journey_section(): void
+    {
+        $trip = Trip::factory()->create([
+            'description' => self::JOURNEY_DESCRIPTION,
+            'journey_section' => 'met-de-nachttrein-naar-verona',
+        ]);
+        [$image] = $this->createGalleryImages($trip, 1);
+        $trip->update(['section_images' => ['met-de-nachttrein-naar-verona' => $image->id]]);
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('journeySection.key', 'met-de-nachttrein-naar-verona')
+                ->where('journeySection.image_id', $image->id)
+        );
+    }
+
+    public function test_trip_show_passes_no_photo_for_the_journey_section_with_an_image_outside_the_gallery(): void
+    {
+        $trip = Trip::factory()->create([
+            'description' => self::JOURNEY_DESCRIPTION,
+            'journey_section' => 'met-de-nachttrein-naar-verona',
+        ]);
+        [$otherImage] = $this->createGalleryImages(Trip::factory()->create(), 1);
+        $trip->update(['section_images' => ['met-de-nachttrein-naar-verona' => $otherImage->id]]);
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('journeySection.image_id', null)
         );
     }
 

@@ -211,9 +211,27 @@ class Trip extends Model
     #[Scope]
     protected function withTravelMode(Builder $query): void
     {
-        $query->withExists([
+        $query->withExists(self::nightTrainExists());
+    }
+
+    /**
+     * Add has_night_train to a trip that is already loaded, as the withTravelMode() scope does on a query.
+     */
+    public function loadTravelMode(): static
+    {
+        return $this->loadExists(self::nightTrainExists());
+    }
+
+    /**
+     * Whether the trip has a night train item in its itinerary, as has_night_train: what travel_mode is derived from.
+     *
+     * @return array<string, \Closure>
+     */
+    private static function nightTrainExists(): array
+    {
+        return [
             'itineraries as has_night_train' => fn (Builder $itineraries) => $itineraries->where('type', ItineraryType::NightTrain),
-        ]);
+        ];
     }
 
     protected function publishedAtFormatted(): Attribute
@@ -601,7 +619,8 @@ class Trip extends Model
 
     /**
      * Get how the trip travels, as shown on the trip cards: by night train when its itinerary has a night train item,
-     * otherwise by day train, with value 'night_train' or 'day_train'. Needs the withTravelMode() scope on the query.
+     * otherwise by day train, with value 'night_train' or 'day_train'. Needs the withTravelMode() scope on the query,
+     * or loadTravelMode() on a loaded trip.
      *
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<array{value: string, label: string}, never>
      */

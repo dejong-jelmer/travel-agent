@@ -420,7 +420,7 @@
                 "journey_section": {
                     "label": "Section about the journey",
                     "none": "None",
-                    "help": "This section of the description gets a dark card on the trip page. The choices are the H2 headings in the description, except the first: that one always sits in the top card."
+                    "help": "This section of the description spans the full width of the trip page below the other sections, with its chosen photo on the right: dark for a trip with a night train in its itinerary, sand-coloured for a day train trip. The choices are the H2 headings in the description, except the first: that one always sits in the top card."
                 },
                 "section_images": {
                     "label": "Photos with the description",
@@ -1190,6 +1190,7 @@
             "expected_group": "Departure dates to follow"
         },
         "about_trip": "About this trip",
+        "journey_eyebrow": "Getting there",
         "gallery_image_alt": "Photo {position} of {trip}",
         "gallery_label": "Photos of {trip}",
         "itinerary_heading": "Day by day",

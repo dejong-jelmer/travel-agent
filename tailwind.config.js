@@ -35,6 +35,8 @@ export default {
                     primary: "#2d5f6e",
                     accent: "#f59e0b",
                     secondary: "#f5f0e8",
+                    // Surface of the journey section on a day train trip
+                    sand: "#f7f2ea",
                     text: "#1e2d3d",
                     light: "#4d6f80",
                     subtle: "#afcb98",
