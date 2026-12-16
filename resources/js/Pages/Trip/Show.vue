@@ -305,9 +305,9 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                     <!-- Testimonials: right before the plan, as the last nudge before a request -->
                     <TripTestimonials :testimonials="testimonials" />
 
-                    <!-- Plan this trip: how a request goes and the request button -->
-                    <TripPlanSteps v-reveal :is-group-trip="isGroupTrip" @request="openRequest"
-                        @choose-departure="jumpToDepartures" />
+                    <!-- Plan this trip: how a request goes, the request button, the prices and the guarantee in one card -->
+                    <TripPlanSteps v-reveal :is-group-trip="isGroupTrip" :intro="trip.plan_intro"
+                        :question-message="tripMessage" @request="openRequest" @choose-departure="jumpToDepartures" />
 
                     <!-- Frequently asked questions: after the plan, as reference once the request has been pointed out -->
                     <TripFaq id="veelgestelde-vragen" :class="sectionTargetClass" :faqs="faqs" />

@@ -42,6 +42,7 @@ const form = useForm({
     featured: false,
     published_at: new Date(),
     highlights_title: "",
+    plan_intro: "",
     highlights: [],
     key_facts: [],
     items: [],

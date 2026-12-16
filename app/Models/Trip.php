@@ -67,6 +67,8 @@ class Trip extends Model
 
     public const MAX_HIGHLIGHTS_TITLE_LENGTH = 80;
 
+    public const MAX_PLAN_INTRO_LENGTH = 160;
+
     protected $perPage = 10;
 
     protected array $formattedDates = [
@@ -87,6 +89,7 @@ class Trip extends Model
         'featured',
         'published_at',
         'highlights_title',
+        'plan_intro',
         'highlights',
         'show_fit_points',
         'key_facts',
