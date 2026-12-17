@@ -1036,7 +1036,8 @@
         "sub_title": "Meer mens. Omdat we reizen.",
         "title": "Train journeys through Europe",
         "tagline": "For those to whom travel is more than a checklist.",
-        "cta": "View the trips"
+        "cta": "View the trips",
+        "affiliated": "Affiliated with STO Garant and the VvKR"
     },
     "footer": {
         "contact": "Contact",
@@ -1321,6 +1322,7 @@
         },
         "inquiry": {
             "title": "Plan this trip",
+            "vvkr_member": "Affiliated with the {link}, the Dutch association of small-scale travel organisations.",
             "price_label": "Price",
             "price_from": "€{price},- guide price p.p.",
             "expected": "Price on request",
@@ -1412,6 +1414,7 @@
             "consent_privacy_link": "privacy policy",
             "submit_button": "Request a proposal",
             "submit_processing": "Sending...",
+            "affiliated": "Affiliated with STO Garant and the VvKR",
             "success": "Thank you! Your request has been received. I will contact you as soon as possible.",
             "months": {
                 "1": "January",

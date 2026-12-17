@@ -180,26 +180,26 @@ body {
 }
 
 /* Hero heights. vh comes first as the fallback for browsers without svh; svh is measured with the browser bars shown,
-   so the hero does not jump when the iOS address bar collapses on scroll. Together with the Topbar above it, the home
-   hero fills the screen, with the scroll indicator pointing at what follows; the page hero (PageHero: trips, about)
-   keeps the content after it close to the fold. */
+   so the hero does not jump when the iOS address bar collapses on scroll. The home hero fills the screen, with the
+   scroll indicator pointing at what follows; the page hero (PageHero: trips, about) takes most of it, so the photo
+   sets the scene while the start of the content still shows below it. */
 @layer utilities {
     .h-hero-home {
-        height: calc(100vh - theme('topbar-height.DEFAULT'));
-        height: calc(100svh - theme('topbar-height.DEFAULT'));
+        height: 100vh;
+        height: 100svh;
         min-height: 520px;
     }
 
     .h-hero-page {
-        height: 58vh;
-        height: 58svh;
-        min-height: 380px;
+        height: 75vh;
+        height: 75svh;
+        min-height: 420px;
     }
 
     @screen laptop {
         .h-hero-page {
-            height: clamp(420px, 65vh, 720px);
-            height: clamp(420px, 65svh, 720px);
+            height: clamp(480px, 80vh, 880px);
+            height: clamp(480px, 80svh, 880px);
         }
     }
 }

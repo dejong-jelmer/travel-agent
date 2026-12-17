@@ -1036,7 +1036,8 @@
         "sub_title": "Meer mens. Omdat we reizen.",
         "title": "Treinreizen door Europa",
         "tagline": "Voor wie reizen meer is dan alleen afvinken.",
-        "cta": "Bekijk de treinreizen"
+        "cta": "Bekijk de treinreizen",
+        "affiliated": "Aangesloten bij STO Garant en de VvKR"
     },
     "footer": {
         "contact": "Contact",
@@ -1318,6 +1319,7 @@
         },
         "inquiry": {
             "title": "Plan deze reis",
+            "vvkr_member": "Aangesloten bij de {link}, de Vereniging van Kleinschalige Reisorganisaties.",
             "price_label": "Prijs",
             "price_from": "€{price},- richtprijs p.p.",
             "expected": "Prijs op aanvraag",
@@ -1409,6 +1411,7 @@
             "consent_privacy_link": "privacybeleid",
             "submit_button": "Vraag een voorstel aan",
             "submit_processing": "Bezig met versturen...",
+            "affiliated": "Aangesloten bij STO Garant en de VvKR",
             "success": "Bedankt! Je aanvraag is binnen. Ik neem zo snel mogelijk contact met je op.",
             "months": {
                 "1": "Januari",

@@ -5,7 +5,7 @@ import Button from "@/Components/Atoms/Button.vue";
 
 const mountCard = (props = {}) => mount(TripPlanSteps, {
     props,
-    global: { components: { Button }, stubs: { MessageMenu: { props: ["message"], template: '<button type="button" :data-message="message"><slot /></button>' } } },
+    global: { components: { Button }, mocks: { route: (name) => `/${name}` }, stubs: { DefaultLink: { props: ["href"], template: '<a :href="href"><slot /></a>' }, MessageMenu: { props: ["message"], template: '<button type="button" :data-message="message"><slot /></button>' } } },
 });
 
 describe("TripPlanSteps", () => {
@@ -86,5 +86,12 @@ describe("TripPlanSteps", () => {
         );
         expect(link.attributes("target")).toBe("_blank");
         expect(link.attributes("rel")).toContain("noopener");
+    });
+
+    it("names the VvKR membership below the guarantee and links to its page", () => {
+        const member = mountCard().find('[data-testid="vvkr-member"]');
+
+        expect(member.text()).toContain("Aangesloten bij de VvKR, de Vereniging van Kleinschalige Reisorganisaties.");
+        expect(member.find("a").attributes("href")).toBe("/vvkr");
     });
 });

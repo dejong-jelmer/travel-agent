@@ -102,4 +102,12 @@ describe("HomeHero", () => {
 
         expect(removeEventListener).toHaveBeenCalledWith('load', expect.any(Function));
     });
+
+    it("names the affiliations in words below the actions", () => {
+        const wrapper = mountHero();
+        const html = wrapper.html();
+
+        expect(wrapper.find('[data-testid="affiliated"]').text()).toBe("Aangesloten bij STO Garant en de VvKR");
+        expect(html.indexOf('href="#reizen"')).toBeLessThan(html.indexOf('data-testid="affiliated"'));
+    });
 });

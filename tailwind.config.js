@@ -52,10 +52,6 @@ export default {
                     info: "#0d6efd",
                 },
             },
-            // Height of the Topbar above the nav (py-2 + h-7 logos + border-b), the same on every screen
-            "topbar-height": {
-                DEFAULT: "45px",
-            },
             // Height of the sticky header while scrolled (Nav: h-16 + py-2 + border-b)
             "header-height": {
                 laptop: "81px",

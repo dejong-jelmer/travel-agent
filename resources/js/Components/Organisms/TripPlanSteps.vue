@@ -1,6 +1,7 @@
 <script setup>
-import { MessageCircle, ShieldCheck } from '@lucide/vue';
+import { MessageCircle } from '@lucide/vue';
 import MessageMenu from '@/Components/Molecules/MessageMenu.vue';
+import vvkrLogo from '@/../images/vvkr.webp';
 
 // The plan of the story in one card: on a dark band how a request goes and the request button, on a white band what
 // the price holds and the guarantee. Only the intro line differs per trip; the rest is the same for every trip.
@@ -92,7 +93,8 @@ const ctaClass = 'flex w-full tablet:w-auto justify-center items-center';
 
             <!-- Payment guarantee: the notice is prescribed by STO Garant, keep its wording as it is -->
             <div class="mt-6 flex items-start gap-3 rounded-2xl bg-brand-primary/5 px-6 py-5" data-testid="sto-notice">
-                <ShieldCheck class="mt-0.5 w-5 h-5 flex-shrink-0 text-brand-primary" aria-hidden="true" />
+                <!-- STO Garant's own mark, which visitors recognise sooner than a generic shield -->
+                <StoSmall class="w-9 h-9 flex-shrink-0" aria-hidden="true" />
                 <div class="flex-1 min-w-0">
                     <h3 class="mb-1 text-base font-semibold text-brand-text">
                         Betalingsgarantie via STO Garant
@@ -105,6 +107,17 @@ const ctaClass = 'flex w-full tablet:w-auto justify-center items-center';
                             href="https://www.sto-garant.nl/downloads">(www.sto-garant.nl/downloads)</a>
                     </p>
                 </div>
+            </div>
+
+            <!-- The trade association, next to the guarantee where a visitor weighs whether to request -->
+            <div class="mt-4 flex items-center gap-3 px-6" data-testid="vvkr-member">
+                <img :src="vvkrLogo" width="240" height="149" alt="" class="h-7 w-auto flex-shrink-0" loading="lazy"
+                    aria-hidden="true">
+                <i18n-t keypath="trip_show.inquiry.vvkr_member" tag="p" class="text-[15px] text-brand-text leading-relaxed">
+                    <template #link>
+                        <DefaultLink :href="route('vvkr')" class="text-[15px]">VvKR</DefaultLink>
+                    </template>
+                </i18n-t>
             </div>
         </div>
     </section>
