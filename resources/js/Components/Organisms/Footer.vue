@@ -21,12 +21,12 @@ const year = new Date().getFullYear();
     <footer class="bg-brand-primary">
         <ContactForm v-if="showContact" />
         <div class="max-w-screen-wide laptop:max-w-screen-desktop pb-6 mx-auto px-4 tablet:px-6 laptop:pt-24">
-            <div class="mt-10 pt-10 grid tablet:flex grid-cols-1 gap-12 tablet:grid-cols-2 laptop:grid-cols-3 tablet:justify-between"
+            <div class="mt-10 pt-10 grid grid-cols-1 gap-12 tablet:grid-cols-2 laptop:grid-cols-[auto_auto_auto] laptop:justify-between"
                 :class="showContact ? 'border-t border-brand-secondary/10' : ''">
                 <!-- Logo + Slogan -->
                 <div class="text-left">
                     <div class="flex justify-start">
-                        <LogoWhite class="w-[250px] h-[125px]" />
+                        <LogoWhite class="w-[200px] h-[100px]" />
                     </div>
                     <ul class="mt-5 space-y-4 text-sm">
                         <li>
@@ -108,8 +108,11 @@ const year = new Date().getFullYear();
                         <!-- Pulled left by the padding around the icons, so they line up with the icons above -->
                         <SocialLinks class="mt-6 -ml-2.5 text-white" />
                     </div>
-                    <div class="w-full justify-start">
-                        <p class="mt-8 text-lg font-medium text-white">{{ $t('footer.registered') }}</p>
+
+                </div>
+                <div class="">
+<div class="w-full justify-start">
+                        <p class="mt-8 laptop:mt-0 text-lg font-medium text-white">{{ $t('footer.registered') }}</p>
 
                         <div class="mt-6 p-2 rounded-md flex flex-wrap items-center gap-6 bg-white/90">
                             <a href="https://vvkr.nl/reisorganisatie/omdat-we-reizen/"
