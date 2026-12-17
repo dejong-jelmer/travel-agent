@@ -35,7 +35,6 @@ Object.entries(flash).forEach(([type, message]) => {
 
 <template>
     <div class="overflow-x-clip bg-brand-background">
-        <Topbar class="z-50" />
         <!-- With a hero the wrapper has no height, so the nav floats over the hero image instead of pushing it down -->
         <div class="z-50 sticky top-0 inset-x-0" :class="{ 'h-0': $slots.hero }">
             <Nav :over-hero="!!$slots.hero" />

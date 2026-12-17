@@ -6,7 +6,7 @@ import heroVideo from '@/../videos/home-hero.mp4';
 import heroImage from '@/../images/hero-poster.webp';
 import heroImagePortrait from '@/../images/hero-poster-portrait.webp';
 import screens from '@/screens.js';
-import { ArrowDown, MessageCircle } from '@lucide/vue';
+import { ArrowDown, Check, MessageCircle } from '@lucide/vue';
 import MessageMenu from '@/Components/Molecules/MessageMenu.vue';
 
 const { t } = useI18n();
@@ -116,6 +116,16 @@ onBeforeUnmount(() => window.removeEventListener('load', startVideo))
                         {{ t('socials.message_button') }}
                     </MessageMenu>
                 </div>
+
+                <!-- Quiet reassurance for a visitor who does not know the agency yet: words rather than logos, which
+                     would not read on the footage, and small enough to leave the buttons the one thing to do. -->
+                <p v-bind="reveal(300)"
+                    :class="[visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4', textShadow]"
+                    class="mt-5 flex items-center gap-2 text-xs tablet:text-sm text-brand-secondary/85 transition-all duration-[600ms] ease-out"
+                    data-testid="affiliated">
+                    <Check class="w-4 h-4 shrink-0 text-brand-accent" aria-hidden="true" />
+                    {{ t('hero.affiliated') }}
+                </p>
             </div>
         </div>
 

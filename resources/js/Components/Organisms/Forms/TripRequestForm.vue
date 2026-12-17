@@ -4,6 +4,7 @@ import { useForm } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
 import { useToast } from 'vue-toastification'
 import { LoaderCircle } from '@lucide/vue'
+import vvkrLogo from '@/../images/vvkr.webp'
 
 const props = defineProps({
     trip: {
@@ -299,6 +300,13 @@ function submit() {
                     {{ t('trip_request.form.submit_processing') }}
                 </span>
             </Button>
+        </div>
+
+        <!-- Reassurance at the moment of sending. Not links: they would lead away from a filled-in form. -->
+        <div class="!mt-4 flex items-center justify-center gap-3 text-xs text-brand-primary/70" data-testid="affiliated">
+            <StoSmall class="h-6 w-6 flex-shrink-0" aria-hidden="true" />
+            <img :src="vvkrLogo" width="240" height="149" alt="" class="h-6 w-auto flex-shrink-0" aria-hidden="true">
+            <span>{{ t('trip_request.form.affiliated') }}</span>
         </div>
     </form>
 </template>

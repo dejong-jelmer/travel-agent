@@ -21,8 +21,8 @@ const hero = {
 }
 
 // The square photo covers the hero, so it is as wide as the hero is wide or high, whichever is more: the hero is at
-// most 65vh and at least 420px high (h-hero-page)
-const HERO_SIZES = 'max(100vw, 65vh, 420px)'
+// most 80vh and at least 480px high (h-hero-page)
+const HERO_SIZES = 'max(100vw, 80vh, 480px)'
 
 const intro = tm('about.intro')
 const myStory = tm('about.my_story')
