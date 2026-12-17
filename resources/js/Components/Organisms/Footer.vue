@@ -110,8 +110,10 @@ const year = new Date().getFullYear();
                     </div>
 
                 </div>
-                <div class="">
-<div class="w-full justify-start">
+
+                <!-- Aangesloten bij -->
+                <div>
+                    <div class="w-full justify-start">
                         <p class="mt-8 laptop:mt-0 text-lg font-medium text-white">{{ $t('footer.registered') }}</p>
 
                         <div class="mt-6 p-2 rounded-md flex flex-wrap items-center gap-6 bg-white/90">
