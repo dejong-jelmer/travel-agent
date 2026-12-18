@@ -7,7 +7,7 @@ const block = {
     doesNotFit: ["Je wilt snel ter plaatse zijn"],
 };
 
-const mountBlock = (props = block) => mount(TripFitPoints, { props });
+const mountBlock = (props = block) => mount(TripFitPoints, { props, global: { directives: { reveal: {} } } });
 
 const cards = (wrapper) => wrapper.findAll(".flex-wrap > div");
 

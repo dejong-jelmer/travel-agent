@@ -4,7 +4,7 @@ import TripIncluded from "@/Components/Organisms/TripIncluded.vue";
 
 const lists = { includedItems: ["Treinreis"], excludedItems: ["Maaltijden"], optionalItems: ["Fietshuur"] };
 
-const mountIncluded = (props = lists) => mount(TripIncluded, { props });
+const mountIncluded = (props = lists) => mount(TripIncluded, { props, global: { directives: { reveal: {} } } });
 
 const headings = (wrapper) => wrapper.findAll("h3").map((heading) => heading.text());
 
