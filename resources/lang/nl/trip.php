@@ -117,7 +117,7 @@ return [
             'return_journey' => 'Terugreis',
             'local_transport' => 'Vervoer ter plaatse',
             'accommodation' => 'Logies',
-            'additional' => 'Overige',
+            'additional' => 'Goed om te weten',
         ],
     ],
 

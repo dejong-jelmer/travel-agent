@@ -49,10 +49,10 @@ describe("TripAboutSection", () => {
         const wrapper = mountSection({
             outward: { title: "Heenreis", html: "<p>Heen.</p>" },
             localTransport: { title: "Vervoer ter plaatse", html: "<p>Te voet.</p>" },
-            additional: { title: "Overige", html: "<p>VeronaCard.</p>" },
+            additional: { title: "Goed om te weten", html: "<p>VeronaCard.</p>" },
         });
 
-        expect(wrapper.findAll("h3").map((h3) => h3.text())).toEqual(["Heenreis", "Vervoer ter plaatse", "Overige"]);
+        expect(wrapper.findAll("h3").map((h3) => h3.text())).toEqual(["Heenreis", "Vervoer ter plaatse", "Goed om te weten"]);
         expect(wrapper.find("dl").exists()).toBe(false);
         expect(wrapper.find("table").exists()).toBe(false);
         expect(wrapper.find("ul").exists()).toBe(false);
