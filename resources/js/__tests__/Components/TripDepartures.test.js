@@ -19,6 +19,7 @@ const departure = (attributes = {}) => ({
 
 const mountList = (props) => mount(TripDepartures, {
     props,
+    global: { directives: { reveal: {} } },
 });
 
 describe("TripDepartures", () => {

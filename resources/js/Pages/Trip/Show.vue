@@ -285,7 +285,7 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                     <TripSectionNav />
 
                     <!-- The departures of a group trip: after the story, before the day-by-day itinerary -->
-                    <TripDepartures v-if="isGroupTrip" v-reveal :departures="departures" :fees="departureFees" :trip-name="trip.name"
+                    <TripDepartures v-if="isGroupTrip" :departures="departures" :fees="departureFees" :trip-name="trip.name"
                         @request="requestDeparture" />
 
                     <!-- Itinerary -->

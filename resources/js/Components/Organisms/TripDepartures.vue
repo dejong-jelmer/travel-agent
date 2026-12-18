@@ -111,9 +111,10 @@ const feeItems = computed(() => Object.entries(props.fees.items ?? {})
 
         <template v-else>
             <!-- The rows follow the width of the list, not of the screen: the card is narrow beside the sidebar on
-                 laptops. From 40rem a row lays out as tile | price and status | action, below that it stacks. -->
+                 laptops. From 40rem a row lays out as tile | price and status | action, below that it stacks. Each
+                 departure comes into view on its own. -->
             <ul class="mt-8 space-y-4 [container-type:inline-size]">
-                <li v-for="departure in departures" :key="departure.id" :data-testid="`departure-${departure.id}`"
+                <li v-for="departure in departures" :key="departure.id" v-reveal :data-testid="`departure-${departure.id}`"
                     class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-[20px] p-4 [@container(min-width:40rem)]:grid-cols-[auto_minmax(0,1fr)_auto] [@container(min-width:40rem)]:gap-x-7 [@container(min-width:40rem)]:gap-y-2 [@container(min-width:40rem)]:rounded-[22px] [@container(min-width:40rem)]:p-5"
                     :class="departure.availability === 'full' ? 'bg-white border-[1.5px] border-dashed border-brand-earth' : 'bg-brand-secondary'">
                     <h3 class="sr-only">{{ period(departure) }}</h3>
