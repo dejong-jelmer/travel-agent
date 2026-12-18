@@ -52,6 +52,16 @@ describe("TripJourneySection", () => {
         expect(column.parentElement.classList).toContain("[@container(min-width:44rem)]:grid");
     });
 
+    it("asks to open the photo in the lightbox when it is clicked, zooming from its button", async () => {
+        const wrapper = mountSection("day_train", { image, imageAlt: "Foto 1 van Verona" });
+
+        const button = wrapper.get("button");
+        expect(button.attributes("aria-haspopup")).toBe("dialog");
+        await button.trigger("click");
+
+        expect(wrapper.emitted("open-image")).toEqual([[button.element]]);
+    });
+
     it("keeps the text in a single column without a photo", () => {
         const wrapper = mountSection("day_train");
 

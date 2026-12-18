@@ -9,6 +9,9 @@ const props = defineProps({
     imageAlt: { type: String, default: '' },
 });
 
+// A click on the photo asks the page to open it in the lightbox, with the clicked element to zoom from
+defineEmits(['open-image']);
+
 const headingId = computed(() => `trip-story-${props.section.key}-heading`);
 
 // Rendered photo width per breakpoint (screens.js), following the layout around the story cards: the page padding
@@ -22,8 +25,13 @@ const imageSizes = '(min-width: 1350px) 292px, (min-width: 1100px) calc(33.3vw -
     <!-- A card in a grid: the photo on top, edge to edge, then the text. It moves up as it comes into view. -->
     <BaseCard v-reveal padding="none" :aria-labelledby="section.title ? headingId : undefined"
         class="overflow-hidden rounded-[20px] shadow-[0_6px_22px_rgba(30,45,61,0.07)]">
-        <ResponsiveImage v-if="image" :image="image" :sizes="imageSizes" :alt="imageAlt" loading="lazy"
-            class="w-full aspect-[16/10] object-cover" />
+        <!-- The card clips its corners, so the focus outline is drawn inside, following the rounded top -->
+        <button v-if="image" type="button" aria-haspopup="dialog"
+            class="block w-full rounded-t-[20px] cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-accent"
+            @click="$emit('open-image', $event.currentTarget)">
+            <ResponsiveImage :image="image" :sizes="imageSizes" :alt="imageAlt" loading="lazy"
+                class="w-full aspect-[16/10] object-cover" />
+        </button>
         <div class="p-6">
             <h2 v-if="section.title" :id="headingId" class="text-base font-semibold mb-3 text-brand-primary">
                 {{ section.title }}

@@ -139,6 +139,14 @@ const openLightbox = (index) => {
     lightboxRef.value?.open(index, thumbnails)
 }
 
+// The photo of a section is one of the gallery's: it opens the lightbox at its place there, zooming from the photo
+// that was clicked instead of its thumbnail in the slider
+const openSectionImage = (section, element) => {
+    const elements = [...thumbnails]
+    elements[section.imageIndex] = element
+    lightboxRef.value?.open(section.imageIndex, elements)
+}
+
 // Rendered slide width per breakpoint (screens.js), following the layout around the HorizontalSlider: the page
 // padding (px-4, tablet:px-6), from laptop on the content column next to the 340px sidebar (gap-12,
 // max-w-screen-desktop) and the default slide width of HorizontalSlider (84% on phones, from tablet on a third of
@@ -175,7 +183,8 @@ const traits = computed(() => [props.trip.format_display, props.trip.type_displa
 
 // The first section of the description opens the page as its intro
 const leadSection = computed(() => props.descriptionSections[0] ?? null)
-// Adds the gallery photo chosen for a section, with the same alt text as in the slider, or null without one
+// Adds the gallery photo chosen for a section, with its place in the gallery and the same alt text as in the slider,
+// or null without one
 const withImage = (section) => {
     const index = props.trip.images?.findIndex(image => image.id === section.image_id) ?? -1
     if (index === -1) {
@@ -185,6 +194,7 @@ const withImage = (section) => {
     return {
         ...section,
         image: props.trip.images[index],
+        imageIndex: index,
         imageAlt: t('trip_show.gallery_image_alt', { trip: props.trip.name, position: index + 1 }),
     }
 }
@@ -244,13 +254,15 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                              one below. Grid items stretch, so the cards in a row are equally high. -->
                         <div v-if="storySections.length" class="grid grid-cols-1 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3 gap-5">
                             <TripStorySection v-for="section in storySections" :key="section.key" :section="section"
-                                :image="section.image" :image-alt="section.imageAlt" />
+                                :image="section.image" :image-alt="section.imageAlt"
+                                @open-image="openSectionImage(section, $event)" />
                         </div>
 
                         <!-- The journey there, over the full width of the content column below the cards -->
                         <TripJourneySection v-if="journeySection" :section="journeySection"
                             :variant="journeySection.variant" :image="journeySection.image"
-                            :image-alt="journeySection.imageAlt" />
+                            :image-alt="journeySection.imageAlt"
+                            @open-image="openSectionImage(journeySection, $event)" />
 
                         <div>
                             <HorizontalSlider :items="trip.images" :label="t('trip_show.gallery_label', { trip: trip.name })">

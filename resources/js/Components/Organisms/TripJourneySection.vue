@@ -16,6 +16,9 @@ const props = defineProps({
     imageAlt: { type: String, default: '' },
 });
 
+// A click on the photo asks the page to open it in the lightbox, with the clicked element to zoom from
+defineEmits(['open-image']);
+
 const headingId = computed(() => `trip-journey-${props.section.key}-heading`);
 
 // Contrast of body, bold and links: on brand-text, secondary 12.4:1 and link 6.1:1; on brand-sand, brand-text 12.6:1 and
@@ -65,11 +68,14 @@ const imageSizes = '(min-width: 1140px) 288px, (min-width: 900px) calc(100vw - 4
                     :class="colors.body" v-html="section.html"></div>
             </div>
             <!-- Edge to edge: on top while narrow, side by side the whole right column. There the photo is taken out of
-                 the flow, so the text alone sets the height and the photo covers it from top to bottom. -->
-            <div v-if="image" class="relative order-first [@container(min-width:44rem)]:order-none">
+                 the flow, so the text alone sets the height and the photo covers it from top to bottom. The block clips
+                 its corners, so the focus outline is drawn inside, following the rounded corners of the photo. -->
+            <button v-if="image" type="button" aria-haspopup="dialog"
+                class="relative order-first [@container(min-width:44rem)]:order-none rounded-t-[22px] [@container(min-width:44rem)]:rounded-tl-none [@container(min-width:44rem)]:rounded-br-[22px] cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-accent"
+                @click="$emit('open-image', $event.currentTarget)">
                 <ResponsiveImage :image="image" :sizes="imageSizes" :alt="imageAlt" loading="lazy"
                     class="w-full aspect-[16/10] object-cover [@container(min-width:44rem)]:absolute [@container(min-width:44rem)]:inset-0 [@container(min-width:44rem)]:h-full [@container(min-width:44rem)]:aspect-auto" />
-            </div>
+            </button>
         </div>
     </section>
 </template>
