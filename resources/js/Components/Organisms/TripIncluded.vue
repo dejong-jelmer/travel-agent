@@ -20,15 +20,18 @@ const hasItems = computed(() => props.includedItems.length + props.excludedItems
         </p>
 
         <!-- Included and excluded side by side while the column holds two cards of 280px, stacked below; the row
-             stretches them to the same height. The optional items below, the width of the column. -->
+             stretches them to the same height. The optional items below, the width of the column. Each card comes
+             into view on its own, excluded a little after included. The v-ifs repeat TripItemList's own: without
+             items it renders no element, and v-reveal needs one. -->
         <div class="space-y-5">
             <div v-if="includedItems.length || excludedItems.length" class="flex flex-wrap gap-5">
-                <TripItemList variant="included" :heading="$t('trip_show.items.included')" :items="includedItems"
-                    class="flex-[1_1_280px]" />
-                <TripItemList variant="excluded" :heading="$t('trip_show.items.excluded')" :items="excludedItems"
-                    class="flex-[1_1_280px]" />
+                <TripItemList v-if="includedItems.length" v-reveal variant="included"
+                    :heading="$t('trip_show.items.included')" :items="includedItems" class="flex-[1_1_280px]" />
+                <TripItemList v-if="excludedItems.length" v-reveal="{ delay: 80 }" variant="excluded"
+                    :heading="$t('trip_show.items.excluded')" :items="excludedItems" class="flex-[1_1_280px]" />
             </div>
-            <TripItemList variant="optional" :heading="$t('trip_show.items.optional')" :items="optionalItems" />
+            <TripItemList v-if="optionalItems.length" v-reveal variant="optional"
+                :heading="$t('trip_show.items.optional')" :items="optionalItems" />
         </div>
     </section>
 </template>

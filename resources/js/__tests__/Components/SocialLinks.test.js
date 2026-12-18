@@ -194,7 +194,10 @@ describe("TripDepartures", () => {
         decision_date: null, ...attributes,
     });
 
-    const mountList = (departures) => mount(TripDepartures, { props: { tripName: "Verona", departures } });
+    const mountList = (departures) => mount(TripDepartures, {
+        props: { tripName: "Verona", departures },
+        global: { directives: { reveal: {} } },
+    });
 
     // The message of the question about the first departure, decoded from its WhatsApp link
     const messageOf = async (wrapper) => {

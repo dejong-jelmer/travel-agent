@@ -40,10 +40,12 @@ const label = (item) => isTravelDay(item)
         </p>
 
         <!-- One sequence below desktop. From desktop on a grid that fills column by column, with as many rows as
-             the left column has days; display: block ignores the rows below desktop. -->
+             the left column has days; display: block ignores the rows below desktop. Each day comes into view on
+             its own, a day of the right column a little after the day beside it. -->
         <ol class="list-none desktop:grid desktop:grid-cols-2 desktop:grid-flow-col desktop:gap-x-12 desktop:gap-y-0"
             :style="{ gridTemplateRows: `repeat(${rows}, auto)` }">
-            <li v-for="(item, index) in items" :key="item.id" class="flex items-start gap-5">
+            <li v-for="(item, index) in items" :key="item.id" v-reveal="{ delay: index >= rows ? 80 : 0 }"
+                class="flex items-start gap-5">
                 <!-- Rail: the marker with a dashed line below it down to the next day. The rail stretches to the
                      height of the day, which in the grid is the height of its row. -->
                 <div class="flex flex-col items-center self-stretch w-[34px] shrink-0">

@@ -25,9 +25,11 @@ const cards = computed(() => [
         </p>
 
         <!-- Side by side while the column holds two cards of 280px, stacked below; the row stretches them to the same
-             height. The discs hang outside the text, so a point that wraps lines up under its own first word. -->
+             height. The discs hang outside the text, so a point that wraps lines up under its own first word. Each card
+             comes into view on its own, the second a little after the first. -->
         <div class="flex flex-wrap gap-5">
-            <div v-for="card in cards" :key="card.key" class="flex-[1_1_280px] rounded-[22px] p-7" :class="card.background">
+            <div v-for="(card, cardIndex) in cards" :key="card.key" v-reveal="{ delay: cardIndex ? 80 : 0 }"
+                class="flex-[1_1_280px] rounded-[22px] p-7" :class="card.background">
                 <h3 class="mb-3 text-[20px] leading-tight text-brand-primary">{{ card.heading }}</h3>
                 <ul class="list-outside list-disc pl-5 marker:text-brand-accent">
                     <li v-for="(point, index) in card.points" :key="index" class="text-base leading-[1.95] text-brand-text">

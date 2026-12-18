@@ -285,7 +285,7 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
                     <TripSectionNav />
 
                     <!-- The departures of a group trip: after the story, before the day-by-day itinerary -->
-                    <TripDepartures v-if="isGroupTrip" v-reveal :departures="departures" :fees="departureFees" :trip-name="trip.name"
+                    <TripDepartures v-if="isGroupTrip" :departures="departures" :fees="departureFees" :trip-name="trip.name"
                         @request="requestDeparture" />
 
                     <!-- Itinerary -->
@@ -300,7 +300,7 @@ const tripMessage = computed(() => `${t('socials.trip_message', { trip: props.tr
 
                     <!-- Who arranges the trip, with a question about it: 26px below who it suits, closer than the 48px
                          between sections, so it reads as the answer to a doubt there -->
-                    <GuideByline class="!mt-[26px]" :question-message="tripMessage" />
+                    <GuideByline v-reveal class="!mt-[26px]" :question-message="tripMessage" />
 
                     <!-- What is and is not included -->
                     <TripIncluded id="wat-zit-erbij" :class="sectionTargetClass" :included-items="includedItems"

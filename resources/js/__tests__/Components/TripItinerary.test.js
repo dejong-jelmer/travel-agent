@@ -13,7 +13,7 @@ const days = (count) => Array.from({ length: count }, (_, index) => ({
     ...items[1], id: index + 1, day_from: index + 1, day_to: null, title: `Dag ${index + 1}`,
 }));
 
-const mountItinerary = (props = { items }) => mount(TripItinerary, { props });
+const mountItinerary = (props = { items }) => mount(TripItinerary, { props, global: { directives: { reveal: {} } } });
 
 const markers = (wrapper) => wrapper.findAll("li > div:first-child > span:first-child");
 const lines = (wrapper) => wrapper.findAll("li").map((day) => day.find("div:first-child > span:nth-child(2)"));
