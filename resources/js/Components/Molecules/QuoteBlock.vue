@@ -74,7 +74,7 @@ const actionClasses = 'inline-flex items-center gap-2 min-h-[44px] font-semibold
         <figure>
             <Quote class="w-8 h-8 text-brand-accent rotate-180" aria-hidden="true" />
             <blockquote class="mt-4">
-                <p class="font-poppins text-balance leading-snug text-brand-primary" :class="quoteClasses[size]">
+                <p class="text-balance leading-snug text-brand-primary" :class="quoteClasses[size]">
                     {{ quote }}
                 </p>
             </blockquote>
@@ -83,7 +83,7 @@ const actionClasses = 'inline-flex items-center gap-2 min-h-[44px] font-semibold
                 <ResponsiveImage v-if="photo" :image="photo" sizes="44px" alt="" loading="lazy"
                     class="w-11 h-11 flex-shrink-0 rounded-full object-cover" />
                 <div>
-                    <p v-if="name" class="font-poppins text-sm text-brand-light tracking-widest">{{ name }}</p>
+                    <p v-if="name" class="text-sm text-brand-light tracking-widest">{{ name }}</p>
                     <p v-if="details" class="mt-1 text-sm text-brand-light">{{ details }}</p>
                 </div>
             </figcaption>

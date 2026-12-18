@@ -53,6 +53,7 @@ class DatabaseSeeder extends Seeder
             ->withTransport()
             ->withPrices()
             ->withFaqs()
+            ->withFitPoints()
             ->create();
 
         Booking::factory(75)

@@ -5,13 +5,13 @@ return [
     'og_image_alt' => 'Zonsopkomst op perron onder een historische stationsoverkapping',
 
     // description of the organization in the TravelAgency schema; keep it in sync with public/*/site.webmanifest
-    'organization_description' => 'Treinreizen door Europa voor nieuwsgierige reizigers die meer zoeken dan een afvinklijstje. Karaktervolle reizen, volledig verzorgd.',
+    'organization_description' => 'Voor wie reizen meer is dan alleen afvinken. Karaktervolle reizen, volledig verzorgd.',
 
     'home' => [
         // shown after the brand name (see HomeController::home)
         'title' => 'Treinreizen door Europa voor ontdekkers',
         'og_title' => 'Meer mens. Omdat we reizen.',
-        'description' => 'Treinreizen door Europa voor nieuwsgierige reizigers die meer zoeken dan een afvinklijstje. Karaktervolle reizen, volledig verzorgd.',
+        'description' => 'Voor wie reizen meer is dan alleen afvinken. Karaktervolle reizen, volledig verzorgd.',
     ],
     'trips' => [
         'title' => 'Alle treinreizen door Europa',

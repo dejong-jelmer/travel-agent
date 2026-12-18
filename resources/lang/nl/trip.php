@@ -70,9 +70,6 @@ return [
         'other' => 'Bezienswaardigheid',
     ],
 
-    // Heading above the highlights of a trip without its own highlights_title
-    'highlights_heading_default' => 'Wat je er kunt ontdekken',
-
     // Items
     'item' => [
         'type' => [
@@ -116,10 +113,11 @@ return [
         'sections' => [
             'travel_period' => 'Reisperiode',
             'departure_dates' => 'Vertrekdata',
-            'outbound_return' => 'Heen- en terugreis',
-            'transport' => 'Vervoer tijdens de reis',
+            'outward_journey' => 'Heenreis',
+            'return_journey' => 'Terugreis',
+            'local_transport' => 'Vervoer ter plaatse',
             'accommodation' => 'Logies',
-            'additional' => 'Overige',
+            'additional' => 'Goed om te weten',
         ],
     ],
 

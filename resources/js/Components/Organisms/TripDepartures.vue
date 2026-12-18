@@ -111,9 +111,10 @@ const feeItems = computed(() => Object.entries(props.fees.items ?? {})
 
         <template v-else>
             <!-- The rows follow the width of the list, not of the screen: the card is narrow beside the sidebar on
-                 laptops. From 40rem a row lays out as tile | price and status | action, below that it stacks. -->
+                 laptops. From 40rem a row lays out as tile | price and status | action, below that it stacks. Each
+                 departure comes into view on its own. -->
             <ul class="mt-8 space-y-4 [container-type:inline-size]">
-                <li v-for="departure in departures" :key="departure.id" :data-testid="`departure-${departure.id}`"
+                <li v-for="departure in departures" :key="departure.id" v-reveal :data-testid="`departure-${departure.id}`"
                     class="grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-[20px] p-4 [@container(min-width:40rem)]:grid-cols-[auto_minmax(0,1fr)_auto] [@container(min-width:40rem)]:gap-x-7 [@container(min-width:40rem)]:gap-y-2 [@container(min-width:40rem)]:rounded-[22px] [@container(min-width:40rem)]:p-5"
                     :class="departure.availability === 'full' ? 'bg-white border-[1.5px] border-dashed border-brand-earth' : 'bg-brand-secondary'">
                     <h3 class="sr-only">{{ period(departure) }}</h3>
@@ -123,7 +124,7 @@ const feeItems = computed(() => Object.entries(props.fees.items ?? {})
                         class="col-start-1 row-start-1 self-center flex w-24 flex-col items-center justify-center rounded-2xl px-2 py-3 text-center [@container(min-width:40rem)]:row-span-2 [@container(min-width:40rem)]:w-32"
                         :class="departure.availability === 'full' ? 'bg-brand-secondary text-brand-light' : 'bg-brand-primary text-white'">
                         <span class="text-xs uppercase tracking-[0.08em]">{{ tiles[departure.id].weekdays }}</span>
-                        <span class="mt-1 whitespace-nowrap text-[28px] leading-none font-semibold [@container(min-width:40rem)]:text-[38px]">
+                        <span class="mt-1 whitespace-nowrap font-display text-[28px] leading-none font-semibold [@container(min-width:40rem)]:text-[38px]">
                             {{ tiles[departure.id].days }}
                         </span>
                         <span class="mt-1.5 text-[13px] leading-snug [@container(min-width:40rem)]:hidden">{{ tiles[departure.id].months.short }}</span>
@@ -132,7 +133,7 @@ const feeItems = computed(() => Object.entries(props.fees.items ?? {})
 
                     <p v-if="departure.price_per_person !== null"
                         class="col-start-2 row-start-1 self-center flex flex-col gap-0.5 [@container(min-width:40rem)]:self-end">
-                        <span class="text-[28px] leading-tight font-semibold"
+                        <span class="font-display text-[28px] leading-tight font-semibold"
                             :class="departure.availability === 'full' ? 'text-brand-light' : 'text-brand-text'">
                             {{ money(departure.price_per_person) }}
                         </span>

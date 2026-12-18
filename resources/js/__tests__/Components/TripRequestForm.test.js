@@ -134,6 +134,15 @@ describe("TripRequestForm for an individual trip", () => {
         expect(wrapper.find("#departure_station").exists()).toBe(true);
         expect(wrapper.find("#departure_id").exists()).toBe(false);
         expect(wrapper.findAll("#travelers_count option").map((option) => option.text())).toContain("Meer dan 6");
-        expect(wrapper.text()).toContain("Vraag voorstel aan");
+        expect(wrapper.text()).toContain("Vraag een voorstel aan");
+    });
+
+    it("names the affiliations below the send button, without leading away from the form", () => {
+        const wrapper = mountForm({ trip: { id: 2, slug: "verona", name: "Verona", format: "individual" } });
+        const affiliated = wrapper.find('[data-testid="affiliated"]');
+
+        expect(affiliated.text()).toBe("Aangesloten bij STO Garant en de VvKR");
+        expect(affiliated.find("a").exists()).toBe(false);
+        expect(wrapper.html().indexOf("Vraag een voorstel aan")).toBeLessThan(wrapper.html().indexOf("Aangesloten bij"));
     });
 });

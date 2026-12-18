@@ -38,17 +38,17 @@ const portrait = {
                     <div>
                         <Eyebrow class="mb-5">{{ t('about_trust.eyebrow') }}</Eyebrow>
                         <!-- Stays text-3xl on laptops: the column next to the photo is only about 220px wide there -->
-                        <h2 class="font-poppins text-3xl desktop:text-4xl text-brand-primary leading-tight mb-6">
+                        <h2 class="text-3xl desktop:text-4xl text-brand-primary leading-tight mb-6">
                             <span class="block">{{ t('about_trust.heading_first') }}</span>
                             <span class="block">{{ t('about_trust.heading_second') }}</span>
                         </h2>
-                        <p class="font-poppins text-brand-text text-base laptop:text-lg leading-relaxed mb-4">
+                        <p class="text-brand-text text-base laptop:text-lg leading-relaxed mb-4">
                             {{ t('about_trust.body_first') }}
                         </p>
-                        <p class="font-poppins text-brand-text text-base laptop:text-lg leading-relaxed mb-4">
+                        <p class="text-brand-text text-base laptop:text-lg leading-relaxed mb-4">
                             {{ t('about_trust.body_second') }}
                         </p>
-                        <p class="font-poppins text-base">
+                        <p class="text-base">
                             <span class="font-semibold text-brand-text">{{ t('about.founder.name') }}</span>
                             <span class="text-brand-light"> · {{ t('about_trust.founder_role') }}</span>
                         </p>

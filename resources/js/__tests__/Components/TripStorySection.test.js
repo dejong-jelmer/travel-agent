@@ -1,39 +1,35 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { mount } from "@vue/test-utils";
-
-vi.mock("@inertiajs/vue3", () => ({
-    usePage: () => ({ props: { socials: { whatsapp: "https://wa.me/31614995867" } } }),
-    Link: { props: ["href"], template: '<a :href="href"><slot /></a>' },
-}));
-
 import TripStorySection from "@/Components/Organisms/TripStorySection.vue";
 
+const section = { key: "de-stad", title: "De stad", html: "<p>Over de stad.</p>" };
+
+const image = { id: 7, public_url: "/storage/images/verona.jpg", width: 1600, height: 1000, sources: [], fallback_source: null };
+
 const mountSection = (props = {}) => mount(TripStorySection, {
-    props: { section: { key: "een-stad-in-lagen", title: "Een stad in lagen", html: "<p>Dat is Verona.</p>" }, ...props },
+    props: { section, ...props },
     global: {
-        stubs: { BaseCard: { template: "<section><slot /></section>" }, ResponsiveImage: true },
+        stubs: {
+            BaseCard: { template: "<section><slot /></section>" },
+            ResponsiveImage: { props: ["image", "alt", "sizes"], template: '<img :alt="alt">' },
+        },
         directives: { reveal: {} },
     },
 });
 
 describe("TripStorySection", () => {
-    it("signs a guide section below its text, with a question about the trip", async () => {
-        const wrapper = mountSection({ guide: true, questionMessage: "Ik heb een vraag over Verona: " });
-        const byline = wrapper.get('[data-testid="story-byline"]');
+    it("asks to open the photo in the lightbox when it is clicked, zooming from its button", async () => {
+        const wrapper = mountSection({ image, imageAlt: "Foto 1 van Verona" });
 
-        expect(wrapper.html().indexOf("Dat is Verona.")).toBeLessThan(wrapper.html().indexOf('data-testid="story-byline"'));
-        expect(byline.text()).toContain("Jelmer de Jong");
-        expect(byline.find("img").attributes("alt")).toBe("");
+        const button = wrapper.get("button");
+        expect(button.attributes("aria-haspopup")).toBe("dialog");
+        expect(button.get("img").attributes("alt")).toBe("Foto 1 van Verona");
+        await button.trigger("click");
 
-        const question = byline.get("button[aria-expanded]");
-        expect(question.text()).toBe("Stel een vraag");
-        await question.trigger("click");
-        expect(byline.get('[data-testid="message-whatsapp"]').attributes("href")).toBe(
-            "https://wa.me/31614995867?text=" + encodeURIComponent("Ik heb een vraag over Verona: "),
-        );
+        expect(wrapper.emitted("open-image")).toEqual([[button.element]]);
     });
 
-    it("shows no signature on other sections", () => {
-        expect(mountSection().find('[data-testid="story-byline"]').exists()).toBe(false);
+    it("shows no photo button without a photo", () => {
+        expect(mountSection().find("button").exists()).toBe(false);
     });
 });

@@ -16,7 +16,6 @@ class SocialLinksTest extends TestCase
             'socials.instagram' => 'https://www.instagram.com/example',
             'socials.linkedin' => 'https://www.linkedin.com/in/example',
             'socials.whatsapp' => 'https://wa.me/31600000000',
-            'socials.sms' => 'sms:+31600000000',
             'socials.signal' => 'https://signal.me/#eu/example',
         ]);
 
@@ -25,7 +24,6 @@ class SocialLinksTest extends TestCase
                 ->where('socials.instagram', 'https://www.instagram.com/example')
                 ->where('socials.linkedin', 'https://www.linkedin.com/in/example')
                 ->where('socials.whatsapp', 'https://wa.me/31600000000')
-                ->where('socials.sms', 'sms:+31600000000')
                 ->where('socials.signal', 'https://signal.me/#eu/example')
             );
     }
@@ -43,7 +41,6 @@ class SocialLinksTest extends TestCase
             'instagram' => 'https://www.instagram.com/example',
             'linkedin' => 'https://www.linkedin.com/in/example-123',
             'whatsapp' => 'https://wa.me/31600000000',
-            'sms' => 'sms:+31600000000',
             'signal' => 'https://signal.me/#eu/abc-DEF_123',
         ], $socials);
     }
@@ -61,7 +58,6 @@ class SocialLinksTest extends TestCase
             'instagram' => null,
             'linkedin' => null,
             'whatsapp' => null,
-            'sms' => null,
             'signal' => null,
         ], $socials);
     }

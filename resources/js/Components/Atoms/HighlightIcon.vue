@@ -10,7 +10,8 @@ import HistoricTownIcon from '@/Icons/HistoricTownIcon.vue';
 import HistoricCityIcon from '@/Icons/HistoricCityIcon.vue';
 
 const props = defineProps({
-    // Icon name from HighlightCategory::icon(); a missing or unknown name renders nothing
+    // Icon name from HighlightCategory::icon(); a missing or unknown name renders the neutral map pin of the category
+    // Other, so a highlight always has an icon and a category without one here does not break the page
     icon: {
         type: String,
         required: false,
@@ -41,9 +42,9 @@ const icons = {
     HistoricCity: markRaw(HistoricCityIcon),
 };
 
-const currentIcon = computed(() => icons[props.icon] ?? null);
+const currentIcon = computed(() => icons[props.icon] ?? icons.MapPin);
 </script>
 
 <template>
-    <component v-if="currentIcon" :is="currentIcon" aria-hidden="true" />
+    <component :is="currentIcon" aria-hidden="true" />
 </template>

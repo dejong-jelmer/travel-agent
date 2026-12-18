@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\ImageRelation;
 use App\Enums\Transport;
+use App\Enums\Trip\FitKind;
 use App\Enums\Trip\HeroFocus;
 use App\Enums\Trip\HighlightCategory;
 use App\Enums\Trip\ItemType;
 use App\Enums\Trip\KeyFactIcon;
 use App\Enums\Trip\PracticalInfo;
 use App\Enums\Trip\PriceLabel;
+use App\Enums\Trip\TimetableDirection;
 use App\Enums\Trip\TripFormat;
 use App\Enums\Trip\TripType;
 use App\Http\Controllers\Controller;
@@ -19,6 +21,7 @@ use App\Http\Requests\DataTableRequest;
 use App\Http\Requests\TripDescriptionSectionsRequest;
 use App\Http\Requests\UpdateTripRequest;
 use App\Models\Destination;
+use App\Models\SleepingOption;
 use App\Models\Trip;
 use App\Services\DataTableService;
 use App\Services\SlugService;
@@ -71,11 +74,11 @@ class TripController extends Controller
             'priceLabelOptions' => PriceLabel::options(),
             'keyFactIconOptions' => KeyFactIcon::options(),
             'highlightCategoryOptions' => HighlightCategory::options(),
-            'highlightsHeadingDefault' => Trip::defaultHighlightsHeading(),
             'heroFocusOptions' => HeroFocus::options(),
             'tripTypeOptions' => TripType::options(),
             'tripFormatOptions' => TripFormat::options(),
             'practicalSections' => PracticalInfo::labels(),
+            ...$this->aboutOptions(),
             'title' => $this->pageTitle('trip.title_create'),
         ]);
     }
@@ -113,6 +116,10 @@ class TripController extends Controller
 
             $this->syncFaqs($trip, $request->validated('faqs', []));
 
+            $this->syncFitPoints($trip, $request->validated('fit_points', []));
+
+            $this->syncAbout($trip, $request->validated());
+
             // Sync trip prices
             $this->syncPrices($trip, $request->input('prices', []));
         });
@@ -126,7 +133,7 @@ class TripController extends Controller
     public function show(Trip $trip): Response
     {
         return Inertia::render('Admin/Trip/Show', [
-            'trip' => $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'items', 'prices'])->append('highlights_heading'),
+            'trip' => $trip->load(['heroImage', 'images', 'destinations', 'itineraries', 'items', 'prices']),
             'tripItems' => $this->tripItemService::aggregate($trip),
             'priceLabelOptions' => PriceLabel::options(),
             'practicalSections' => PracticalInfo::labels(),
@@ -140,20 +147,20 @@ class TripController extends Controller
     public function edit(Trip $trip): Response
     {
         return Inertia::render('Admin/Trip/Edit', [
-            'trip' => $trip->load(['heroImage', 'images', 'destinations', 'items', 'faqs', 'prices']),
+            'trip' => $trip->load(['heroImage', 'images', 'destinations', 'items', 'faqs', 'fitPoints', 'prices', 'tips', 'timetableRows', 'sleepingOptions:id']),
             'destinations' => Destination::all(),
             'typeOptions' => ItemType::options(),
             'transportOptions' => Transport::options(),
             'priceLabelOptions' => PriceLabel::options(),
             'keyFactIconOptions' => KeyFactIcon::options(),
             'highlightCategoryOptions' => HighlightCategory::options(),
-            'highlightsHeadingDefault' => Trip::defaultHighlightsHeading(),
             'heroFocusOptions' => HeroFocus::options(),
             'tripTypeOptions' => TripType::options(),
             'tripFormatOptions' => TripFormat::options(),
             'formatLocked' => $trip->hasLockedFormat(),
             'journeySectionOptions' => $this->journeySectionOptions($trip->description),
             'practicalSections' => PracticalInfo::labels(),
+            ...$this->aboutOptions(),
             'title' => $this->pageTitle('trip.title_edit'),
         ]);
     }
@@ -202,6 +209,10 @@ class TripController extends Controller
 
             $this->syncFaqs($trip, $request->validated('faqs', []));
 
+            $this->syncFitPoints($trip, $request->validated('fit_points', []));
+
+            $this->syncAbout($trip, $request->validated());
+
             // Sync trip prices
             $this->syncPrices($trip, $request->input('prices', []));
         });
@@ -211,7 +222,7 @@ class TripController extends Controller
     }
 
     /**
-     * Get the sections that can become the journey or the guide section for the description being edited.
+     * Get the sections that can become the journey section for the description being edited.
      */
     public function descriptionSections(TripDescriptionSectionsRequest $request): JsonResponse
     {
@@ -262,6 +273,88 @@ class TripController extends Controller
                 $trip->faqs()->create($attributes);
             }
         }
+    }
+
+    /**
+     * Replace the points of the "past deze reis bij je" block with the submitted lists: per kind, the rows in the
+     * submitted order. A point holds nothing but its text, so the points are recreated rather than updated.
+     *
+     * @param  array<string, array<int, array{text: string}>>  $points
+     */
+    private function syncFitPoints(Trip $trip, array $points): void
+    {
+        $trip->fitPoints()->delete();
+
+        foreach (FitKind::cases() as $kind) {
+            $rows = $points[$kind->value] ?? [];
+
+            // Each row is keyed by its position in the form: sorted on those keys, the rows are in the submitted order
+            ksort($rows);
+
+            foreach (array_values($rows) as $index => $row) {
+                $trip->fitPoints()->create([
+                    'kind' => $kind,
+                    'text' => $row['text'],
+                    'order' => $index + 1,
+                ]);
+            }
+        }
+    }
+
+    /**
+     * Replace the tips and the timetable of the "over deze reis" section with the submitted lists, each in the
+     * submitted order, and link the trip to the submitted sleeping options in their order. Tips and rows hold nothing
+     * but their texts, so they are recreated rather than updated.
+     *
+     * @param  array<string, mixed>  $validated
+     */
+    private function syncAbout(Trip $trip, array $validated): void
+    {
+        $trip->tips()->delete();
+        $tips = $validated['tips'] ?? [];
+        // Each row is keyed by its position in the form: sorted on those keys, the rows are in the submitted order
+        ksort($tips);
+        foreach (array_values($tips) as $index => $tip) {
+            $trip->tips()->create(['title' => $tip['title'], 'text' => $tip['text'], 'order' => $index + 1]);
+        }
+
+        $trip->timetableRows()->delete();
+        foreach (TimetableDirection::cases() as $direction) {
+            $rows = $validated['timetable'][$direction->value] ?? [];
+            ksort($rows);
+            foreach (array_values($rows) as $index => $row) {
+                $trip->timetableRows()->create([
+                    'direction' => $direction,
+                    'station' => $row['station'],
+                    'time' => $row['time'],
+                    'order' => $index + 1,
+                ]);
+            }
+        }
+
+        $trip->sleepingOptions()->sync(collect($validated['sleeping_options'] ?? [])
+            ->values()
+            ->mapWithKeys(fn (int|string $id, int $index) => [(int) $id => ['order' => $index + 1]])
+            ->all());
+    }
+
+    /**
+     * What the create and edit forms need for the "over deze reis" section: the shared sleeping options to choose from
+     * and the defaults of config/trip-about.php.
+     *
+     * @return array{sleepingOptionOptions: list<array{id: int, name: string}>, aboutDefaults: array{title: string, timetable_disclaimer: string}}
+     */
+    private function aboutOptions(): array
+    {
+        return [
+            'sleepingOptionOptions' => SleepingOption::orderBy('label')->get(['id', 'label'])
+                ->map(fn (SleepingOption $option) => ['id' => $option->id, 'name' => $option->label])
+                ->all(),
+            'aboutDefaults' => [
+                'title' => config('trip-about.title'),
+                'timetable_disclaimer' => config('trip-about.timetable_disclaimer'),
+            ],
+        ];
     }
 
     /**

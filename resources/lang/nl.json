@@ -95,11 +95,10 @@
         "travel_day": "Reisdag",
         "accommodation": "Overnachting",
         "accommodation_text": "Je verblijft in",
-        "transport": "Vervoer",
-        "expand_all": "Alles uitklappen",
-        "collapse_all": "Alles inklappen"
+        "transport": "Vervoer"
     },
     "trip_highlights": {
+        "heading_default": "Wat je er kunt ontdekken",
         "show_more": "Toon nog {count}",
         "show_less": "Toon minder"
     },
@@ -234,9 +233,10 @@
             "tabs": {
                 "basic": "Reis Details",
                 "media": "Media",
+                "fit_points": "Past deze reis bij je",
                 "items": "Inclusief/exclusief",
                 "faqs": "Veelgestelde vragen",
-                "practical": "Praktische info",
+                "practical": "Over deze reis",
                 "meta": "Meta"
             },
             "character_counter": {
@@ -302,6 +302,21 @@
                     "label": "Prijs per persoon",
                     "placeholder": "bijv. 1499"
                 },
+                "show_fit_points": {
+                    "label": "Toon het blok op de reispagina",
+                    "help": "Met het blok aan is minstens één punt nodig dat bij de reiziger past."
+                },
+                "fit_points": {
+                    "label": "Past deze reis bij je",
+                    "help": "Twee korte lijsten op de reispagina: voor wie deze reis past, en voor wie minder. Kort genoeg om te scannen: maximaal {length} tekens per punt en {max} punten per lijst. Sleep een punt aan de greep om het te verplaatsen.",
+                    "fits": "Past bij je",
+                    "does_not_fit": "Past minder bij je",
+                    "count": "{count} van {max}",
+                    "item": "{heading}, punt {n}",
+                    "drag": "Sleep om de volgorde te wijzigen",
+                    "empty": "Nog geen punten",
+                    "add": "Punt toevoegen"
+                },
                 "faqs": {
                     "label": "Veelgestelde vragen",
                     "help": "Deze vragen staan onderaan de reispagina, in deze volgorde. Sleep een vraag aan de greep om hem te verplaatsen. Een vraag mag maximaal {question} tekens bevatten, een antwoord maximaal {answer}.",
@@ -363,6 +378,10 @@
                     "confirm": "Toevoegen",
                     "cancel": "Annuleren"
                 },
+                "plan_intro": {
+                    "label": "Introzin bij \"Plan deze reis\"",
+                    "help": "Laat leeg voor de standaardzin: {intro}"
+                },
                 "highlights_title": {
                     "label": "Kop boven highlights",
                     "help": "Laat leeg voor de standaardkop: {heading}"
@@ -381,13 +400,10 @@
                         "label": "Categorie",
                         "none": "Geen"
                     },
-                    "label_field": {
-                        "label": "Eigen label (optioneel)"
-                    },
-                    "help": "Voer unieke ervaringen en attracties van deze reis in. Met een categorie krijgt een hoogtepunt een icoon en een label boven de titel; een eigen label (maximaal {label} tekens) vervangt het standaardlabel."
+                    "help": "Voer unieke ervaringen en attracties van deze reis in. De categorie bepaalt het icoon van een hoogtepunt; zonder categorie krijgt het een neutraal icoon."
                 },
                 "key_facts": {
-                    "label": "Je reis in het kort",
+                    "label": "Je reis in één oogopslag",
                     "icon": {
                         "label": "Icoon"
                     },
@@ -404,11 +420,7 @@
                 "journey_section": {
                     "label": "Sectie over de reis",
                     "none": "Geen",
-                    "help": "Deze sectie van de beschrijving krijgt op de reispagina een donkere kaart. De keuzes zijn de H2-koppen in de beschrijving, behalve de eerste: die staat altijd in de bovenste kaart."
-                },
-                "guide_section": {
-                    "label": "Sectie in de ik-vorm",
-                    "help": "Deze sectie van de beschrijving eindigt op de reispagina met je foto en naam, zodat de lezer weet wie er vertelt, en een knop om een vraag te stellen. De keuzes zijn dezelfde als bij de sectie over de reis."
+                    "help": "Deze sectie van de beschrijving staat op de reispagina over de volle breedte onder de andere secties, met de gekozen foto rechts: donker bij een reis met een nachttrein in het dagprogramma, zandkleurig bij een reis met de dagtrein. De keuzes zijn de H2-koppen in de beschrijving, behalve de eerste: die staat altijd in de bovenste kaart."
                 },
                 "section_images": {
                     "label": "Foto's bij de beschrijving",
@@ -466,6 +478,52 @@
                 "subtitle": {
                     "label": "Ondertitel",
                     "placeholder": "Schrijf een korte ondertitel…"
+                },
+                "about": {
+                    "label": "Over deze reis",
+                    "help": "Het praktische verhaal van de reis, van reisperiode tot vervoer ter plaatse. Een blok zonder inhoud staat niet op de pagina, en zonder inhoud verdwijnt de hele sectie."
+                },
+                "about_title": {
+                    "label": "Kop van de sectie",
+                    "help": "Standaard: {title}. Laat je hem leeg, dan heeft de sectie geen kop."
+                },
+                "tips": {
+                    "label": "Tips",
+                    "count": "{count} van {max}",
+                    "drag": "Sleep om de volgorde te wijzigen",
+                    "item": "Tip {n}",
+                    "title": "Titel",
+                    "text": "Tekst",
+                    "empty": "Nog geen tips.",
+                    "add": "Tip toevoegen"
+                },
+                "timetable": {
+                    "outbound": "Heenreis: vertrektijden",
+                    "return": "Terugreis: aankomsttijden",
+                    "count": "{count} van {max}",
+                    "drag": "Sleep om de volgorde te wijzigen",
+                    "station": "{heading}, station {n}",
+                    "station_placeholder": "Nederlands station",
+                    "time": "{heading}, tijd {n}",
+                    "empty": "Nog geen tijden.",
+                    "add": "Station toevoegen"
+                },
+                "timetable_disclaimer": {
+                    "label": "Disclaimer onder de dienstregeling",
+                    "help": "Leeg laten voor de standaardtekst."
+                },
+                "sleeping_options": {
+                    "label": "Slaapopties in de nachttrein",
+                    "manage": "Slaapopties beheren",
+                    "drag": "Sleep om de volgorde te wijzigen",
+                    "empty": "Deze reis biedt geen slaapopties: de vergelijking staat niet op de pagina.",
+                    "add": "Slaapoptie toevoegen",
+                    "choose": "Kies een slaapoptie",
+                    "none_exist": "Er zijn nog geen slaapopties. Maak ze aan onder Slaapopties."
+                },
+                "route_exceptions": {
+                    "label": "Uitzonderingen op deze route",
+                    "help": "Wat op deze route anders is dan in de notities van de slaapopties. Staat onder de vergelijking, dus alleen als de reis slaapopties biedt."
                 }
             },
             "submit": {
@@ -685,6 +743,10 @@
                 "travel_info": {
                     "title": "Reisinformatie",
                     "subtitle": "Voeg nuttige reisinformatie toe per sectie"
+                },
+                "practical": {
+                    "title": "Praktisch op de trippagina",
+                    "subtitle": "Korte feiten onder \"Praktisch in\" op de pagina van elke reis naar deze bestemming"
                 }
             },
             "fields": {
@@ -704,6 +766,18 @@
                 },
                 "travel_info": {
                     "placeholder": "Voer informatie in voor {section}"
+                },
+                "practical_facts": {
+                    "label": "Praktische feiten",
+                    "help": "Hooguit vier, elk in hooguit twee regels. Zonder feiten laat de trippagina het blok weg; een regio zonder eigen feiten krijgt die van het land.",
+                    "count": "{count} van {max}",
+                    "drag": "Sleep om de volgorde te wijzigen",
+                    "item": "Feit {n}",
+                    "label_field": "Label",
+                    "label_placeholder": "Bijv. Taal en tijd, Betalen, Stopcontact",
+                    "value": "Tekst",
+                    "empty": "Nog geen feiten.",
+                    "add": "Feit toevoegen"
                 }
             },
             "submit": {
@@ -827,6 +901,20 @@
                 "create": "Ervaring aanmaken",
                 "update": "Ervaring bijwerken"
             }
+        },
+        "sleeping_option": {
+            "new_heading": "Nieuwe slaapoptie",
+            "edit_heading": "Slaapoptie bewerken",
+            "subheading": "De teksten van een slaapoptie gelden voor elke nachttreinreis die haar aanbiedt.",
+            "fields": {
+                "label": "Naam",
+                "note": "Notitie",
+                "note_help": "Een praktische regel onder de vergelijking, op elke reis die deze optie aanbiedt."
+            },
+            "submit": {
+                "create": "Slaapoptie aanmaken",
+                "update": "Slaapoptie opslaan"
+            }
         }
     },
     "booking_steps": {
@@ -945,10 +1033,11 @@
         }
     },
     "hero": {
-        "title": "Meer mens.",
-        "sub_title": "Omdat we reizen.",
-        "tagline": "Treinreizen door Europa voor nieuwsgierige reizigers die meer zoeken dan een afvinklijstje.",
-        "cta": "Bekijk de treinreizen"
+        "sub_title": "Meer mens. Omdat we reizen.",
+        "title": "Treinreizen door Europa",
+        "tagline": "Voor wie reizen meer is dan alleen afvinken.",
+        "cta": "Bekijk de treinreizen",
+        "affiliated": "Aangesloten bij STO Garant en de VvKR"
     },
     "footer": {
         "contact": "Contact",
@@ -1045,7 +1134,8 @@
             "home": "Home",
             "settings": "Instellingen",
             "logout": "Uitloggen",
-            "departures": "Vertrekken"
+            "departures": "Vertrekken",
+            "sleeping_options": "Slaapopties"
         }
     },
     "about": {
@@ -1103,7 +1193,7 @@
         "all_trips_link": "Ontdek alle treinreizen",
         "contact_cta": {
             "eyebrow": "Contact",
-            "heading": "Heb je een vraag?",
+            "heading": "Stel een vraag",
             "body": "Ik vertel je graag meer over de routes, de planning of gewoon wat je te wachten staat.",
             "button": "Neem contact op"
         },
@@ -1126,7 +1216,7 @@
         "steps": {
             "choose": {
                 "title": "Kies je reis",
-                "text": "Welke reis past bij jou?.\nOf eerst nog een vraag?\nDat mag ook."
+                "text": "Welke reis past bij jou?\nOf eerst nog een vraag?\nDat mag ook."
             },
             "request": {
                 "title": "Stuur je aanvraag",
@@ -1142,7 +1232,7 @@
         "eyebrow": "Je gids",
         "heading_first": "Een bestemming is zo gevonden.",
         "heading_second": "Iets bijzonders niet.",
-        "body_first": "Lijstjes wijzen allemaal naar dezelfde plekken. Maar je zou niet thuis hoeven te komen met alleen een rij vinkjes. Met Omdat We Reizen hoeft dat ook niet meer. Ik zoek het verhaal achter die plekken, en wat ze met elkaar verbindt.",
+        "body_first": " Lijstjes wijzen allemaal naar dezelfde plekken. Ik zoek het verhaal erachter, en wat ze met elkaar verbindt.",
         "body_second": "Met ruim tien jaar ervaring als geschiedenisdocent neem ik je mee naar plekken die je niet meer loslaten. Jij staat er straks zelf en ziet waarom ze ertoe doen. Het uitzoeken en regelen laat je aan mij over.",
         "founder_role": "de persoon achter Omdat We Reizen",
         "portrait_alt": "Jelmer de Jong, de maker van Omdat We Reizen",
@@ -1157,7 +1247,7 @@
             },
             "protected": {
                 "title": "Je reissom beschermd",
-                "line": "Net als bij elke pakketreis is je geld wettelijk beschermd. Bij mij via STO-Garant."
+                "line": "Je geld is wettelijk beschermd. Bij mij via STO-Garant."
             },
             "contact": {
                 "title": "Eén aanspreekpunt",
@@ -1174,18 +1264,15 @@
             "expected": "Verwacht",
             "expected_group": "Vertrekdata volgen"
         },
-        "about_trip": "Waarom {trip}",
+        "about_trip": "Waarom deze reis",
+        "journey_eyebrow": "De reis ernaartoe",
         "gallery_image_alt": "Foto {position} van {trip}",
         "gallery_label": "Foto's van {trip}",
-        "itinerary_heading": "Deze reis van dag tot dag",
-        "card_tabs": {
-            "about": "Over deze reis",
-            "practical": "Praktische informatie"
+        "itinerary_heading": "Dag tot dag",
+        "sidebar_sections": {
+            "more_info": "Je reis in één oogopslag"
         },
-        "country_heading": "Over het land",
         "tab_content": {
-            "inclusive_placeholder": "Inbegrepen en niet inbegrepen informatie komt hier.",
-            "practical_placeholder": "Praktische informatie over de reis komt hier.",
             "extra_placeholder": "Extra informatie over deze reis komt hier."
         },
         "sidebar": {
@@ -1204,21 +1291,49 @@
             "carefree_travel": "Zorgeloos op reis"
         },
         "testimonials_label": "Ervaringen",
-        "key_facts_heading": "Je reis in het kort",
+        "testimonials_eyebrow": "Uit het reisverslag",
+        "key_facts_heading": "Je reis in één oogopslag",
         "trip_items_heading": "Wat zit erbij",
+        "fit": {
+            "eyebrow": "Past deze reis bij je?",
+            "fits": "Wel, als je",
+            "does_not_fit": "Minder, als je"
+        },
+        "practical": {
+            "eyebrow": "Praktisch in {name}",
+            "more": "Lees meer over reizen in {name}"
+        },
+        "items": {
+            "included": "Inbegrepen",
+            "excluded": "Niet inbegrepen",
+            "optional": "Optioneel bij te boeken"
+        },
         "faq_heading": "Veelgestelde vragen",
+        "section_nav": {
+            "label": "Op deze pagina",
+            "about": "Over deze reis",
+            "itinerary": "Dag tot dag",
+            "highlights": "Ontdekken",
+            "for_whom": "Voor wie",
+            "included": "Wat zit erbij",
+            "faq": "Veelgestelde vragen"
+        },
         "inquiry": {
             "title": "Plan deze reis",
-            "price_from": "Richtprijs €{price},- p.p.",
+            "vvkr_member": "Aangesloten bij de {link}, de Vereniging van Kleinschalige Reisorganisaties.",
+            "price_label": "Prijs",
+            "price_from": "€{price},- richtprijs p.p.",
             "expected": "Prijs op aanvraag",
-            "duration_label": "{duration} dagen",
-            "explanation": "Ik kijk graag met je naar de beste periode en je voorkeuren.",
-            "cta_make_request": "Vraag voorstel aan",
+            "duration_heading": "Duur",
+            "duration_label": "{duration} reisdagen",
+            "cta_make_request": "Vraag een voorstel aan",
             "cta_choose_departure": "Kies een vertrekdatum",
             "cta_send_message": "Stel een vraag",
+            "cta_ask_first": "Stel eerst een vraag",
+            "intro": "Zin in deze reis? Ik stem hem af op jouw data en wensen.",
+            "intro_group": "Zin in deze reis? Kies een vertrek en ik regel de rest.",
             "preferred_period_label": "Voorkeursperiode (optioneel)",
             "preferred_period_placeholder": "Bijv. september 2026",
-            "explanation_group": "Kies een vertrekdatum en doe een aanvraag. Ik neem daarna contact met je op.",
             "expected_group": "Vertrekdata volgen",
             "prices_group_1": "De prijs geldt per persoon en hoort bij het vertrek. Per boeking komen er boekingskosten en de bijdragen aan het garantie- en calamiteitenfonds bij.",
             "prices_group_2": "Wil je een kamer voor jezelf, dan geldt de toeslag voor een eenpersoonskamer."
@@ -1246,6 +1361,23 @@
             "full_interest": "Wil je horen als er een plek vrijkomt?",
             "cta": "Vraag aan",
             "fees": "Prijzen zijn per persoon. Per boeking komt daar {amount} bij: {items}."
+        },
+        "about": {
+            "sleeping": {
+                "heading": "Slapen in de nachttrein",
+                "caption": "De slaapopties naast elkaar",
+                "rows": {
+                    "space": "Ruimte",
+                    "lockable": "Afsluitbaar",
+                    "washing": "Wassen",
+                    "bed": "Bed",
+                    "breakfast": "Ontbijt"
+                }
+            },
+            "timetable": {
+                "outbound": "Heenreis, vertrek",
+                "return": "Terugreis, aankomst"
+            }
         }
     },
     "trip_request": {
@@ -1278,8 +1410,9 @@
             "notes_helper": "Bijvoorbeeld: zijn er dieetwensen, is de reis voor een speciale gelegenheid, voorkeuren voor hotels, of iets heel anders.",
             "consent_privacy": "Ik ga akkoord met de verwerking van mijn gegevens zoals beschreven in het {link}.",
             "consent_privacy_link": "privacybeleid",
-            "submit_button": "Vraag voorstel aan",
+            "submit_button": "Vraag een voorstel aan",
             "submit_processing": "Bezig met versturen...",
+            "affiliated": "Aangesloten bij STO Garant en de VvKR",
             "success": "Bedankt! Je aanvraag is binnen. Ik neem zo snel mogelijk contact met je op.",
             "months": {
                 "1": "Januari",
@@ -1514,7 +1647,7 @@
                     "slug": "Slug",
                     "description": "Beschrijving",
                     "subtitle": "Ondertitel",
-                    "key_facts": "Je reis in het kort",
+                    "key_facts": "Je reis in één oogopslag",
                     "key_fact_missing_label": "Label ontbreekt"
                 },
                 "items": {
@@ -1982,6 +2115,20 @@
                 "seats": "{count} plek aangevraagd | {count} plekken aangevraagd",
                 "interest": "{count} wacht op een vrije plek | {count} wachten op een vrije plek"
             }
+        },
+        "sleeping_options": {
+            "index": {
+                "title": "Slaapopties",
+                "help": "De manieren om te slapen in de nachttrein. Ze gelden voor elke reis die ze aanbiedt: een wijziging hier staat meteen op al die reizen.",
+                "trips": "Aangeboden op {count} reis/reizen",
+                "empty": "Je hebt nog geen slaapopties toegevoegd."
+            },
+            "actions": {
+                "create": "Voeg een slaapoptie toe",
+                "edit": "Bewerk deze slaapoptie",
+                "delete": "Verwijder deze slaapoptie",
+                "delete_confirm": "Weet je zeker dat je deze slaapoptie wilt verwijderen? Ze verdwijnt ook van de reizen die haar aanbieden."
+            }
         }
     },
     "socials": {
@@ -1990,18 +2137,13 @@
         "instagram_label": "Volg Omdat We Reizen op Instagram",
         "linkedin_label": "Volg mij op LinkedIn",
         "message_button": "Stel een vraag",
+        "byline_prompt": "Twijfel je? Stel je vraag, dan zeg ik of het past.",
         "options_heading": "Kies hoe je me bereikt",
         "options": {
             "whatsapp": "WhatsApp",
             "signal": "Signal",
-            "sms": "Sms",
-            "email": "Stuur een e-mail",
-            "contact_form": "Contactformulier",
             "meeting": "Plan een gesprek"
         },
-        "copy_email": "Kopieer het e-mailadres",
-        "email_copied": "Gekopieerd",
-        "trip_question": "Stel een vraag over deze reis",
         "trip_message": "Ik heb een vraag over {trip}:",
         "departure_message": "Ik heb een vraag over {trip}, {period}:",
         "departure_message_minimum": "Ik heb een vraag over {trip}, {period} (gaat door vanaf {min} deelnemers):",

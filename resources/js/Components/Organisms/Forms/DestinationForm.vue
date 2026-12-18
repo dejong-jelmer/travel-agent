@@ -49,6 +49,17 @@ const { t } = useI18n();
                         </p>
                     </div>
                 </section>
+
+                <!-- The "praktisch in" block of the trip page -->
+                <section class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+                    <div class="border-b border-gray-200 bg-white px-6 py-4">
+                        <h2 class="text-lg font-semibold text-gray-700">{{ t('forms.destination.sections.practical.title') }}</h2>
+                        <p class="mt-1 text-sm text-gray-700/30">{{ t('forms.destination.sections.practical.subtitle') }}</p>
+                    </div>
+                    <div class="p-6">
+                        <DestinationPracticalFacts :facts="form.practical_facts" :errors="form.errors" />
+                    </div>
+                </section>
             </div>
             <div class="space-y-8">
                 <!-- Travel Info Section -->

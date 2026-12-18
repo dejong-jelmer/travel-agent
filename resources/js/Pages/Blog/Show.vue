@@ -46,7 +46,7 @@ const lastUpdated = computed(() => lastUpdatedDate(props.post.published_at, prop
                         <time :datetime="post.updated_at" data-testid="last-updated">{{ t('blog.last_updated', { date: lastUpdated }) }}</time>
                     </template>
                 </p>
-                <h1 class="text-4xl laptop:text-5xl font-poppins text-brand-text mt-3">
+                <h1 class="text-4xl laptop:text-5xl text-brand-text mt-3">
                     {{ post.title }}
                 </h1>
                 <p v-if="post.excerpt" class="text-lg text-gray-600 mt-4">

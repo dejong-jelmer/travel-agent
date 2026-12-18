@@ -175,7 +175,7 @@ function displayDate(entry) {
                                     <!-- Highlights -->
                                     <div class="border-t border-brand-accent/20 pt-8">
                                         <h3 class="text-lg font-semibold text-brand-primary mb-4">
-                                            {{ trip.highlights_heading }}
+                                            {{ trip.highlights_title || t('trip_highlights.heading_default') }}
                                         </h3>
                                         <Highlights :highlights="trip.highlights" />
                                     </div>

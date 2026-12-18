@@ -1,10 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "@vue/test-utils";
 import TripPlanSteps from "@/Components/Organisms/TripPlanSteps.vue";
+import Button from "@/Components/Atoms/Button.vue";
 
 const mountCard = (props = {}) => mount(TripPlanSteps, {
     props,
-    global: { stubs: { BaseCard: { template: "<section><slot /></section>" }, Button: { template: "<button><slot /></button>" } } },
+    global: { components: { Button }, mocks: { route: (name) => `/${name}` }, stubs: { DefaultLink: { props: ["href"], template: '<a :href="href"><slot /></a>' }, MessageMenu: { props: ["message"], template: '<button type="button" :data-message="message"><slot /></button>' } } },
 });
 
 describe("TripPlanSteps", () => {
@@ -26,17 +27,31 @@ describe("TripPlanSteps", () => {
         expect(wrapper.find('[data-testid="group-prices"]').text()).toContain("garantie- en calamiteitenfonds");
     });
 
-    it("puts the request button after the steps", () => {
+    it("numbers the steps from the list, not in their text", () => {
+        const steps = mountCard().findAll("ol li");
+
+        steps.forEach((step) => expect(step.text()).not.toMatch(/^\d/));
+    });
+
+    it("shows the trip's own intro line, or the default one without", () => {
+        expect(mountCard({ intro: "Verona in je eigen tempo." }).text()).toContain("Verona in je eigen tempo.");
+        expect(mountCard().text()).toContain("Ik stem hem af op jouw data en wensen.");
+        expect(mountCard({ isGroupTrip: true }).text()).toContain("Kies een vertrek en ik regel de rest.");
+    });
+
+    it("puts the request button after the steps and the prices below it", () => {
         const html = mountCard().html();
 
-        expect(html.indexOf("</ol>")).toBeLessThan(html.indexOf("Vraag voorstel aan"));
+        expect(html.indexOf("</ol>")).toBeLessThan(html.indexOf("Vraag een voorstel aan"));
+        expect(html.indexOf("Vraag een voorstel aan")).toBeLessThan(html.indexOf("Prijzen"));
     });
 
     it("opens the request form of an individual trip", async () => {
         const wrapper = mountCard();
+        const button = wrapper.find('[data-testid="make-request"]');
 
-        expect(wrapper.text()).toContain("Vraag voorstel aan");
-        await wrapper.find("button").trigger("click");
+        expect(button.text()).toBe("Vraag een voorstel aan");
+        await button.trigger("click");
 
         expect(wrapper.emitted("request")).toHaveLength(1);
         expect(wrapper.emitted("chooseDeparture")).toBeUndefined();
@@ -52,5 +67,31 @@ describe("TripPlanSteps", () => {
 
         expect(wrapper.emitted("chooseDeparture")).toHaveLength(1);
         expect(wrapper.emitted("request")).toBeUndefined();
+    });
+
+    it("offers a question first, with the trip's message filled in", () => {
+        const wrapper = mountCard({ questionMessage: "Een vraag over Verona: " });
+        const ask = wrapper.find('[data-testid="ask-first"]');
+
+        expect(ask.text()).toBe("Stel eerst een vraag");
+        expect(ask.attributes("data-message")).toBe("Een vraag over Verona: ");
+    });
+
+    it("keeps the prescribed STO Garant notice and opens its link in a new tab", () => {
+        const notice = mountCard().find('[data-testid="sto-notice"]');
+        const link = notice.find('a[href="https://www.sto-garant.nl/downloads"]');
+
+        expect(notice.find("p").text()).toBe(
+            "Dit aanbod valt onder de garantie van STO Garant. U kunt de voorwaarden van deze garantieregeling vinden op de website van STO Garant (www.sto-garant.nl/downloads)"
+        );
+        expect(link.attributes("target")).toBe("_blank");
+        expect(link.attributes("rel")).toContain("noopener");
+    });
+
+    it("names the VvKR membership below the guarantee and links to its page", () => {
+        const member = mountCard().find('[data-testid="vvkr-member"]');
+
+        expect(member.text()).toContain("Aangesloten bij de VvKR, de Vereniging van Kleinschalige Reisorganisaties.");
+        expect(member.find("a").attributes("href")).toBe("/vvkr");
     });
 });

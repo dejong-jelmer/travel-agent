@@ -35,6 +35,31 @@ class TripItemService
     }
 
     /**
+     * The items of a trip ready for display, one list of texts per type: the defaults from config first, then the
+     * trip's own items in the order they were saved (the admin form saves them in its own order). A type without
+     * items gives an empty list.
+     *
+     * @return array<string, list<string>> Keyed by the ItemType value
+     */
+    public static function forDisplay(Trip $trip): array
+    {
+        $defaults = config('trip-default-items', []);
+
+        return collect(ItemType::cases())
+            ->mapWithKeys(fn (ItemType $type) => [
+                $type->value => [
+                    ...array_map(fn (string $key) => __($key), $defaults[$type->value] ?? []),
+                    ...$trip->items
+                        ->filter(fn (TripItem $item) => $item->type === $type)
+                        ->sortBy('id')
+                        ->pluck('item')
+                        ->all(),
+                ],
+            ])
+            ->all();
+    }
+
+    /**
      * Retrieve trip items from database, grouped by type.
      *
      * Fetches all TripItem records for the given trip and groups them

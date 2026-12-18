@@ -3,11 +3,13 @@ import { mount } from "@vue/test-utils";
 import HomeTestimonials from "@/Components/Organisms/HomeTestimonials.vue";
 import TripTestimonials from "@/Components/Organisms/TripTestimonials.vue";
 import TestimonialSlider from "@/Components/Organisms/TestimonialSlider.vue";
+import TripTestimonialCard from "@/Components/Organisms/TripTestimonialCard.vue";
 import HorizontalSlider from "@/Components/Organisms/HorizontalSlider.vue";
 import QuoteBlock from "@/Components/Molecules/QuoteBlock.vue";
 import BaseCard from "@/Components/Molecules/BaseCard.vue";
 import ResponsiveImage from "@/Components/Atoms/ResponsiveImage.vue";
 import { quoteProps } from "@/Support/testimonials.js";
+import i18n from "@/plugins/i18n.js";
 
 const testimonial = (id, overrides = {}) => ({
     id,
@@ -25,7 +27,7 @@ const testimonial = (id, overrides = {}) => ({
 const mountWith = (component, testimonials) => mount(component, {
     props: { testimonials },
     global: {
-        components: { TestimonialSlider, HorizontalSlider, QuoteBlock, BaseCard, ResponsiveImage },
+        components: { TestimonialSlider, TripTestimonialCard, HorizontalSlider, QuoteBlock, BaseCard, ResponsiveImage },
         directives: { reveal: {} },
     },
 });
@@ -72,25 +74,32 @@ describe("HomeTestimonials", () => {
 });
 
 describe("TripTestimonials", () => {
-    it("shows nothing without testimonials", () => {
+    it("shows nothing without testimonials, the eyebrow included", () => {
         const wrapper = mountWith(TripTestimonials, []);
 
-        expect(wrapper.find('section').exists()).toBe(false);
-        expect(wrapper.find('blockquote').exists()).toBe(false);
+        expect(wrapper.html()).toBe('<!--v-if-->');
     });
 
-    it("shows a single testimonial as a medium quote in a card", () => {
+    it("labels the block with the eyebrow above the card", () => {
+        const wrapper = mountWith(TripTestimonials, [testimonial(1)]);
+        const eyebrow = wrapper.find('section > p');
+
+        expect(eyebrow.text()).toBe(i18n.global.t('trip_show.testimonials_eyebrow'));
+        expect(wrapper.find('section').attributes('aria-labelledby')).toBe(eyebrow.attributes('id'));
+    });
+
+    it("shows a single testimonial as a card in the heading font", () => {
         const wrapper = mountWith(TripTestimonials, [testimonial(1)]);
 
         expect(wrapper.find('[role="region"]').exists()).toBe(false);
         expect(wrapper.find('article blockquote').text()).toBe('Citaat 1');
-        expect(wrapper.find('blockquote p').classes()).toContain('tablet:text-[26px]');
+        expect(wrapper.find('blockquote p').classes()).toContain('font-display');
     });
 
     it("puts more testimonials in a slider, a card each", () => {
         const wrapper = mountWith(TripTestimonials, [testimonial(1), testimonial(2)]);
 
         expect(wrapper.findAll('[role="region"] article')).toHaveLength(2);
-        expect(wrapper.find('blockquote p').classes()).toContain('tablet:text-[26px]');
+        expect(wrapper.find('blockquote p').classes()).toContain('font-display');
     });
 });

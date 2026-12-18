@@ -20,6 +20,14 @@ class Destination extends Model
         SoftDeletes,
         Sortable;
 
+    // The "praktisch in" block on the trip page: at most four facts, each label and value short enough to stay within
+    // two lines. Keep in sync with the constants in DestinationPracticalFacts.vue
+    public const MAX_PRACTICAL_FACTS = 4;
+
+    public const MAX_PRACTICAL_FACT_LABEL_LENGTH = 24;
+
+    public const MAX_PRACTICAL_FACT_VALUE_LENGTH = 140;
+
     protected $perPage = 15;
 
     protected $fillable = [
@@ -27,10 +35,17 @@ class Destination extends Model
         'name',
         'region',
         'travel_info',
+        'practical_facts',
+        // The future page about the destination: not used yet, so no form edits them
+        'page_url',
+        'page_published',
     ];
 
     protected $casts = [
         'travel_info' => 'array',
+        // A list of ['label' => ..., 'value' => ...] in display order, null without facts
+        'practical_facts' => 'array',
+        'page_published' => 'boolean',
     ];
 
     protected $appends = [];
@@ -77,6 +92,25 @@ class Destination extends Model
     public function country()
     {
         return $this->belongsTo(Country::class, 'country_code', 'code');
+    }
+
+    /**
+     * The destination whose practical facts apply here: this one when it has facts of its own, otherwise, for a region,
+     * the destination of its country, as with travel_info. Null when neither has facts.
+     */
+    public function practicalFactsSource(): ?self
+    {
+        if (! empty($this->practical_facts)) {
+            return $this;
+        }
+
+        if ($this->region === null) {
+            return null;
+        }
+
+        $country = static::where('country_code', $this->country_code)->whereNull('region')->first();
+
+        return empty($country->practical_facts) ? null : $country;
     }
 
     public static function fallbackExists(string $fallbackCountryCode): bool

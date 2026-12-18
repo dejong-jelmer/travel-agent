@@ -27,7 +27,13 @@ class UpdateTripRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         //  Default to empty array's on null
-        emptyFormRequestToArray($this, ['highlights', 'key_facts', 'transport', 'items', 'faqs', 'prices', 'blocked_dates']);
+        emptyFormRequestToArray($this, ['highlights', 'key_facts', 'transport', 'items', 'faqs', 'prices', 'blocked_dates', 'tips', 'sleeping_options']);
+
+        $this->merge([
+            'fit_points' => TripValidationRules::fitPointsInput($this->input('fit_points')),
+            'timetable' => TripValidationRules::timetableInput($this->input('timetable')),
+            'tips' => TripValidationRules::tipsInput($this->input('tips')),
+        ]);
 
         // Ignore the empty trailing row of the key facts input (its preselected icon does not count)
         dropBlankListItems($this, 'key_facts', ignoredKeys: ['icon']);
@@ -91,7 +97,9 @@ class UpdateTripRequest extends FormRequest
             TripValidationRules::imagesUpdate(),
             TripValidationRules::items(),
             TripValidationRules::faqs($trip),
+            TripValidationRules::fitPoints(),
             TripValidationRules::practicalInfo(),
+            TripValidationRules::about(),
             TripValidationRules::blockedDates(),
         );
     }

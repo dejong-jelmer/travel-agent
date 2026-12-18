@@ -7,7 +7,7 @@ use App\Enums\Traits\Selectable;
 
 /**
  * Keep the icon names in sync with the icon map in resources/js/Components/Atoms/HighlightIcon.vue: an icon that is
- * missing there silently renders nothing.
+ * missing there silently renders the neutral map pin instead.
  */
 enum HighlightCategory: string
 {

@@ -8,11 +8,12 @@ const props = defineProps({
     priceLabelOptions: Object,
     keyFactIconOptions: Array,
     highlightCategoryOptions: Array,
-    highlightsHeadingDefault: String,
     heroFocusOptions: Array,
     tripTypeOptions: Array,
     tripFormatOptions: Array,
     practicalSections: Object,
+    sleepingOptionOptions: Array,
+    aboutDefaults: Object,
 });
 
 // Initialize practical_info with all keys from practicalSections
@@ -29,7 +30,6 @@ const form = useForm({
     subtitle: "",
     description: "",
     journey_section: "",
-    guide_section: "",
     duration: "",
     type: props.tripTypeOptions?.[0]?.id ?? "",
     format: props.tripFormatOptions?.[0]?.id ?? "",
@@ -42,13 +42,23 @@ const form = useForm({
     featured: false,
     published_at: new Date(),
     highlights_title: "",
+    plan_intro: "",
     highlights: [],
     key_facts: [],
     items: [],
     faqs: [],
+    show_fit_points: false,
+    fit_points: { fits: [], does_not_fit: [] },
     prices: [],
     blocked_dates: { dates: [], weekdays: [] },
     practical_info: initializePracticalInfo(),
+    // A new trip starts with the default heading of the "over deze reis" section
+    about_title: props.aboutDefaults?.title ?? "",
+    tips: [],
+    timetable: { outbound: [], return: [] },
+    timetable_disclaimer: "",
+    sleeping_options: [],
+    route_exceptions: "",
     meta_title: "",
     meta_description: "",
 });
@@ -68,11 +78,12 @@ function submit() {
             :price-label-options="priceLabelOptions"
             :key-fact-icon-options="keyFactIconOptions"
             :highlight-category-options="highlightCategoryOptions"
-            :highlights-heading-default="highlightsHeadingDefault"
             :hero-focus-options="heroFocusOptions"
             :trip-type-options="tripTypeOptions"
             :trip-format-options="tripFormatOptions"
             :practical-sections="practicalSections"
+            :sleeping-option-options="sleepingOptionOptions"
+            :about-defaults="aboutDefaults"
             @submit="submit" />
     </Admin>
 </template>

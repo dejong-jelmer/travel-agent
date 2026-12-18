@@ -8,81 +8,66 @@ const items = [
     { id: 2, type: "stay", day_from: 2, day_to: 4, title: "De wijnen van Saint-Émilion", description: "Fietsen tussen de wijngaarden.", accommodation_label: null, remark: null, image: null },
 ];
 
-const mountItinerary = (props = { items }) => mount(TripItinerary, {
-    props,
-    global: { stubs: { BaseCard: { template: "<section><slot /></section>" }, SectionHeader: { template: "<h2><slot /></h2>" }, ResponsiveImage: true } },
-});
+// A trip of `count` stays, one day each
+const days = (count) => Array.from({ length: count }, (_, index) => ({
+    ...items[1], id: index + 1, day_from: index + 1, day_to: null, title: `Dag ${index + 1}`,
+}));
 
-const dayButtons = (wrapper) => wrapper.findAll("h3 button");
-const bodyOf = (wrapper, button) => wrapper.get(`#${button.attributes("aria-controls")}`);
-const isShown = (element) => element.element.style.display !== "none";
+const mountItinerary = (props = { items }) => mount(TripItinerary, { props, global: { directives: { reveal: {} } } });
+
+const markers = (wrapper) => wrapper.findAll("li > div:first-child > span:first-child");
+const lines = (wrapper) => wrapper.findAll("li").map((day) => day.find("div:first-child > span:nth-child(2)"));
 
 describe("TripItinerary", () => {
-    it("starts with every day collapsed to its header, the text still in the page", () => {
+    it("names the section with the eyebrow and an aria-label, without a visible heading", () => {
         const wrapper = mountItinerary();
-        const [first, second] = dayButtons(wrapper);
+        const section = wrapper.get("section");
 
-        // The heading holds only the title; the day label stands right before it, outside the heading
-        const headings = wrapper.findAll("h3");
-        expect(headings.map((heading) => heading.text())).toEqual(["Met de trein naar Bordeaux", "De wijnen van Saint-Émilion"]);
-        expect(first.text()).toBe("Met de trein naar Bordeaux");
-        expect(headings[0].element.previousElementSibling.textContent.trim()).toBe("Dag 1 · Reisdag");
-        expect(headings[1].element.previousElementSibling.textContent.trim()).toBe("Dag 2-4");
-        // The label describes the button, so it is read with it when tabbing through the days
-        expect(wrapper.get(`#${first.attributes("aria-describedby")}`).text()).toBe("Dag 1 · Reisdag");
-        expect(first.attributes("aria-label")).toBeUndefined();
-        // The button still covers the whole header, label and chevron included
-        expect(first.classes()).toEqual(expect.arrayContaining(["after:absolute", "after:inset-0"]));
-        // The accommodation sits below the header, outside the button, and stays visible while the day is collapsed
-        expect(first.text()).not.toContain("Je verblijft in Bordeaux");
-        expect(wrapper.findAll("li > div > p")[0].text()).toBe("Je verblijft in Bordeaux");
-        for (const button of [first, second]) {
-            expect(button.attributes("aria-expanded")).toBe("false");
-            expect(isShown(bodyOf(wrapper, button))).toBe(false);
-        }
-        expect(bodyOf(wrapper, first).text()).toContain("Vanaf Utrecht via Parijs.");
+        expect(section.attributes("aria-label")).toBe("Dag tot dag");
+        expect(section.get("p").text()).toBe("Dag tot dag");
+        expect(section.find("h2").exists()).toBe(false);
     });
 
-    it("opens and closes a day on a click on its header, leaving the other days as they are", async () => {
+    it("renders the days as an ordered list with their label, title and text, all visible", () => {
         const wrapper = mountItinerary();
-        const [first, second] = dayButtons(wrapper);
+        const days = wrapper.findAll("ol > li");
 
-        await first.trigger("click");
-        expect(first.attributes("aria-expanded")).toBe("true");
-        expect(isShown(bodyOf(wrapper, first))).toBe(true);
-
-        await second.trigger("click");
-        expect(isShown(bodyOf(wrapper, first))).toBe(true);
-        expect(isShown(bodyOf(wrapper, second))).toBe(true);
-
-        await first.trigger("click");
-        expect(first.attributes("aria-expanded")).toBe("false");
-        expect(isShown(bodyOf(wrapper, first))).toBe(false);
-        expect(isShown(bodyOf(wrapper, second))).toBe(true);
+        expect(days).toHaveLength(2);
+        expect(wrapper.findAll("h3").map((heading) => heading.text())).toEqual(["Met de trein naar Bordeaux", "De wijnen van Saint-Émilion"]);
+        expect(wrapper.findAll("h3")[0].element.previousElementSibling.textContent.trim()).toBe("Dag 1 · Reisdag");
+        expect(wrapper.findAll("h3")[1].element.previousElementSibling.textContent.trim()).toBe("Dag 2-4");
+        expect(days[0].text()).toContain("Vanaf Utrecht via Parijs.");
+        expect(wrapper.find("button").exists()).toBe(false);
     });
 
-    it("expands every day at once, and collapses them all again", async () => {
+    it("shows the day in the marker of a stay as visible content, and only the last marker in amber", () => {
         const wrapper = mountItinerary();
-        const toggleAll = wrapper.get('[data-testid="itinerary-toggle-all"]');
+        const [first, last] = markers(wrapper);
 
-        // With only some days open the button still offers to expand all
-        await dayButtons(wrapper)[0].trigger("click");
-        expect(toggleAll.text()).toBe("Alles uitklappen");
-
-        await toggleAll.trigger("click");
-        expect(dayButtons(wrapper).every((button) => button.attributes("aria-expanded") === "true")).toBe(true);
-        expect(toggleAll.text()).toBe("Alles inklappen");
-
-        await toggleAll.trigger("click");
-        expect(dayButtons(wrapper).every((button) => button.attributes("aria-expanded") === "false")).toBe(true);
-        expect(toggleAll.text()).toBe("Alles uitklappen");
+        expect(last.text()).toBe("2-4");
+        expect(wrapper.findAll("li > div:first-child").every((rail) => rail.attributes("aria-hidden") === undefined)).toBe(true);
+        expect(last.attributes("aria-hidden")).toBeUndefined();
+        expect(first.classes()).toContain("bg-brand-primary");
+        expect(last.classes()).toEqual(expect.arrayContaining(["bg-brand-accent", "text-brand-text"]));
     });
 
-    it("keeps the rail line between the days while they are collapsed", () => {
-        const rails = mountItinerary().findAll("li > div[aria-hidden]");
+    it.each([
+        [3, 2],
+        [7, 4],
+        [12, 6],
+    ])("puts %i days in two columns of %i rows that read downwards", (count, rows) => {
+        const wrapper = mountItinerary({ items: days(count) });
 
-        expect(rails[0].findAll("span")).toHaveLength(2);
-        expect(rails[1].findAll("span")).toHaveLength(1);
+        expect(wrapper.get("ol").attributes("style")).toContain(`grid-template-rows: repeat(${rows}, auto)`);
+        expect(wrapper.get("ol").classes()).toEqual(expect.arrayContaining(["desktop:grid", "desktop:grid-cols-2", "desktop:grid-flow-col"]));
+
+        // A dashed line under every day but the last; from desktop on none under the last day of the left column
+        const dayLines = lines(wrapper);
+        expect(dayLines[count - 1].exists()).toBe(false);
+        dayLines.slice(0, -1).forEach((line, index) => {
+            expect(line.exists()).toBe(true);
+            expect(line.classes().includes("desktop:hidden")).toBe(index === rows - 1);
+        });
     });
 
     it("shows a night train next to the accommodation of a night train, and a bed next to any other", () => {
@@ -92,11 +77,15 @@ describe("TripItinerary", () => {
                 { ...items[1], id: 3, accommodation_label: "Je verblijft in Bordeaux" },
             ],
         });
-        const [nightTrain, stay] = wrapper.findAll("li > div > p");
+        const [nightTrain, stay] = wrapper.findAll("li > div:last-child > p:nth-of-type(2)");
 
         expect(nightTrain.text()).toBe("Je overnacht in de Nightjet");
         expect(nightTrain.findComponent(NightTrainIcon).exists()).toBe(true);
         expect(stay.findComponent(NightTrainIcon).exists()).toBe(false);
         expect(stay.find("svg").exists()).toBe(true);
+    });
+
+    it("renders nothing without itinerary", () => {
+        expect(mountItinerary({ items: [] }).find("section").exists()).toBe(false);
     });
 });
