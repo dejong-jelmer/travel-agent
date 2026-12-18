@@ -10,12 +10,12 @@ defineProps({
 
 <template>
     <!-- Native details: the answers are in the HTML the server renders, as in the FAQPage structured data, and open
-         and close with the keyboard and without script -->
-    <BaseCard v-if="faqs.length" v-reveal aria-labelledby="trip-faq-heading">
+         and close with the keyboard and without script. Each question comes into view on its own. -->
+    <BaseCard v-if="faqs.length" aria-labelledby="trip-faq-heading">
         <SectionHeader id="trip-faq-heading">{{ $t('trip_show.faq_heading') }}</SectionHeader>
 
         <div class="divide-y divide-brand-accent/20 border-y border-brand-accent/20">
-            <details v-for="faq in faqs" :key="faq.id" class="group">
+            <details v-for="faq in faqs" :key="faq.id" v-reveal class="group">
                 <summary
                     class="flex items-start justify-between gap-4 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[17px] tablet:text-lg leading-snug font-semibold text-brand-primary hover:text-brand-text transition-colors rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
                     <span>{{ faq.question }}</span>
