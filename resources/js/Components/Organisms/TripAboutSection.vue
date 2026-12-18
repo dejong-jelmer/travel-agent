@@ -29,24 +29,28 @@ defineProps({
             {{ about.title }}
         </h2>
 
+        <!-- Each block comes into view on its own; the tips do so per card (see TripAboutTips) -->
         <div class="mt-6 space-y-10">
-            <TripAboutPeriod v-if="about.period?.length" :items="about.period" />
+            <TripAboutPeriod v-if="about.period?.length" v-reveal :items="about.period" />
 
             <div v-if="about.outward || about.return" class="space-y-8">
-                <TripAboutText v-if="about.outward" :title="about.outward.title" :html="about.outward.html" />
-                <TripAboutText v-if="about.return" :title="about.return.title" :html="about.return.html" />
+                <TripAboutText v-if="about.outward" v-reveal :title="about.outward.title" :html="about.outward.html" />
+                <TripAboutText v-if="about.return" v-reveal :title="about.return.title" :html="about.return.html" />
             </div>
 
             <TripAboutTips v-if="about.tips?.length" :tips="about.tips" />
 
-            <TripSleepingComparison v-if="about.sleeping" :options="about.sleeping.options" :notes="about.sleeping.notes" />
+            <TripSleepingComparison v-if="about.sleeping" v-reveal :options="about.sleeping.options"
+                :notes="about.sleeping.notes" />
 
-            <TripTimetable v-if="about.timetable" :outbound="about.timetable.outbound" :return="about.timetable.return"
-                :disclaimer="about.timetable.disclaimer" />
+            <TripTimetable v-if="about.timetable" v-reveal :outbound="about.timetable.outbound"
+                :return="about.timetable.return" :disclaimer="about.timetable.disclaimer" />
 
-            <TripAboutText v-if="about.localTransport" :title="about.localTransport.title" :html="about.localTransport.html" />
-            <TripAboutText v-if="about.accommodation" :title="about.accommodation.title" :html="about.accommodation.html" />
-            <TripAboutText v-if="about.additional" :title="about.additional.title" :html="about.additional.html" />
+            <TripAboutText v-if="about.localTransport" v-reveal :title="about.localTransport.title"
+                :html="about.localTransport.html" />
+            <TripAboutText v-if="about.accommodation" v-reveal :title="about.accommodation.title"
+                :html="about.accommodation.html" />
+            <TripAboutText v-if="about.additional" v-reveal :title="about.additional.title" :html="about.additional.html" />
         </div>
     </section>
 </template>

@@ -8,7 +8,7 @@ const facts = [
     { label: "Stopcontact", value: "Type C, F en L." },
 ];
 
-const mountBlock = (props = {}) => mount(TripPractical, { props: { name: "Italië", facts, ...props } });
+const mountBlock = (props = {}) => mount(TripPractical, { props: { name: "Italië", facts, ...props }, global: { directives: { reveal: {} } } });
 
 describe("TripPractical", () => {
     it("names the block with an amber eyebrow in capitals", () => {

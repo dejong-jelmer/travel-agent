@@ -25,9 +25,10 @@ const headingId = useId();
         </p>
 
         <!-- Side by side, wrapping: one per row on phones, two from 480px, and from laptop each grows from 200px, so
-             three or four share a row in a wide column -->
+             three or four share a row in a wide column. Each fact comes into view on its own, a little after the one
+             before it. -->
         <dl class="flex flex-wrap gap-x-6 gap-y-5">
-            <div v-for="(fact, index) in facts" :key="index"
+            <div v-for="(fact, index) in facts" :key="index" v-reveal="{ delay: index * 80 }"
                 class="flex-[1_1_100%] min-[480px]:flex-[0_1_calc(50%-12px)] laptop:flex-[1_1_200px]">
                 <dt class="text-[15px] font-medium leading-[1.75] text-brand-text">{{ fact.label }}</dt>
                 <dd class="text-[15px] leading-[1.75] text-brand-light">{{ fact.value }}</dd>

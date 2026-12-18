@@ -26,7 +26,7 @@ const options = [
 
 const rows = (count, prefix) => Array.from({ length: count }, (_, index) => ({ station: `${prefix} ${index + 1}`, time: `0${index}:15` }));
 
-const mountSection = (about) => mount(TripAboutSection, { props: { about: { ...empty, ...about } } });
+const mountSection = (about) => mount(TripAboutSection, { props: { about: { ...empty, ...about } }, global: { directives: { reveal: {} } } });
 
 describe("TripAboutSection", () => {
     it("names the section with the eyebrow and shows the trip's heading as h2", () => {
@@ -83,7 +83,7 @@ describe("TripAboutPeriod", () => {
 
 describe("TripAboutTips", () => {
     it("shows the tips as cards on the teal tint, two in a row from 640px on", () => {
-        const wrapper = mount(TripAboutTips, { props: { tips: [{ title: "Oordopjes", text: "<p>Neem ze <strong>mee</strong>.</p>" }, { title: "Ontbijt", text: "<p>Eenvoudig.</p>" }] } });
+        const wrapper = mount(TripAboutTips, { props: { tips: [{ title: "Oordopjes", text: "<p>Neem ze <strong>mee</strong>.</p>" }, { title: "Ontbijt", text: "<p>Eenvoudig.</p>" }] }, global: { directives: { reveal: {} } } });
 
         expect(wrapper.get("ul").classes()).toEqual(expect.arrayContaining(["grid-cols-1", "min-[640px]:grid-cols-2"]));
         const card = wrapper.get("li");
