@@ -93,7 +93,7 @@
     "trip_itinerary": {
         "day": "Day",
         "travel_day": "Travel day",
-        "optional_day": "Optional",
+        "optional_days": "Optional · {count} extra day | Optional · {count} extra days",
         "accommodation": "Accommodation",
         "accommodation_text": "You will stay at",
         "transport": "Transport"

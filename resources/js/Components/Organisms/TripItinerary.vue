@@ -1,12 +1,13 @@
 <script setup>
 import { computed } from 'vue';
-import { BedDouble, Info, MoonStar, TrainFront } from '@lucide/vue';
+import { BedDouble, Info, MoonStar, Plus, TrainFront } from '@lucide/vue';
 import { useI18n } from 'vue-i18n';
 import NightTrainIcon from '@/Icons/NightTrainIcon.vue';
 
 const props = defineProps({
-    // Shape: [{ id, type, day_from, day_to, title, description, accommodation_label, remark, image }], see
-    // ItineraryService::forDisplay. A trip without itinerary passes an empty list and the section is not shown.
+    // Shape: [{ id, type, day_from, day_to, day_count, title, description, accommodation_label, remark, image }], see
+    // ItineraryService::forDisplay: an optional item has no day numbers. A trip without itinerary passes an empty list
+    // and the section is not shown.
     items: { type: Array, default: () => [] },
 });
 
@@ -34,14 +35,14 @@ const label = (item) => {
         return `${t('trip_itinerary.day')} ${days(item)} · ${t('trip_itinerary.travel_day')}`;
     }
     if (isOptional(item)) {
-        return `${t('trip_itinerary.day')} ${days(item)} · ${t('trip_itinerary.optional_day')}`;
+        return t('trip_itinerary.optional_days', { count: item.day_count }, item.day_count);
     }
 
     return `${t('trip_itinerary.day')} ${days(item)}`;
 };
 
-// The marker of an optional day is open with a dashed border, like the line between the days, even as the last day;
-// otherwise the last day is amber and the others teal
+// The marker of an optional day is open with a dashed border, like the line between the days, even as the last day,
+// with a plus instead of a day number; otherwise the last day is amber and the others teal
 const markerClass = (item, index) => {
     if (isOptional(item)) {
         return 'border-2 border-dashed border-brand-primary text-brand-primary';
@@ -75,6 +76,7 @@ const markerClass = (item, index) => {
                         :class="markerClass(item, index)">
                         <MoonStar v-if="item.type === 'night_train'" class="w-4 h-4 tablet:w-[18px] tablet:h-[18px]" aria-hidden="true" />
                         <TrainFront v-else-if="item.type === 'train'" class="w-4 h-4 tablet:w-[18px] tablet:h-[18px]" aria-hidden="true" />
+                        <Plus v-else-if="isOptional(item)" class="w-4 h-4 tablet:w-[18px] tablet:h-[18px]" aria-hidden="true" />
                         <template v-else>{{ days(item) }}</template>
                     </span>
                     <!-- None under the last day, and from desktop on none under the last day of the left column -->

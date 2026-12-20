@@ -925,6 +925,39 @@ class TripTest extends TestCase
         );
     }
 
+    public function test_trip_show_gives_optional_days_no_day_number_and_moves_the_days_after_them_up(): void
+    {
+        $trip = Trip::factory()->create();
+        $items = [
+            ['day_from' => 1, 'day_to' => 3, 'type' => ItineraryType::Stay],
+            ['day_from' => 4, 'day_to' => 5, 'type' => ItineraryType::Optional],
+            ['day_from' => 6, 'day_to' => null, 'type' => ItineraryType::Stay],
+            ['day_from' => 7, 'day_to' => 8, 'type' => ItineraryType::Train],
+            ['day_from' => 9, 'day_to' => null, 'type' => ItineraryType::Optional],
+        ];
+        foreach ($items as $index => $item) {
+            Itinerary::factory()->create([...$item, 'trip_id' => $trip->id, 'order' => $index + 1]);
+        }
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('itinerary.0.day_from', 1)
+                ->where('itinerary.0.day_to', 3)
+                ->where('itinerary.1.day_from', null)
+                ->where('itinerary.1.day_to', null)
+                ->where('itinerary.1.day_count', 2)
+                ->where('itinerary.2.day_from', 4)
+                ->where('itinerary.2.day_to', null)
+                ->where('itinerary.3.day_from', 5)
+                ->where('itinerary.3.day_to', 6)
+                ->where('itinerary.4.day_from', null)
+                ->where('itinerary.4.day_count', 1)
+        );
+    }
+
     public function test_trip_update_saves_key_facts_in_submitted_order_and_ignores_blank_rows(): void
     {
         $trip = Trip::factory()->create();

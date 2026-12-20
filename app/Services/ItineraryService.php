@@ -18,24 +18,47 @@ class ItineraryService
      * spends the night there, and it never shares a run with an item of another type. Optional days never share a run
      * with the rest either, so their nights are not counted in the label of the trip itself.
      *
-     * @return list<array{id: int, type: string, day_from: int, day_to: int|null, title: string, description: string, accommodation_label: string|null, remark: string|null, image: Image|null}>
+     * The admin numbers the optional days along with the others, but they are not days of the trip itself: an
+     * optional item gets no day numbers, and the items after it move up by the days it covers. day_count is the
+     * number of days an item covers.
+     *
+     * @return list<array{id: int, type: string, day_from: int|null, day_to: int|null, day_count: int, title: string, description: string, accommodation_label: string|null, remark: string|null, image: Image|null}>
      */
     public function forDisplay(Trip $trip): array
     {
         $itineraries = $trip->itineraries;
         $accommodationLabels = $this->accommodationLabels($itineraries->all());
+        $optionalDays = 0;
 
-        return $itineraries->map(fn (Itinerary $itinerary, int $index) => [
-            'id' => $itinerary->id,
-            'type' => $itinerary->type->value,
-            'day_from' => $itinerary->day_from,
-            'day_to' => $itinerary->day_to,
-            'title' => $itinerary->title,
-            'description' => $itinerary->description,
-            'accommodation_label' => $accommodationLabels[$index] ?? null,
-            'remark' => $itinerary->remark,
-            'image' => $itinerary->image,
-        ])->all();
+        return $itineraries->map(function (Itinerary $itinerary, int $index) use ($accommodationLabels, &$optionalDays) {
+            $dayCount = $this->dayCount($itinerary);
+            $optional = $itinerary->type === ItineraryType::Optional;
+            $shift = $optionalDays;
+            if ($optional) {
+                $optionalDays += $dayCount;
+            }
+
+            return [
+                'id' => $itinerary->id,
+                'type' => $itinerary->type->value,
+                'day_from' => $optional ? null : $itinerary->day_from - $shift,
+                'day_to' => $optional || $itinerary->day_to === null ? null : $itinerary->day_to - $shift,
+                'day_count' => $dayCount,
+                'title' => $itinerary->title,
+                'description' => $itinerary->description,
+                'accommodation_label' => $accommodationLabels[$index] ?? null,
+                'remark' => $itinerary->remark,
+                'image' => $itinerary->image,
+            ];
+        })->all();
+    }
+
+    /**
+     * The number of days an item covers: an item for days 3-6 covers 4.
+     */
+    private function dayCount(Itinerary $itinerary): int
+    {
+        return ($itinerary->day_to ?? $itinerary->day_from) - $itinerary->day_from + 1;
     }
 
     /**
@@ -71,7 +94,7 @@ class ItineraryService
                 $runs[$runStart] = ['accommodation' => $accommodation, 'group' => $group, 'days' => 0];
             }
 
-            $runs[$runStart]['days'] += ($itinerary->day_to ?? $itinerary->day_from) - $itinerary->day_from + 1;
+            $runs[$runStart]['days'] += $this->dayCount($itinerary);
         }
 
         return array_map(
