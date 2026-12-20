@@ -16,7 +16,10 @@ const { t } = useI18n();
 // on the right. An odd count puts the extra day on the left.
 const rows = computed(() => Math.ceil(props.items.length / 2));
 
-const isTravelDay = (item) => item.type !== 'stay';
+const isTravelDay = (item) => ['train', 'night_train'].includes(item.type);
+
+// A day the traveler can add to the trip, not part of it by default
+const isOptional = (item) => item.type === 'optional';
 
 const isLast = (index) => index === props.items.length - 1;
 
@@ -26,9 +29,26 @@ const endsLeftColumn = (index) => index === rows.value - 1;
 // The day or range of days, e.g. "3" or "3-6"
 const days = (item) => item.day_to ? `${item.day_from}-${item.day_to}` : `${item.day_from}`;
 
-const label = (item) => isTravelDay(item)
-    ? `${t('trip_itinerary.day')} ${days(item)} · ${t('trip_itinerary.travel_day')}`
-    : `${t('trip_itinerary.day')} ${days(item)}`;
+const label = (item) => {
+    if (isTravelDay(item)) {
+        return `${t('trip_itinerary.day')} ${days(item)} · ${t('trip_itinerary.travel_day')}`;
+    }
+    if (isOptional(item)) {
+        return `${t('trip_itinerary.day')} ${days(item)} · ${t('trip_itinerary.optional_day')}`;
+    }
+
+    return `${t('trip_itinerary.day')} ${days(item)}`;
+};
+
+// The marker of an optional day is open with a dashed border, like the line between the days, even as the last day;
+// otherwise the last day is amber and the others teal
+const markerClass = (item, index) => {
+    if (isOptional(item)) {
+        return 'border-2 border-dashed border-brand-primary text-brand-primary';
+    }
+
+    return isLast(index) ? 'bg-brand-accent text-brand-text' : 'bg-brand-primary text-white';
+};
 </script>
 
 <template>
@@ -52,7 +72,7 @@ const label = (item) => isTravelDay(item)
                     <!-- Round, or a pill for a range of days; a pill wider than the rail overflows it on both sides -->
                     <span
                         class="flex items-center justify-center h-[34px] min-w-[34px] px-2 rounded-full whitespace-nowrap font-display text-[15px] font-bold"
-                        :class="isLast(index) ? 'bg-brand-accent text-brand-text' : 'bg-brand-primary text-white'">
+                        :class="markerClass(item, index)">
                         <MoonStar v-if="item.type === 'night_train'" class="w-4 h-4 tablet:w-[18px] tablet:h-[18px]" aria-hidden="true" />
                         <TrainFront v-else-if="item.type === 'train'" class="w-4 h-4 tablet:w-[18px] tablet:h-[18px]" aria-hidden="true" />
                         <template v-else>{{ days(item) }}</template>

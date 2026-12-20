@@ -51,6 +51,19 @@ describe("TripItinerary", () => {
         expect(last.classes()).toEqual(expect.arrayContaining(["bg-brand-accent", "text-brand-text"]));
     });
 
+    it("marks an optional day in its label and with an open dashed marker, also as the last day", () => {
+        const wrapper = mountItinerary({
+            items: [...items, { ...items[1], id: 3, type: "optional", day_from: 5, day_to: 6, title: "Twee dagen extra in Parijs" }],
+        });
+        const optional = markers(wrapper)[2];
+
+        expect(wrapper.findAll("h3")[2].element.previousElementSibling.textContent.trim()).toBe("Dag 5-6 · Optioneel");
+        expect(optional.text()).toBe("5-6");
+        expect(optional.classes()).toEqual(expect.arrayContaining(["border-dashed", "border-brand-primary", "text-brand-primary"]));
+        expect(optional.classes()).not.toContain("bg-brand-accent");
+        expect(optional.classes()).not.toContain("bg-brand-primary");
+    });
+
     it.each([
         [3, 2],
         [7, 4],

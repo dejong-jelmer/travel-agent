@@ -900,6 +900,31 @@ class TripTest extends TestCase
         );
     }
 
+    public function test_trip_show_does_not_count_optional_days_in_the_accommodation_label_of_the_trip(): void
+    {
+        $trip = Trip::factory()->create();
+        $items = [
+            ['day_from' => 1, 'day_to' => 4, 'type' => ItineraryType::Stay, 'accommodation' => 'Hotel Aurora'],
+            ['day_from' => 5, 'day_to' => null, 'type' => ItineraryType::Optional, 'accommodation' => 'Hotel Aurora'],
+            ['day_from' => 6, 'day_to' => null, 'type' => ItineraryType::Optional, 'accommodation' => 'Hotel Aurora'],
+        ];
+        foreach ($items as $index => $item) {
+            Itinerary::factory()->create([...$item, 'trip_id' => $trip->id, 'order' => $index + 1]);
+        }
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('itinerary.0.accommodation_label', 'Je verblijft 4 nachten in Hotel Aurora')
+                // The optional days start a run of their own, even with the same accommodation
+                ->where('itinerary.1.type', 'optional')
+                ->where('itinerary.1.accommodation_label', 'Je verblijft 2 nachten in Hotel Aurora')
+                ->where('itinerary.2.accommodation_label', null)
+        );
+    }
+
     public function test_trip_update_saves_key_facts_in_submitted_order_and_ignores_blank_rows(): void
     {
         $trip = Trip::factory()->create();
