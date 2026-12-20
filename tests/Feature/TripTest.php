@@ -2022,6 +2022,23 @@ class TripTest extends TestCase
         $this->assertEquals(4, $trip->fresh()->duration);
     }
 
+    public function test_duration_leaves_out_the_optional_days_wherever_they_fall(): void
+    {
+        $trip = Trip::factory()->create();
+
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'day_from' => 1, 'day_to' => 3, 'order' => 1]);
+        $optional = Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::Optional, 'day_from' => 4, 'day_to' => 5, 'order' => 2]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'day_from' => 6, 'day_to' => 7, 'order' => 3]);
+        $this->assertEquals(5, $trip->fresh()->duration);
+
+        // At the end of the trip too
+        $optional->update(['day_from' => 8, 'day_to' => 9]);
+        $this->assertEquals(7, $trip->fresh()->duration);
+
+        $optional->update(['type' => ItineraryType::Stay]);
+        $this->assertEquals(9, $trip->fresh()->duration);
+    }
+
     public function test_duration_recalculates_when_highest_itinerary_is_deleted(): void
     {
         $trip = Trip::factory()->create();

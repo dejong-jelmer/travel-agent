@@ -367,13 +367,19 @@ class Trip extends Model
         return $this->belongsToMany(BlogPost::class);
     }
 
+    /**
+     * The number of days of the trip: up to the last day of its itinerary, without the optional days a traveler can
+     * add, wherever they fall in the itinerary.
+     */
     public function recalculateDuration(): void
     {
-        $max = $this->itineraries()
+        $days = $this->itineraries()
             ->selectRaw('MAX(COALESCE(day_to, day_from)) as max_day')
-            ->value('max_day');
+            ->selectRaw('SUM(CASE WHEN type = ? THEN COALESCE(day_to, day_from) - day_from + 1 ELSE 0 END) as optional_days', [ItineraryType::Optional->value])
+            ->toBase()
+            ->first();
 
-        $this->duration = $max ?? 0;
+        $this->duration = max(0, (int) $days?->max_day - (int) $days?->optional_days);
         $this->saveQuietly();
     }
 
