@@ -76,6 +76,22 @@ class TripTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_admin_trip_index_gives_the_duration_range_with_the_optional_days(): void
+    {
+        $trip = Trip::factory()->create();
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'day_from' => 1, 'day_to' => 5, 'order' => 1]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::Optional, 'day_from' => 6, 'day_to' => 7, 'order' => 2]);
+
+        $response = $this->get(route('admin.trips.index'));
+
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Admin/Trip/Index')
+                ->where('trips.data.0.duration', 5)
+                ->where('trips.data.0.duration_range', '5-7')
+        );
+    }
+
     public function test_admin_can_view_trip_create(): void
     {
         $response = $this->get(route('admin.trips.create'));
@@ -897,6 +913,64 @@ class TripTest extends TestCase
                 ->where('itinerary.1.accommodation_label', null)
                 // A day of another type ends the run, even with the same accommodation
                 ->where('itinerary.2.accommodation_label', 'Je verblijft in Nightjet')
+        );
+    }
+
+    public function test_trip_show_does_not_count_optional_days_in_the_accommodation_label_of_the_trip(): void
+    {
+        $trip = Trip::factory()->create();
+        $items = [
+            ['day_from' => 1, 'day_to' => 4, 'type' => ItineraryType::Stay, 'accommodation' => 'Hotel Aurora'],
+            ['day_from' => 5, 'day_to' => null, 'type' => ItineraryType::Optional, 'accommodation' => 'Hotel Aurora'],
+            ['day_from' => 6, 'day_to' => null, 'type' => ItineraryType::Optional, 'accommodation' => 'Hotel Aurora'],
+        ];
+        foreach ($items as $index => $item) {
+            Itinerary::factory()->create([...$item, 'trip_id' => $trip->id, 'order' => $index + 1]);
+        }
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('itinerary.0.accommodation_label', 'Je verblijft 4 nachten in Hotel Aurora')
+                // The optional days start a run of their own, even with the same accommodation
+                ->where('itinerary.1.type', 'optional')
+                ->where('itinerary.1.accommodation_label', 'Je verblijft 2 nachten in Hotel Aurora')
+                ->where('itinerary.2.accommodation_label', null)
+        );
+    }
+
+    public function test_trip_show_gives_optional_days_no_day_number_and_moves_the_days_after_them_up(): void
+    {
+        $trip = Trip::factory()->create();
+        $items = [
+            ['day_from' => 1, 'day_to' => 3, 'type' => ItineraryType::Stay],
+            ['day_from' => 4, 'day_to' => 5, 'type' => ItineraryType::Optional],
+            ['day_from' => 6, 'day_to' => null, 'type' => ItineraryType::Stay],
+            ['day_from' => 7, 'day_to' => 8, 'type' => ItineraryType::Train],
+            ['day_from' => 9, 'day_to' => null, 'type' => ItineraryType::Optional],
+        ];
+        foreach ($items as $index => $item) {
+            Itinerary::factory()->create([...$item, 'trip_id' => $trip->id, 'order' => $index + 1]);
+        }
+
+        $response = $this->get(route('trips.show', $trip));
+
+        $response->assertOk();
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->where('itinerary.0.day_from', 1)
+                ->where('itinerary.0.day_to', 3)
+                ->where('itinerary.1.day_from', null)
+                ->where('itinerary.1.day_to', null)
+                ->where('itinerary.1.day_count', 2)
+                ->where('itinerary.2.day_from', 4)
+                ->where('itinerary.2.day_to', null)
+                ->where('itinerary.3.day_from', 5)
+                ->where('itinerary.3.day_to', 6)
+                ->where('itinerary.4.day_from', null)
+                ->where('itinerary.4.day_count', 1)
         );
     }
 
@@ -1995,6 +2069,28 @@ class TripTest extends TestCase
         Itinerary::factory()->create(['trip_id' => $trip->id, 'day_from' => 2, 'day_to' => 4]);
 
         $this->assertEquals(4, $trip->fresh()->duration);
+    }
+
+    public function test_duration_leaves_out_the_optional_days_wherever_they_fall(): void
+    {
+        $trip = Trip::factory()->create();
+
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'day_from' => 1, 'day_to' => 3, 'order' => 1]);
+        $optional = Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::Optional, 'day_from' => 4, 'day_to' => 5, 'order' => 2]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'day_from' => 6, 'day_to' => 7, 'order' => 3]);
+        $this->assertEquals(5, $trip->fresh()->duration);
+        $this->assertEquals(7, $trip->fresh()->max_duration);
+        $this->assertSame('5-7', $trip->fresh()->duration_range);
+
+        // At the end of the trip too
+        $optional->update(['day_from' => 8, 'day_to' => 9]);
+        $this->assertEquals(7, $trip->fresh()->duration);
+        $this->assertSame('7-9', $trip->fresh()->duration_range);
+
+        // Without optional days the range is the duration alone
+        $optional->update(['type' => ItineraryType::Stay]);
+        $this->assertEquals(9, $trip->fresh()->duration);
+        $this->assertSame('9', $trip->fresh()->duration_range);
     }
 
     public function test_duration_recalculates_when_highest_itinerary_is_deleted(): void

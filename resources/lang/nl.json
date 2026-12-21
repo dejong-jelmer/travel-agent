@@ -93,6 +93,8 @@
     "trip_itinerary": {
         "day": "Dag",
         "travel_day": "Reisdag",
+        "optional": "Optioneel",
+        "optional_days": "Optioneel · {count} extra dag | Optioneel · {count} extra dagen",
         "accommodation": "Overnachting",
         "accommodation_text": "Je verblijft in",
         "transport": "Vervoer"

@@ -16,6 +16,7 @@ return [
         'night_train' => 'Night train',
         'train' => 'Train journey',
         'stay' => 'Stay',
+        'optional' => 'Optional',
     ],
 
     // Shown on the trip page below the first item of a run of days with the same accommodation

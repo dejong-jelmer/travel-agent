@@ -80,7 +80,8 @@ const traits = computed(() => [
                         <span>{{ trip.travel_mode.label }}</span>
                         <template v-if="trip.duration">
                             <span class="hidden [@container(min-width:300px)]:inline" aria-hidden="true">·</span>
-                            <span class="whitespace-nowrap">{{ trip.duration }} {{ $t("trip_card.days") }}</span>
+                            <!-- From the days without to the days with the optional ones, as "5-7", see Trip::durationRange() -->
+                            <span class="whitespace-nowrap">{{ trip.duration_range }} {{ $t("trip_card.days") }}</span>
                         </template>
                     </span>
                 </p>

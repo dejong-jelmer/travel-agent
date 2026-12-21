@@ -47,6 +47,12 @@ const columns = [
                     {{ row.destinations_formatted }}
                 </template>
 
+                <!-- Custom cell for duration: from the days without to the days with the optional ones, as "5-7"
+                     (see Trip::durationRange()), and 0 for a trip without itinerary. Sorting goes by the days without. -->
+                <template #cell-duration="{ row }">
+                    {{ row.duration_range ?? row.duration }}
+                </template>
+
                 <!-- Custom cell for actions -->
                 <template #cell-actions="{ row }">
                     <DropdownMenu>

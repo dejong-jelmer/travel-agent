@@ -14,8 +14,9 @@ const tripMeta = computed(() => ({
         : `${t('trip_show.hero.from_price', { price: props.trip.price_formatted })} ${t('trip_show.hero.per_person')}`,
     data: [
         props.trip.destinations_formatted,
+        // From the days without to the days with the optional ones, as "5-7", see Trip::durationRange()
         t('trip_show.hero.days', {
-            duration: props.trip.duration
+            duration: props.trip.duration_range
         })
     ]
 }))
