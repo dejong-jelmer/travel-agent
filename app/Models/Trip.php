@@ -382,8 +382,11 @@ class Trip extends Model
             ->toBase()
             ->first();
 
-        $this->duration = max(0, (int) $days?->max_day - (int) $days?->optional_days);
-        $this->max_duration = (int) $days?->max_day;
+        $maxDay = (int) $days?->max_day;
+        $optionalDays = (int) $days?->optional_days;
+
+        $this->duration = max(0, $maxDay - $optionalDays);
+        $this->max_duration = $maxDay;
         $this->saveQuietly();
     }
 

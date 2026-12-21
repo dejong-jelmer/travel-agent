@@ -13,7 +13,8 @@ return new class extends Migration
             $table->integer('max_duration')->nullable()->after('duration');
         });
 
-        // Up to the last day of the itinerary, optional days included (see Trip::recalculateDuration())
+        // Up to the last day of the itinerary, optional days included (see Trip::recalculateDuration()). duration needs
+        // no recalculation: the optional type comes with this migration, so no trip has optional days yet.
         DB::table('trips')->update([
             'max_duration' => DB::table('itineraries')
                 ->selectRaw('MAX(COALESCE(day_to, day_from))')
