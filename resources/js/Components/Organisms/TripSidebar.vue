@@ -17,7 +17,8 @@ import screens from '@/screens.js'
 // Below laptop the same card is a panel fixed at the bottom of the window: collapsed it shows only the grip and the
 // button, a tap on the grip or a drag upward opens it to at most 80% of the window, with the summary above the button
 // and the blocks below it. Open, an overlay covers the
-// page, which is inert meanwhile, so the focus cannot reach it; a tap on the overlay or Escape closes the panel.
+// page, which is inert meanwhile, so the focus cannot reach it; a tap on the overlay, Escape or pulling the panel down
+// with a finger closes the panel.
 const { t } = useI18n()
 
 const expanded = ref(false)
@@ -81,14 +82,16 @@ watch(expanded, (open) => {
 }, { flush: 'sync' })
 
 // A drag on the grip of more than DRAG_THRESHOLD pixels opens (up) or closes (down) the panel; less counts as a tap,
-// which toggles it through the click that follows
+// which toggles it through the click that follows. A finger on the open panel is left to the pull below.
 const DRAG_THRESHOLD = 24
 let dragStartY = null
 let dragged = false
 
 function onPointerDown(event) {
-    dragStartY = event.clientY
     dragged = false
+    if (event.pointerType === 'touch' && expanded.value) return
+
+    dragStartY = event.clientY
     // Keeps the pointerup on the grip when the finger has moved off it
     event.currentTarget.setPointerCapture?.(event.pointerId)
 }
@@ -102,6 +105,66 @@ function onPointerUp(event) {
         dragged = true
         expanded.value = distance < 0
     }
+}
+
+// Open, a finger can pull the panel down from anywhere on it: the panel follows, and closes once pulled further than
+// CLOSE_DISTANCE pixels or flicked down faster than CLOSE_SPEED pixels per millisecond (in the last FLICK_WINDOW
+// milliseconds before the finger lets go); otherwise it slides back. In
+// the blocks, which scroll on their own, a pull only starts while they are scrolled to the top, so a swipe there
+// scrolls them first. The first move decides: down (more than sideways) is a pull, anything else is left to the
+// browser, as a later move can no longer stop it from scrolling. Touch events rather than pointer events, as the
+// browser takes a pointer over a scrolling area away (pointercancel) while a touchmove can still be claimed.
+const CLOSE_DISTANCE = 96
+const CLOSE_SPEED = 0.5
+const FLICK_WINDOW = 100
+const scroller = ref(null)
+const pullOffset = ref(0)
+const pulling = ref(false)
+let touch = null
+
+function onTouchStart(event) {
+    touch = null
+    if (!expanded.value || event.touches.length !== 1) return
+
+    const { clientX, clientY } = event.touches[0]
+    const inBlocks = scroller.value?.contains(event.target)
+    touch = { x: clientX, y: clientY, time: event.timeStamp, speed: 0,
+        canPull: !inBlocks || scroller.value.scrollTop <= 0 }
+}
+
+function onTouchMove(event) {
+    if (!touch) return
+
+    const { clientX, clientY } = event.touches[0]
+    if (!pulling.value) {
+        const down = clientY - touch.y
+        if (!touch.canPull || down <= 0 || down < Math.abs(clientX - touch.x)) {
+            touch = null
+            return
+        }
+        pulling.value = true
+        touch.startY = touch.y
+    }
+
+    event.preventDefault()
+    touch.speed = (clientY - touch.y) / Math.max(event.timeStamp - touch.time, 1)
+    touch.y = clientY
+    touch.time = event.timeStamp
+    pullOffset.value = Math.max(0, clientY - touch.startY)
+}
+
+function onTouchEnd(event) {
+    // A flick is a fast last move just before the finger lets go, past the distance of a tap
+    const flicked = pulling.value && event.timeStamp - touch.time < FLICK_WINDOW
+        && touch.speed > CLOSE_SPEED && pullOffset.value > DRAG_THRESHOLD
+    if (pulling.value && event.type === 'touchend' && (pullOffset.value > CLOSE_DISTANCE || flicked)) {
+        collapse()
+    }
+    // A click that follows a pull on the grip does not toggle the panel
+    if (pulling.value) dragged = true
+    pulling.value = false
+    pullOffset.value = 0
+    touch = null
 }
 
 function onGripClick(event) {
@@ -145,7 +208,9 @@ onBeforeUnmount(() => {
 
         <div data-testid="sidebar-panel"
             class="fixed inset-x-0 bottom-0 flex flex-col max-h-[80dvh] bg-white border-t border-brand-primary/20 rounded-t-2xl shadow-[0_-4px_16px_rgba(30,45,61,0.12)] laptop:static laptop:max-h-[calc(100vh-theme(header-height.laptop)-32px)] laptop:rounded-2xl laptop:shadow-none"
-            :class="expanded ? 'z-[60]' : 'z-40'">
+            :class="[expanded ? 'z-[60]' : 'z-40', { 'motion-safe:transition-transform motion-safe:duration-300': !pulling }]"
+            :style="pullOffset ? { transform: `translateY(${pullOffset}px)` } : null"
+            @touchstart="onTouchStart" @touchmove="onTouchMove" @touchend="onTouchEnd" @touchcancel="onTouchEnd">
             <!-- The grip: a tap or a drag upward opens the panel. Only below laptop, where the blocks are folded away. -->
             <button ref="grip" type="button" data-testid="sidebar-grip" :aria-expanded="expanded"
                 :aria-controls="$slots.default ? `${summaryId} ${sectionsId}` : summaryId"
@@ -177,7 +242,7 @@ onBeforeUnmount(() => {
             <!-- The blocks, below laptop folded away until the panel opens. Their own scroll area in both, as the panel
                  and the card have a maximum height. -->
             <div v-if="$slots.default" :id="sectionsId" data-testid="sidebar-sections" class="min-h-0" :class="foldClass">
-                <div class="min-h-0 overflow-y-auto overscroll-contain">
+                <div ref="scroller" class="min-h-0 overflow-y-auto overscroll-contain">
                     <div class="px-4 pb-4 laptop:px-6 laptop:pb-6 space-y-3">
                         <slot></slot>
                     </div>
