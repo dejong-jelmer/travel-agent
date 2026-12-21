@@ -475,7 +475,8 @@ class Trip extends Model
 
     /**
      * The duration for display: the number of days, or from the days without to the days with the optional days, as
-     * "5-7". Null without itinerary.
+     * "5-7". Null without days: a trip without itinerary has duration 0 (or null before its first), and the pages then
+     * leave the duration out, as they did before.
      *
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, never>
      */
