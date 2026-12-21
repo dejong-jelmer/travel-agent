@@ -34,11 +34,16 @@ const props = defineProps({
 
         <!-- Itinerary item -->
         <div class="group relative flex gap-4 tablet:gap-8 pb-10 last:pb-0">
-            <!-- Day label -->
+            <!-- Day label. An optional day keeps its number here, the trip page leaves it out (see
+                 ItineraryService::forDisplay); the pill marks it, with the dashed border of the trip page -->
             <div class="relative flex-shrink-0 w-20 tablet:w-24 pt-1">
                 <span class="text-sm tablet:text-base font-light text-brand-primary/60 tabular-nums">
                     {{ $t('trip_itinerary.day') }} {{ itinerary.day_from }}<span v-if="itinerary.day_to">-{{
                         itinerary.day_to }}</span>
+                </span>
+                <span v-if="itinerary.type === 'optional'"
+                    class="inline-block mt-2 px-2 py-0.5 rounded-full border border-dashed border-brand-primary text-xs font-medium text-brand-primary">
+                    {{ $t('trip_itinerary.optional') }}
                 </span>
             </div>
 

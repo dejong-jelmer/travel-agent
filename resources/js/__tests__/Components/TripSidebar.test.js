@@ -110,6 +110,119 @@ describe("TripSidebar", () => {
         expect(isOpen()).toBe(false);
     });
 
+    describe("pulled down by a finger while open", () => {
+        const panel = () => wrapper.find('[data-testid="sidebar-panel"]');
+        const offset = () => panel().element.style.transform;
+
+        // A finger that touches the target at y 300 and moves through the given points, stepMs apart; returns the last
+        // move, so a test can see whether it was claimed, and its time
+        // Dispatches a touch event at a given time, with the touches as plain points
+        const touchEvent = (target, type, time, touches) => {
+            const event = new Event(type, { bubbles: true, cancelable: true });
+            Object.defineProperty(event, "timeStamp", { value: time });
+            Object.defineProperty(event, "touches", { value: touches });
+            target.element.dispatchEvent(event);
+            return event;
+        };
+
+        const pull = async (target, points, { stepMs = 16, x = 100 } = {}) => {
+            let time = 1000;
+            touchEvent(target, "touchstart", time, [{ clientX: 100, clientY: 300 }]);
+            let move;
+            for (const y of points) {
+                time += stepMs;
+                move = touchEvent(target, "touchmove", time, [{ clientX: x, clientY: y }]);
+            }
+            await wrapper.vm.$nextTick();
+            return { move, time };
+        };
+        const release = async (target, time, type = "touchend") => {
+            touchEvent(target, type, time, []);
+            await wrapper.vm.$nextTick();
+        };
+
+        const open = async () => {
+            mountSidebar();
+            await grip().trigger("click");
+        };
+
+        it("follows the finger, and slides back when let go after a short slow pull", async () => {
+            await open();
+
+            const { move, time } = await pull(summary(), [310, 340, 360], { stepMs: 200 });
+            expect(move.defaultPrevented).toBe(true);
+            expect(offset()).toBe("translateY(60px)");
+
+            await release(summary(), time + 200);
+            expect(isOpen()).toBe(true);
+            expect(offset()).toBe("");
+        });
+
+        it("closes once pulled down far enough", async () => {
+            await open();
+
+            const { time } = await pull(summary(), [350, 420], { stepMs: 300 });
+            await release(summary(), time + 300);
+
+            expect(isOpen()).toBe(false);
+            expect(document.getElementById("page").inert).toBe(false);
+        });
+
+        it("closes on a short flick down", async () => {
+            await open();
+
+            const { time } = await pull(summary(), [320, 350]);
+            await release(summary(), time + 10);
+
+            expect(isOpen()).toBe(false);
+        });
+
+        it("slides back when the touch is cancelled", async () => {
+            await open();
+
+            const { time } = await pull(summary(), [350, 420]);
+            await release(summary(), time, "touchcancel");
+
+            expect(isOpen()).toBe(true);
+        });
+
+        it("leaves a swipe up or sideways to the browser", async () => {
+            await open();
+
+            expect((await pull(summary(), [280, 200])).move.defaultPrevented).toBe(false);
+            expect((await pull(summary(), [310], { x: 160 })).move.defaultPrevented).toBe(false);
+            expect(offset()).toBe("");
+        });
+
+        it("lets the blocks scroll first, and pulls once they are at the top", async () => {
+            await open();
+            const scroller = sections().element.firstElementChild;
+            const block = sections().find("p");
+
+            scroller.scrollTop = 120;
+            expect((await pull(block, [350])).move.defaultPrevented).toBe(false);
+
+            scroller.scrollTop = 0;
+            expect((await pull(block, [350])).move.defaultPrevented).toBe(true);
+        });
+
+        it("is not a pull while closed", async () => {
+            mountSidebar();
+
+            expect((await pull(grip(), [400])).move.defaultPrevented).toBe(false);
+        });
+
+        it("does not let the click after a pull on the grip toggle the panel back", async () => {
+            await open();
+
+            const { time } = await pull(grip(), [330, 360], { stepMs: 200 });
+            await release(grip(), time + 200);
+            await grip().trigger("click", { detail: 1 });
+
+            expect(isOpen()).toBe(true);
+        });
+    });
+
     it("closes when the request button is used, before the page acts on it", async () => {
         mountSidebar();
         await grip().trigger("click");

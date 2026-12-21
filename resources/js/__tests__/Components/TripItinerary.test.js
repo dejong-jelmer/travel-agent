@@ -51,6 +51,24 @@ describe("TripItinerary", () => {
         expect(last.classes()).toEqual(expect.arrayContaining(["bg-brand-accent", "text-brand-text"]));
     });
 
+    it("marks optional days without a day number, with their count in the label and an open dashed marker with a plus", () => {
+        const wrapper = mountItinerary({
+            items: [
+                { ...items[1], id: 3, type: "optional", day_from: null, day_to: null, day_count: 1, title: "Een dag extra in Verona" },
+                { ...items[1], id: 4, type: "optional", day_from: null, day_to: null, day_count: 2, title: "Twee dagen extra in Parijs" },
+            ],
+        });
+        const labels = wrapper.findAll("h3").map((heading) => heading.element.previousElementSibling.textContent.trim());
+        const optional = markers(wrapper)[1];
+
+        expect(labels).toEqual(["Optioneel · 1 extra dag", "Optioneel · 2 extra dagen"]);
+        expect(optional.text()).toBe("");
+        expect(optional.find("svg").exists()).toBe(true);
+        expect(optional.classes()).toEqual(expect.arrayContaining(["border-dashed", "border-brand-primary", "text-brand-primary"]));
+        expect(optional.classes()).not.toContain("bg-brand-accent");
+        expect(optional.classes()).not.toContain("bg-brand-primary");
+    });
+
     it.each([
         [3, 2],
         [7, 4],

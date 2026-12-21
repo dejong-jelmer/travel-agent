@@ -24,6 +24,7 @@ const trip = (attributes = {}) => ({
     price_formatted: '€ 899',
     is_expected: false,
     duration: 8,
+    duration_range: '8',
     travel_mode: { value: 'night_train', label: 'Night train' },
     type_display: { value: 'single_base', label: 'Standplaatsreis', description: 'Je verblijft op één plek.' },
     format_display: null,
@@ -64,6 +65,11 @@ describe("TripCard", () => {
         expect(img.attributes('src')).toContain('placeholder');
         expect(img.attributes('srcset')).toBeUndefined();
         expect(img.attributes('loading')).toBe('lazy');
+    });
+
+    it("shows the duration from the days without to the days with the optional ones", () => {
+        expect(mountCard({ trip: trip() }).text()).toContain('8 dagen');
+        expect(mountCard({ trip: trip({ duration: 5, duration_range: '5-7' }) }).text()).toContain('5-7 dagen');
     });
 
     it("shows the trip type as a label, without the format of an individual trip", () => {

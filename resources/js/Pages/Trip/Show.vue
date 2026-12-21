@@ -153,7 +153,8 @@ const openSectionImage = (section, element) => {
 // the width minus two 12px gaps). Update this when that layout changes.
 const gallerySizes = '(min-width: 1350px) 297px, (min-width: 900px) calc(33.3vw - 153px), (min-width: 600px) calc(33.3vw - 24px), calc(84vw - 27px)'
 
-// The top of the sidebar: the price and the duration, then the trip's own key facts
+// The top of the sidebar: the price and the duration (from the days without to the days with the optional ones, as
+// "5-7", see Trip::durationRange()), then the trip's own key facts
 const priceLabel = computed(() => {
     if (!props.trip.is_expected) {
         return t('trip_show.inquiry.price_from', { price: props.trip.price_formatted })
@@ -163,7 +164,7 @@ const priceLabel = computed(() => {
 })
 const sidebarFacts = computed(() => [
     { label: t('trip_show.inquiry.price_label'), value: priceLabel.value },
-    { label: t('trip_show.inquiry.duration_heading'), value: t('trip_show.inquiry.duration_label', { duration: props.trip.duration }) },
+    { label: t('trip_show.inquiry.duration_heading'), value: t('trip_show.inquiry.duration_label', { duration: props.trip.duration_range }) },
     ...(props.trip.key_facts ?? []),
 ])
 
