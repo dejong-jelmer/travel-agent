@@ -1,5 +1,6 @@
 <script setup>
 import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
+import { useHeaderVisibility } from '@/Composables/useHeaderVisibility.js';
 
 // The sections of the trip page in page order: the id of the section and the key of its label. An item only shows
 // when its section is on the page.
@@ -17,6 +18,7 @@ const items = ref([]);
 const activeId = ref(null);
 const bar = ref(null);
 const links = {};
+const { hideHeader, showHeader } = useHeaderVisibility();
 
 let observer = null;
 
@@ -80,12 +82,15 @@ watch(activeId, async (id) => {
 
 // A smooth jump unless the visitor prefers reduced motion. The scroll-margin-top of the section keeps its heading
 // below the menu. As with a native jump, the hash lands in the address bar (keeping Inertia's history state) and the
-// focus moves to the section, so a keyboard user continues from there.
+// focus moves to the section, so a keyboard user continues from there. On a phone the site header gives way on the
+// way down and comes back on the way up: it is moved first, so the scroll margin already counts with where it ends up.
 function jump(event, id) {
     const target = document.getElementById(id);
     if (!target) return;
 
     event.preventDefault();
+    if (target.getBoundingClientRect().top > 0) hideHeader();
+    else showHeader();
     target.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
     history.replaceState(history.state, '', `#${id}`);
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
@@ -96,9 +101,10 @@ function jump(event, id) {
 <template>
     <!-- Sticks below the site header within the content column; opaque, so the page does not show through. The bar is
          as high as --section-nav-h (app.css), the hairline included. The items stay on one line and scroll sideways
-         without a visible scrollbar. -->
+         without a visible scrollbar. When the site header slides out of view on a phone, --header-h drops to 0 and the
+         bar moves up with it, in the header's time. -->
     <nav v-if="items.length" :aria-label="$t('trip_show.section_nav.label')"
-        class="sticky top-[var(--header-h)] z-10 h-[var(--section-nav-h)] bg-brand-background border-b border-brand-primary/15">
+        class="sticky top-[var(--header-h)] z-10 h-[var(--section-nav-h)] bg-brand-background border-b border-brand-primary/15 motion-safe:transition-[top] motion-safe:duration-300">
         <ul ref="bar"
             class="relative flex h-full overflow-x-auto overscroll-x-contain whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             @scroll.passive="updateEdges">
