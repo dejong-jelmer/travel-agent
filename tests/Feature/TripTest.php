@@ -76,6 +76,22 @@ class TripTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_admin_trip_index_gives_the_duration_range_with_the_optional_days(): void
+    {
+        $trip = Trip::factory()->create();
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'day_from' => 1, 'day_to' => 5, 'order' => 1]);
+        Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::Optional, 'day_from' => 6, 'day_to' => 7, 'order' => 2]);
+
+        $response = $this->get(route('admin.trips.index'));
+
+        $response->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Admin/Trip/Index')
+                ->where('trips.data.0.duration', 5)
+                ->where('trips.data.0.duration_range', '5-7')
+        );
+    }
+
     public function test_admin_can_view_trip_create(): void
     {
         $response = $this->get(route('admin.trips.create'));
