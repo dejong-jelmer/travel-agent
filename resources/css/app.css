@@ -205,11 +205,23 @@ body {
 }
 
 /* The heights the section menu of the trip page (TripSectionNav) sticks and jumps by, set only here: the sticky site
-   header (Nav: h-20 + py-2 + border-b, from laptop h-16, see header-height in tailwind.config.js) and the menu bar,
-   its hairline included. A section the menu links to keeps both clear with its scroll-margin-top. */
+   header (Nav: h-14 + py-1 + border-b on a phone, h-20 + py-2 from tablet, h-16 from laptop, see header-height in
+   tailwind.config.js) and the menu bar, its hairline included. A section the menu links to keeps both clear with its
+   scroll-margin-top. On a phone the header slides out of view while the visitor scrolls down (useHeaderVisibility.js),
+   and the menu then sticks to the top of the window. */
 :root {
-    --header-h: 97px;
+    --header-h: 65px;
     --section-nav-h: 50px;
+}
+
+:root[data-header-hidden] {
+    --header-h: 0px;
+}
+
+@screen tablet {
+    :root {
+        --header-h: 97px;
+    }
 }
 
 @screen laptop {
