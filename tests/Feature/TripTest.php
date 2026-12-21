@@ -2063,13 +2063,18 @@ class TripTest extends TestCase
         $optional = Itinerary::factory()->create(['trip_id' => $trip->id, 'type' => ItineraryType::Optional, 'day_from' => 4, 'day_to' => 5, 'order' => 2]);
         Itinerary::factory()->create(['trip_id' => $trip->id, 'day_from' => 6, 'day_to' => 7, 'order' => 3]);
         $this->assertEquals(5, $trip->fresh()->duration);
+        $this->assertEquals(7, $trip->fresh()->max_duration);
+        $this->assertSame('5-7', $trip->fresh()->duration_range);
 
         // At the end of the trip too
         $optional->update(['day_from' => 8, 'day_to' => 9]);
         $this->assertEquals(7, $trip->fresh()->duration);
+        $this->assertSame('7-9', $trip->fresh()->duration_range);
 
+        // Without optional days the range is the duration alone
         $optional->update(['type' => ItineraryType::Stay]);
         $this->assertEquals(9, $trip->fresh()->duration);
+        $this->assertSame('9', $trip->fresh()->duration_range);
     }
 
     public function test_duration_recalculates_when_highest_itinerary_is_deleted(): void

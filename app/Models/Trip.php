@@ -48,6 +48,7 @@ use Illuminate\Support\Str;
  * @property \Illuminate\Support\Collection<int, TripFitPoint> $fitting_points
  * @property \Illuminate\Support\Collection<int, TripFitPoint> $less_fitting_points
  * @property array<int, array{value: string, label: string}> $transport_formatted
+ * @property string|null $duration_range
  * @property bool|null $has_night_train
  * @property TripType $type
  * @property TripFormat $format
@@ -113,6 +114,7 @@ class Trip extends Model
         'published_at_formatted',
         'og_image_url',
         'transport_formatted',
+        'duration_range',
     ];
 
     protected $casts = [
@@ -369,7 +371,8 @@ class Trip extends Model
 
     /**
      * The number of days of the trip: up to the last day of its itinerary, without the optional days a traveler can
-     * add, wherever they fall in the itinerary.
+     * add, wherever they fall in the itinerary. max_duration is the number with the optional days, up to the last day
+     * of the itinerary.
      */
     public function recalculateDuration(): void
     {
@@ -380,6 +383,7 @@ class Trip extends Model
             ->first();
 
         $this->duration = max(0, (int) $days?->max_day - (int) $days?->optional_days);
+        $this->max_duration = (int) $days?->max_day;
         $this->saveQuietly();
     }
 
@@ -466,6 +470,23 @@ class Trip extends Model
             get: fn () => empty($this->starting_from_price)
                 ? null
                 : number_format((float) $this->starting_from_price / MoneyHelper::CENTS_PER_UNIT, 0, ',', '.')
+        );
+    }
+
+    /**
+     * The duration for display: the number of days, or from the days without to the days with the optional days, as
+     * "5-7". Null without itinerary.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string|null, never>
+     */
+    protected function durationRange(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                ! $this->duration => null,
+                $this->max_duration > $this->duration => "{$this->duration}-{$this->max_duration}",
+                default => (string) $this->duration,
+            }
         );
     }
 
