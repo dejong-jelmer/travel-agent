@@ -78,7 +78,7 @@ class ItineraryService
             // Train and stay days share runs, a night train and optional days each keep to their own
             $group = match ($itinerary->type) {
                 ItineraryType::NightTrain, ItineraryType::Optional => $itinerary->type,
-                default => null,
+                ItineraryType::Train, ItineraryType::Stay => null,
             };
 
             if ($accommodation === '') {
