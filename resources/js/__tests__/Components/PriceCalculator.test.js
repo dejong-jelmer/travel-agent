@@ -299,6 +299,17 @@ describe("Saving a calculation", () => {
         expect(mountCalculator().find('[data-testid="save-as-copy"]').exists()).toBe(false);
     });
 
+    it("makes a quote only from what is saved", async () => {
+        expect(mountCalculator().find('[data-testid="make-quote"]').exists()).toBe(false);
+
+        const wrapper = mountCalculator({ savedCalculation });
+        expect(wrapper.find('[data-testid="make-quote"]').attributes("href")).toBe("/admin.price-calculations.quote.edit/12");
+
+        wrapper.vm.calculation.isDirty = true;
+        await nextTick();
+        expect(wrapper.find('[data-testid="make-quote"]').exists()).toBe(false);
+    });
+
     it("does not save an amount that cannot be read", async () => {
         const wrapper = mountCalculator({ savedCalculation });
         await field(wrapper, "final_price").setValue("12,3,4");

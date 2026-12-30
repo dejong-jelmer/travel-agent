@@ -11,10 +11,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * A saved calculation of the price calculator, priced like a booking but without one. Amounts are in cents.
+ * The quote made from it adds what the customer gets to read besides the price.
  *
  * @property array<int, array{category: string, label: string, amount_per_person: int, quantity: int, outside_margin: bool, has_own_quantity: bool}> $cost_items
  * @property array<string, int> $fees_and_funds
  * @property-read int $display_price
+ * @property-read int $price_per_person
  * @property-read string $updated_at_formatted
  * @property Trip|null $trip
  * @property TripRequest|null $tripRequest
@@ -43,6 +45,12 @@ class PriceCalculation extends Model
         'fees_and_funds',
         'final_price',
         'eu_percentage',
+        'customer_name',
+        'trip_name',
+        'departure_date',
+        'return_date',
+        'inclusions',
+        'valid_until',
     ];
 
     protected $casts = [
@@ -56,6 +64,9 @@ class PriceCalculation extends Model
         'calculated_price' => 'integer',
         'final_price' => 'integer',
         'eu_percentage' => 'float',
+        'departure_date' => 'date',
+        'return_date' => 'date',
+        'valid_until' => 'date',
     ];
 
     protected $appends = [
@@ -123,6 +134,14 @@ class PriceCalculation extends Model
     protected function displayPrice(): Attribute
     {
         return Attribute::get(fn () => $this->final_price ?? $this->calculated_price);
+    }
+
+    /**
+     * The sales price in cents, divided over all travelers alike.
+     */
+    protected function pricePerPerson(): Attribute
+    {
+        return Attribute::get(fn () => (int) round($this->display_price / ($this->adults + $this->children)));
     }
 
     protected function createdAtFormatted(): Attribute

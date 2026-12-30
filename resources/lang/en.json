@@ -1844,7 +1844,7 @@
         },
         "price_calculator": {
             "title": "Price calculator",
-            "subtitle": "Work out a price without making a booking. You can save the calculation at the bottom.",
+            "subtitle": "Work out a price without making a booking. You can save the calculation at the bottom and then make a quote from it.",
             "saved_subtitle": "With the booking fee and funds of {date}.",
             "for_request": "For the request of {name}.",
             "view_request": "View the request",
@@ -1870,6 +1870,23 @@
             "save": "Save",
             "save_as_copy": "Save as copy",
             "copy_title": "{title} (copy)",
+            "quote": {
+                "make": "Make a quote",
+                "title": "Quote",
+                "subtitle": "From the calculation \"{title}\".",
+                "view_calculation": "View the calculation",
+                "for_request": "The name on the quote comes from the request: {name}.",
+                "price": "Total price",
+                "customer_name": "Name of the customer",
+                "trip_name": "Name of the trip",
+                "departure_date": "Departure date",
+                "return_date": "Return date",
+                "valid_until": "Valid until",
+                "inclusions": "Included",
+                "inclusions_help": "One item per line. The quote is in Dutch.",
+                "save": "Save and download PDF",
+                "save_help": "Your purchase prices and margins are not on the quote."
+            },
             "actions": {
                 "edit": "Open this calculation",
                 "delete": "Delete this calculation",

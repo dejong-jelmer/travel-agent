@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\ItineraryController;
 use App\Http\Controllers\Admin\Newsletter\CampaignController;
 use App\Http\Controllers\Admin\Newsletter\SubscriberController;
 use App\Http\Controllers\Admin\PriceCalculationController;
+use App\Http\Controllers\Admin\QuoteController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\SleepingOptionController;
 use App\Http\Controllers\Admin\TestimonialController;
@@ -133,6 +134,11 @@ Route::prefix('admin')
         // The price step of the booking wizard as a tool of its own, and the calculations saved from it
         Route::get('price-calculator', [PriceCalculationController::class, 'create'])->name('price-calculator');
         Route::resource('price-calculations', PriceCalculationController::class)->except(['create', 'show']);
+
+        // The quote of a saved calculation
+        Route::get('price-calculations/{price_calculation}/quote', [QuoteController::class, 'edit'])->name('price-calculations.quote.edit');
+        Route::put('price-calculations/{price_calculation}/quote', [QuoteController::class, 'update'])->name('price-calculations.quote.update');
+        Route::get('price-calculations/{price_calculation}/quote/pdf', [QuoteController::class, 'pdf'])->name('price-calculations.quote.pdf');
 
         // Trip request routes
         Route::resource('trip-requests', AdminTripRequestController::class)->only(['index', 'edit', 'update', 'destroy']);

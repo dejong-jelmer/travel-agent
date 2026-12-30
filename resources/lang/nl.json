@@ -1841,7 +1841,7 @@
         },
         "price_calculator": {
             "title": "Prijscalculator",
-            "subtitle": "Reken een prijs door zonder een boeking te maken. Onderaan kun je de berekening opslaan.",
+            "subtitle": "Reken een prijs door zonder een boeking te maken. Onderaan kun je de berekening opslaan en er daarna een offerte van maken.",
             "saved_subtitle": "Met de boekingskosten en fondsen van {date}.",
             "for_request": "Voor de aanvraag van {name}.",
             "view_request": "Bekijk de aanvraag",
@@ -1867,6 +1867,23 @@
             "save": "Opslaan",
             "save_as_copy": "Opslaan als kopie",
             "copy_title": "{title} (kopie)",
+            "quote": {
+                "make": "Offerte maken",
+                "title": "Offerte",
+                "subtitle": "Van de berekening \"{title}\".",
+                "view_calculation": "Bekijk de berekening",
+                "for_request": "De naam op de offerte komt uit de aanvraag: {name}.",
+                "price": "Totaalprijs",
+                "customer_name": "Naam van de klant",
+                "trip_name": "Naam van de reis",
+                "departure_date": "Vertrekdatum",
+                "return_date": "Terugkomstdatum",
+                "valid_until": "Geldig tot en met",
+                "inclusions": "Inbegrepen",
+                "inclusions_help": "Eén onderdeel per regel.",
+                "save": "Opslaan en pdf downloaden",
+                "save_help": "Je inkoopprijzen en marges staan niet op de offerte."
+            },
             "actions": {
                 "edit": "Open deze berekening",
                 "delete": "Verwijder deze berekening",

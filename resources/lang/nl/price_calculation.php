@@ -4,10 +4,12 @@ return [
     // Page titles
     'title_index' => 'Berekeningen',
     'title_edit' => 'Berekening',
+    'title_quote' => 'Offerte',
 
     // Flash messages
     'saved' => 'Berekening ":title" is opgeslagen.',
     'deleted' => 'Berekening ":title" is verwijderd.',
+    'quote_saved' => 'De offerte is opgeslagen.',
 
     'validation' => [
         'adults' => 'Voer het aantal volwassenen in, minimaal 1.',
@@ -20,5 +22,14 @@ return [
         'title' => 'Voer een titel in van maximaal 255 tekens.',
         'trip' => 'Deze reis bestaat niet meer. Kies een andere.',
         'trip_request' => 'Deze aanvraag bestaat niet meer. Kies een andere.',
+    ],
+
+    'quote_validation' => [
+        'customer_name' => 'Voer een naam in van maximaal 255 tekens.',
+        'trip_name' => 'Voer de naam van de reis in, maximaal 255 tekens.',
+        'departure_date' => 'Kies een vertrekdatum vanaf vandaag.',
+        'return_date' => 'Kies een terugkomstdatum op of na de vertrekdatum.',
+        'inclusions' => 'Voer in wat er is inbegrepen, maximaal 5000 tekens.',
+        'valid_until' => 'Kies een datum vanaf vandaag, uiterlijk de vertrekdatum.',
     ],
 ];

@@ -250,6 +250,11 @@ function saveAsCopy() {
                             @click="saveAsCopy">
                             {{ $t('admin.price_calculator.save_as_copy') }}
                         </Button>
+                        <!-- A quote is made from what is saved -->
+                        <Button v-if="savedCalculation && !calculation.isDirty" data-testid="make-quote"
+                            :href="route('admin.price-calculations.quote.edit', savedCalculation.id)">
+                            {{ $t('admin.price_calculator.quote.make') }}
+                        </Button>
                         <p v-if="savedCalculation && calculation.isDirty" class="text-sm font-medium text-status-warning">
                             {{ $t('form.footer.unsaved_changes') }}
                         </p>
