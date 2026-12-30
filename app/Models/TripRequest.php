@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property Trip $trip
@@ -106,6 +107,16 @@ class TripRequest extends Model
     public function departure(): BelongsTo
     {
         return $this->belongsTo(Departure::class);
+    }
+
+    /**
+     * The calculations of the price calculator that were saved for this request.
+     *
+     * @return HasMany<PriceCalculation, $this>
+     */
+    public function priceCalculations(): HasMany
+    {
+        return $this->hasMany(PriceCalculation::class);
     }
 
     /**

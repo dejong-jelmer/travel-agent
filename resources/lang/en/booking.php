@@ -6,6 +6,7 @@ return [
     'title_show' => 'Booking details',
     'title_edit' => 'Edit booking',
     'title_create' => 'Create booking',
+    'title_price_calculator' => 'Price calculator',
 
     // Page titles (Frontend)
     'title_received' => 'Booking received',

@@ -23,12 +23,12 @@ use App\Models\Departure;
 use App\Models\Setting;
 use App\Models\Trip;
 use App\Models\TripRequest;
+use App\Services\BookingPriceDefaults;
 use App\Services\BookingService;
 use App\Services\CountryService;
 use App\Services\DataTableService;
 use App\Services\FeesAndFundsService;
 use App\Services\PriceCalculatorService;
-use App\Support\MoneyHelper;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -47,6 +47,7 @@ class BookingController extends Controller
         private DataTableService $dataTableService,
         private FeesAndFundsService $feesAndFunds,
         private PriceCalculatorService $priceCalculator,
+        private BookingPriceDefaults $priceDefaults,
     ) {}
 
     /**
@@ -107,11 +108,7 @@ class BookingController extends Controller
                     ->all(),
             ])->all(),
             'countries' => CountryService::countries(),
-            'cost_categories' => CostCategory::options(),
-            'default_margin_basis_points' => (int) Setting::get(SettingKey::DefaultBookingMarginBasisPoints, Booking::DEFAULT_MARGIN_BASIS_POINTS),
-            'default_margin_amount' => $this->settingInCents(SettingKey::DefaultBookingMarginAmount),
-            'default_fee_per_person' => $this->settingInCents(SettingKey::DefaultBookingFeePerPerson),
-            'fees_and_funds' => $this->feesAndFunds->asCents(),
+            ...$this->priceDefaults->asProps(),
             'title' => $this->pageTitle('booking.title_create'),
         ]);
     }
@@ -207,16 +204,6 @@ class BookingController extends Controller
             'booking_price_per_person' => $price ? (int) $price->perPerson->getAmount() : null,
             'booking_single_supplement' => $price ? (int) $price->singleSupplement->getAmount() : null,
         ];
-    }
-
-    /**
-     * A euro amount from the settings in cents, or null when it is not set.
-     */
-    private function settingInCents(SettingKey $key): ?int
-    {
-        $euros = Setting::get($key);
-
-        return $euros === null ? null : MoneyHelper::toCents($euros);
     }
 
     private function handleBookingError(Exception $e, string $context, CreateBookingData $data): void

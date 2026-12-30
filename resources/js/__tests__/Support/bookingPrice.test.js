@@ -7,7 +7,7 @@
  */
 
 import { describe, it, expect } from "vitest";
-import { calculateBookingPrice } from "@/Support/bookingPrice.js";
+import { calculateBookingPrice, priceInsights } from "@/Support/bookingPrice.js";
 import fixture from "../../../../tests/fixtures/booking-price-vectors.json";
 
 describe("calculateBookingPrice — shared vectors", () => {
@@ -69,5 +69,34 @@ describe("calculateBookingPrice — defaults", () => {
         });
 
         expect(above.calculatedPriceCents).toBe(capped.calculatedPriceCents);
+    });
+});
+
+describe("priceInsights — VAT on the margin", () => {
+    // The two examples of the Belastingdienst: 868 and 114 euros, rounded to whole euros there
+    it.each([
+        [2500000, 2000000, 86777],
+        [245500, 180000, 11368],
+    ])("price %i with cost %i has %i VAT", (priceCents, totalCostCents, vatCents) => {
+        const insights = priceInsights({ priceCents, totalCostCents });
+
+        expect(insights.vatCents).toBe(vatCents);
+        expect(insights.profitCents).toBe(priceCents - totalCostCents - vatCents);
+    });
+
+    it("splits the margin of a trip partly outside the EU", () => {
+        expect(priceInsights({ priceCents: 24200, totalCostCents: 12100, euPercentage: 50 }).vatCents).toBe(1050);
+    });
+
+    it("leaves the funds and the cost outside the margin out of the margin percentage", () => {
+        const insights = priceInsights({
+            priceCents: 111000,
+            totalCostCents: 90000,
+            costOutsideMarginCents: 10000,
+            feesAndFunds: { guarantee_fund: 1000 },
+        });
+
+        expect(insights.marginCents).toBe(20000);
+        expect(insights.marginPercentage).toBeCloseTo(20);
     });
 });

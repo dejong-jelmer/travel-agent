@@ -1131,6 +1131,9 @@
             "requests": "Requests",
             "all_requests": "All Requests",
             "travel_library": "Travel library",
+            "price_calculator": "Price calculator",
+            "all_calculations": "All Calculations",
+            "new_calculation": "New Calculation",
             "blog": "Blog",
             "all_blog_posts": "All Blog Posts",
             "new_blog_post": "New Blog Post",
@@ -1832,10 +1835,62 @@
                 "yes": "Yes",
                 "no": "No",
                 "make_booking": "Make booking",
-                "view_booking": "View the linked booking"
+                "view_booking": "View the linked booking",
+                "calculations_section": "Calculations",
+                "calculate_price": "Calculate price"
             },
             "interest_only": "Departure was full: would like to hear when a place comes free",
             "interest_short": "waiting for a place"
+        },
+        "price_calculator": {
+            "title": "Price calculator",
+            "subtitle": "Work out a price without making a booking. You can save the calculation at the bottom.",
+            "saved_subtitle": "With the booking fee and funds of {date}.",
+            "for_request": "For the request of {name}.",
+            "view_request": "View the request",
+            "travelers": "Travelers",
+            "adults": "Adults",
+            "children": "Children",
+            "price_per_person": "Average price per person",
+            "remaining_margin": "Margin you keep",
+            "remaining_margin_help": "Margin: sales price minus cost and funds. The booking fee counts as margin.",
+            "eu_percentage": "Part of the trip within the EU (%)",
+            "eu_percentage_help": "The VAT rate is 0% on the part outside the EU. Set a trip entirely outside the EU to 0.",
+            "vat": "VAT on the margin",
+            "vat_help": "VAT: 21/121 of the margin under the Dutch travel agency scheme, as the margin includes the VAT. Calculated per trip.",
+            "profit": "Profit after VAT",
+            "profit_help": "Profit: before business costs and income tax.",
+            "save_heading": "Save calculation",
+            "title_label": "Title",
+            "title_placeholder": "E.g. Bordeaux in June, first class",
+            "trip_label": "Trip",
+            "no_trip": "No trip",
+            "request_label": "Request",
+            "no_request": "No request",
+            "save": "Save",
+            "save_as_copy": "Save as copy",
+            "copy_title": "{title} (copy)",
+            "actions": {
+                "edit": "Open this calculation",
+                "delete": "Delete this calculation",
+                "delete_confirm": "Are you sure you want to delete this calculation?"
+            },
+            "index": {
+                "search_placeholder": "Search by title, trip or name on the request…",
+                "table_headers": {
+                    "title": "Title",
+                    "trip": "Trip",
+                    "request": "Request",
+                    "travelers": "Travelers",
+                    "price": "Price",
+                    "updated_at": "Updated on",
+                    "actions": "Actions"
+                },
+                "per_person": "{price} p.p.",
+                "no_calculations": "No calculations have been saved yet.",
+                "first_calculation": "Make a calculation",
+                "no_calculations_found": "No calculations found for search: \"{search}\"."
+            }
         },
         "booking": {
             "actions": {

@@ -89,6 +89,22 @@ class Breadcrumbs
             'admin.bookings.show' => self::bookingShow(),
             'admin.bookings.edit' => self::bookingEdit(),
 
+            // Price calculations
+            'admin.price-calculations.index' => [
+                self::dashboardCrumb(),
+                ['label' => __('price_calculation.title_index'), 'route' => null],
+            ],
+            'admin.price-calculations.edit' => [
+                self::dashboardCrumb(),
+                ['label' => __('price_calculation.title_index'), 'route' => 'admin.price-calculations.index'],
+                ['label' => __('price_calculation.title_edit'), 'route' => null],
+            ],
+            'admin.price-calculator' => [
+                self::dashboardCrumb(),
+                ['label' => __('price_calculation.title_index'), 'route' => 'admin.price-calculations.index'],
+                ['label' => __('booking.title_price_calculator'), 'route' => null],
+            ],
+
             // Destination
             'admin.destinations.index' => [
                 self::dashboardCrumb(),

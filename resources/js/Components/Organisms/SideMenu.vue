@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import { Link, usePage } from "@inertiajs/vue3"
 import { Dialog, DialogPanel, DialogTitle, TransitionChild, TransitionRoot } from '@headlessui/vue'
-import { BedDouble, LayoutPanelTop, Library, MessageSquareText, Quote } from '@lucide/vue'
+import { BedDouble, Calculator, LayoutPanelTop, Library, MessageSquareText, Quote } from '@lucide/vue'
 import {
     XMarkIcon,
     ChevronRightIcon,
@@ -39,6 +39,7 @@ const collapsedSections = ref({
 const collapsedItems = ref({
     bookings: false,
     requests: false,
+    price_calculator: false,
     trips: false,
     destinations: false,
     blog_posts: false,
@@ -90,6 +91,23 @@ const menuGroups = computed(() => [
                         path: new URL(route('admin.trip-requests.index'), window.location.origin).pathname,
                         icon: MessageSquareText,
                         badge: 'requests',
+                    },
+                ]
+            },
+            {
+                id: 'price_calculator',
+                label: t('admin_menu.items.price_calculator'),
+                icon: Calculator,
+                children: [
+                    {
+                        label: t('admin_menu.items.all_calculations'),
+                        path: new URL(route('admin.price-calculations.index'), window.location.origin).pathname,
+                        icon: Calculator,
+                    },
+                    {
+                        label: t('admin_menu.items.new_calculation'),
+                        path: new URL(route('admin.price-calculator'), window.location.origin).pathname,
+                        icon: PlusIcon,
                     },
                 ]
             },

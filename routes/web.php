@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DestinationController;
 use App\Http\Controllers\Admin\ItineraryController;
 use App\Http\Controllers\Admin\Newsletter\CampaignController;
 use App\Http\Controllers\Admin\Newsletter\SubscriberController;
+use App\Http\Controllers\Admin\PriceCalculationController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\SleepingOptionController;
 use App\Http\Controllers\Admin\TestimonialController;
@@ -128,6 +129,10 @@ Route::prefix('admin')
 
         // Booking resource routes
         Route::resource('bookings', AdminBookingController::class);
+
+        // The price step of the booking wizard as a tool of its own, and the calculations saved from it
+        Route::get('price-calculator', [PriceCalculationController::class, 'create'])->name('price-calculator');
+        Route::resource('price-calculations', PriceCalculationController::class)->except(['create', 'show']);
 
         // Trip request routes
         Route::resource('trip-requests', AdminTripRequestController::class)->only(['index', 'edit', 'update', 'destroy']);

@@ -10,6 +10,7 @@ use App\Http\Requests\UpdateTripRequestRequest;
 use App\Http\Resources\DepartureResource;
 use App\Models\Booking;
 use App\Models\Departure;
+use App\Models\PriceCalculation;
 use App\Models\TripRequest;
 use App\Services\DataTableService;
 use Illuminate\Http\RedirectResponse;
@@ -59,6 +60,8 @@ class TripRequestController extends Controller
             'travelersLabel' => $tripRequest->travelersLabel(),
             // The departure of a request for a group trip, with how many places it has left now
             'departure' => $departure ? (new DepartureResource($departure))->resolve(request()) : null,
+            'calculations' => $tripRequest->priceCalculations()->latest('updated_at')->get()
+                ->map(fn (PriceCalculation $calculation) => $calculation->only(['id', 'title', 'display_price'])),
             'statusOptions' => Status::options(),
             'bookingOptions' => $bookingOptions,
             'title' => $this->pageTitle('trip_request.title_edit'),

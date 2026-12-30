@@ -10,7 +10,11 @@ import { formatCents } from '@/Support/money.js';
 
 const props = defineProps({
     booking: { type: Object, required: true },
+    newItemQuantity: { type: Number, default: 2 },
 });
+
+// A quantity typed by hand, with its cost item
+const emit = defineEmits(['quantityChanged']);
 
 const page = usePage();
 const costCategories = computed(() => page.props.cost_categories ?? []);
@@ -44,7 +48,7 @@ function addItem() {
         category: costCategories.value[0]?.id ?? 'train',
         label: '',
         amount_per_person: null,
-        quantity: 2,
+        quantity: props.newItemQuantity,
         outside_margin: false,
     });
 }
@@ -99,6 +103,7 @@ function clearItemError(index, field) {
                     <Input type="number" :name="`cost_items.${index}.quantity`"
                         :label="$t('booking_steps.price.column.quantity')" :showLabel="true" :required="true"
                         v-model="item.quantity" min="1" max="20"
+                        @update:modelValue="emit('quantityChanged', item)"
                         :feedback="booking.errors[`cost_items.${index}.quantity`]"
                         @keyup="clearItemError(index, 'quantity')" />
                 </div>

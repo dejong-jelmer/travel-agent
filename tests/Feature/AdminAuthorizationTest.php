@@ -21,6 +21,8 @@ class AdminAuthorizationTest extends TestCase
             'bookings' => ['admin.bookings.index'],
             'trip requests' => ['admin.trip-requests.index'],
             'newsletter subscribers' => ['admin.newsletter.subscribers.index'],
+            'price calculator' => ['admin.price-calculator'],
+            'price calculations' => ['admin.price-calculations.index'],
             'settings' => ['admin.settings.edit'],
             'testimonials' => ['admin.testimonials.index'],
         ];

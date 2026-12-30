@@ -1,7 +1,8 @@
 <script setup>
-import { Link as InertiaLink, useForm } from '@inertiajs/vue3';
+import { Link as InertiaLink, useForm, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
-import { FileText, Activity, Link } from '@lucide/vue';
+import { FileText, Activity, Calculator, Link } from '@lucide/vue';
+import { formatCents } from '@/Support/money.js';
 
 const { t } = useI18n();
 
@@ -11,6 +12,8 @@ const props = defineProps({
     travelersLabel: String,
     // The departure of a request for a group trip, see DepartureResource; null for an individual trip
     departure: { type: Object, default: null },
+    // The saved price calculations for this request: [{ id, title, display_price }], prices in cents
+    calculations: Array,
     statusOptions: Array,
     bookingOptions: Array,
 });
@@ -22,6 +25,8 @@ const form = useForm({
     notes: props.tripRequest.notes ?? '',
     booking_id: props.tripRequest.booking_id ? String(props.tripRequest.booking_id) : null,
 });
+
+const locale = usePage().props.locale;
 
 function submit() {
     form.put(route('admin.trip-requests.update', props.tripRequest));
@@ -165,6 +170,32 @@ function formatPreferredMonth(value) {
                                 :placeholder="t('admin.trip_request.edit.status_placeholder')"
                                 :options="statusOptions"
                                 :error="form.errors.status" />
+                        </div>
+                    </section>
+
+                    <section class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+                        <div class="border-b border-gray-200 bg-white px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <Calculator class="h-4 w-4 text-gray-400 flex-shrink-0" />
+                                <h2 class="text-lg font-semibold text-gray-700">{{ t('admin.trip_request.edit.calculations_section') }}</h2>
+                            </div>
+                        </div>
+                        <div class="px-6 py-5 space-y-4">
+                            <ul v-if="calculations.length" data-testid="calculations" class="space-y-2 text-sm">
+                                <li v-for="calculation in calculations" :key="calculation.id" class="flex justify-between gap-4">
+                                    <InertiaLink :href="route('admin.price-calculations.edit', calculation.id)"
+                                        class="min-w-0 break-words text-brand-link underline">
+                                        {{ calculation.title }}
+                                    </InertiaLink>
+                                    <span class="text-gray-900">{{ formatCents(calculation.display_price, locale) }}</span>
+                                </li>
+                            </ul>
+                            <!-- The calculator starts with the trip and the travelers of this request -->
+                            <InertiaLink data-testid="calculate-price"
+                                :href="route('admin.price-calculator', { trip_request: tripRequest.id })"
+                                class="flex w-full justify-center rounded-xl border-2 border-brand-primary bg-white px-6 py-3 text-sm font-bold text-brand-primary transition-colors hover:bg-brand-primary hover:text-white">
+                                {{ t('admin.trip_request.edit.calculate_price') }}
+                            </InertiaLink>
                         </div>
                     </section>
 
