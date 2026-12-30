@@ -1016,6 +1016,9 @@
                 "quantity": "Aantal"
             },
             "total_cost": "Totale inkoop",
+            "cost_outside_margin": "Waarvan buiten marge",
+            "outside_margin": "Buiten marge: wel doorberekenen, geen margepercentage",
+            "outside_margin_short": "buiten marge",
             "margin": "Marge",
             "margin_percentage": "Marge (%)",
             "margin_fixed": "Vast margebedrag (€)",

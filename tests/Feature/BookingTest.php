@@ -92,6 +92,36 @@ class BookingTest extends TestCase
         $this->assertSame(200000, $booking->display_price);
     }
 
+    public function test_a_cost_item_outside_the_margin_is_kept_on_create_and_update(): void
+    {
+        $item = ['category' => CostCategory::Train->value, 'label' => 'TGV retour', 'amount_per_person' => 40000, 'quantity' => 2];
+        $ticket = ['category' => CostCategory::Ticket->value, 'label' => 'Museum', 'amount_per_person' => 5000, 'quantity' => 2];
+
+        // As the wizard posts it: a boolean in form data is a string
+        $this->post(route('admin.bookings.store'), $this->generateBookingPayload([
+            'cost_items' => [[...$item, 'outside_margin' => '0'], [...$ticket, 'outside_margin' => '1']],
+            'margin_percentage' => 20,
+            'margin_amount' => null,
+            'fee_per_person' => null,
+        ]))->assertSessionHasNoErrors();
+
+        $booking = Booking::firstOrFail();
+        $this->assertSame([false, true], $booking->costItems->pluck('outside_margin')->all());
+        // 80000 / (1 - 0.20) = 100000, + 10000 at cost.
+        $this->assertSame(110000, $booking->calculated_price - $booking->fees_and_funds_total);
+
+        $payload = $this->generateUpdatePayload($booking);
+        $payload['margin_percentage'] = 20;
+        $payload['margin_amount'] = $payload['fee_per_person'] = null;
+        $payload['cost_items'] = [[...$item, 'outside_margin' => true], [...$ticket, 'outside_margin' => false]];
+        $this->put(route('admin.bookings.update', $booking), $payload)->assertSessionHasNoErrors();
+
+        $booking = $booking->fresh();
+        $this->assertSame([true, false], $booking->costItems->pluck('outside_margin')->all());
+        // 10000 / (1 - 0.20) = 12500, + 80000 at cost.
+        $this->assertSame(92500, $booking->calculated_price - $booking->fees_and_funds_total);
+    }
+
     public function test_booking_calculates_price_with_a_fixed_margin_and_fee_per_adult(): void
     {
         $payload = $this->generateBookingPayload([

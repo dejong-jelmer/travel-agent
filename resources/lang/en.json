@@ -1016,6 +1016,9 @@
                 "quantity": "Quantity"
             },
             "total_cost": "Total cost",
+            "cost_outside_margin": "Of which outside margin",
+            "outside_margin": "Outside margin: charged on, without a margin percentage",
+            "outside_margin_short": "outside margin",
             "margin": "Margin",
             "margin_percentage": "Margin (%)",
             "margin_fixed": "Fixed margin amount (€)",

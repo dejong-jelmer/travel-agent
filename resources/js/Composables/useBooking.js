@@ -11,6 +11,7 @@ const createCostItem = (data = {}) => ({
     amount_per_person:
         data.amount_per_person != null ? data.amount_per_person / 100 : null,
     quantity: data.quantity ?? 2,
+    outside_margin: data.outside_margin ?? false,
 });
 
 // Constants buiten state

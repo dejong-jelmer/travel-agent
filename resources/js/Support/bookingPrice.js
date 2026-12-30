@@ -28,6 +28,13 @@ export function sumCostItems(items = []) {
 }
 
 /**
+ * Sum in cents of the cost items that are charged on without a margin percentage.
+ */
+export function sumCostOutsideMargin(items = []) {
+    return sumCostItems((items ?? []).filter((item) => item.outside_margin));
+}
+
+/**
  * Sum of the fees and funds in cents.
  *
  * @param {Object.<string, number>} feesAndFunds
@@ -54,10 +61,11 @@ export function feesAndFundsEntries(feesAndFunds = {}) {
  * Break the sales price down into its parts.
  *
  * The margin is the sum of three parts. The percentage works on the sales side,
- * over the cost only: 15% margin means cost is 85% of that part. A fixed margin
- * per booking and a fee for every adult are added on top. Only the percentage
- * part is rounded. The fees and funds are charged once per booking, on top of
- * the margin, so no margin is made on them.
+ * over the cost only: 15% margin means cost is 85% of that part. Cost items
+ * outside the margin are charged on at cost. A fixed margin per booking and a
+ * fee for every adult are added on top. Only the percentage part is rounded.
+ * The fees and funds are charged once per booking, on top of the margin, so no
+ * margin is made on them.
  */
 export function calculateBookingPrice({
     costItems = [],
@@ -68,14 +76,17 @@ export function calculateBookingPrice({
     feesAndFunds = {},
 } = {}) {
     const totalCostCents = sumCostItems(costItems);
+    const costOutsideMarginCents = sumCostOutsideMargin(costItems);
     const feeTotalCents = toNumber(feePerPersonCents) * toNumber(adults);
     const feesAndFundsTotalCents = sumFeesAndFunds(feesAndFunds);
 
-    const percentagePriceCents = percentagePrice(totalCostCents, marginPercentage);
+    const percentagePriceCents = percentagePrice(totalCostCents - costOutsideMarginCents, marginPercentage)
+        + costOutsideMarginCents;
     const marginedPriceCents = percentagePriceCents + toNumber(marginAmountCents) + feeTotalCents;
 
     return {
         totalCostCents,
+        costOutsideMarginCents,
         percentageMarginCents: percentagePriceCents - totalCostCents,
         feeTotalCents,
         feesAndFundsTotalCents,

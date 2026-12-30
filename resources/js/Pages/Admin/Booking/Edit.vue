@@ -41,6 +41,7 @@ function submit() {
             label: item.label,
             amount_per_person: toCents(item.amount_per_person),
             quantity: Number(item.quantity),
+            outside_margin: !!item.outside_margin,
             sort_order: index,
         })),
         margin_amount: toCents(data.margin_amount),

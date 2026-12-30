@@ -41,6 +41,7 @@ export function useBookingPrice(booking, feesAndFunds) {
             costItems: (form.value.cost_items ?? []).map((item) => ({
                 amount_per_person: toCents(item.amount_per_person),
                 quantity: item.quantity,
+                outside_margin: item.outside_margin,
             })),
             marginPercentage: form.value.margin_percentage,
             marginAmountCents: toCents(form.value.margin_amount),
@@ -65,6 +66,7 @@ export function useBookingPrice(booking, feesAndFunds) {
         costItemSubtotalCents,
         percentageMarginCents: computed(() => price.value.percentageMarginCents),
         totalCostCents: computed(() => price.value.totalCostCents),
+        costOutsideMarginCents: computed(() => price.value.costOutsideMarginCents),
         // The fixed margin as typed, without the per-adult fee.
         fixedMarginCents: computed(() => toCents(form.value.margin_amount)),
         marginCents: computed(() => price.value.marginCents),

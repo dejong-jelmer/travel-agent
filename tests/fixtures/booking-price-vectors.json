@@ -202,6 +202,41 @@
                 "margined_price": 316538,
                 "calculated_price": 320288
             }
+        },
+        {
+            "name": "a cost item outside the margin is charged on at cost",
+            "cost_items": [
+                { "amount_per_person": 40000, "quantity": 2 },
+                { "amount_per_person": 5000, "quantity": 2, "outside_margin": true }
+            ],
+            "margin_percentage": 20,
+            "margin_amount": 10000,
+            "fee_per_person": 2500,
+            "adults": 2,
+            "fees_and_funds": { "guarantee_fund": 1000 },
+            "expected": {
+                "total_cost": 90000,
+                "fees_and_funds_total": 1000,
+                "margined_price": 125000,
+                "calculated_price": 126000
+            }
+        },
+        {
+            "name": "only cost items outside the margin",
+            "cost_items": [
+                { "amount_per_person": 5000, "quantity": 2, "outside_margin": true }
+            ],
+            "margin_percentage": 35,
+            "margin_amount": null,
+            "fee_per_person": null,
+            "adults": 2,
+            "fees_and_funds": {},
+            "expected": {
+                "total_cost": 10000,
+                "fees_and_funds_total": 0,
+                "margined_price": 10000,
+                "calculated_price": 10000
+            }
         }
     ]
 }

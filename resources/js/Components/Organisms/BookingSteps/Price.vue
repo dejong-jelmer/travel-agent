@@ -26,6 +26,7 @@ const isGroup = computed(() => isGroupBooking(props.booking));
 const {
     adultCount,
     totalCostCents,
+    costOutsideMarginCents,
     fixedMarginCents,
     percentageMarginCents,
     feeTotalCents,
@@ -44,6 +45,7 @@ function addItem() {
         label: '',
         amount_per_person: null,
         quantity: 2,
+        outside_margin: false,
     });
 }
 
@@ -108,6 +110,10 @@ function clearItemError(index, field) {
                         <X class="w-4 h-4" />
                     </button>
                 </div>
+                <Checkbox class="tablet:col-span-12" :name="`cost_items.${index}.outside_margin`"
+                    v-model="item.outside_margin">
+                    <span class="text-sm text-brand-text/70">{{ $t('booking_steps.price.outside_margin') }}</span>
+                </Checkbox>
             </div>
 
             <button type="button"
@@ -124,6 +130,10 @@ function clearItemError(index, field) {
                     <div class="flex items-center justify-between">
                         <span class="text-brand-text/70">{{ $t('booking_steps.price.total_cost') }}</span>
                         <span class="font-bold text-brand-primary">{{ fmt(totalCostCents) }}</span>
+                    </div>
+                    <div v-if="costOutsideMarginCents > 0" class="flex items-center justify-between text-sm text-brand-text/70">
+                        <span>{{ $t('booking_steps.price.cost_outside_margin') }}</span>
+                        <span>{{ fmt(costOutsideMarginCents) }}</span>
                     </div>
                 </div>
                 <div class="space-y-2">
