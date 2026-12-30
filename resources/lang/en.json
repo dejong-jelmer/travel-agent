@@ -1079,6 +1079,7 @@
             "missing_special_requests_consent": "You must give consent to process the special requests you entered.",
             "missing_cost_items": "Add at least one cost item.",
             "invalid_amount": "Enter a valid amount.",
+            "invalid_number": "Enter a valid number. Only use a point for decimals.",
             "invalid_quantity": "Enter a valid quantity (1–20).",
             "invalid_margin": "Enter a margin between 0 and 95%.",
             "missing_departure": "Choose a departure.",

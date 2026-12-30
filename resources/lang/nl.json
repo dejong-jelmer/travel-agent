@@ -1012,7 +1012,7 @@
             "column": {
                 "category": "Categorie",
                 "label": "Omschrijving",
-                "amount_per_person": "Bedrag p.p. (€)",
+                "amount_per_person": "Bedrag p.p.",
                 "quantity": "Aantal"
             },
             "total_cost": "Totale inkoop",
@@ -1079,6 +1079,7 @@
             "missing_special_requests_consent": "Je moet toestemming geven voor het verwerken van de door jou ingevulde bijzonderheden.",
             "missing_cost_items": "Voeg ten minste één kostenpost toe.",
             "invalid_amount": "Voer een geldig bedrag in.",
+            "invalid_number": "Voer een geldig getal in. Gebruik alleen een komma voor decimalen.",
             "invalid_quantity": "Voer een geldig aantal in (1 t/m 20).",
             "invalid_margin": "Voer een marge in tussen 0 en 95%.",
             "missing_departure": "Kies een vertrek.",

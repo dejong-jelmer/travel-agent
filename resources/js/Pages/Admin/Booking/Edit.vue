@@ -29,6 +29,9 @@ const { toDateString } = useDateFormatter();
 const toCents = (euros) => Math.round(Number(euros) * 100);
 
 function submit() {
+    // An amount that cannot be read would be saved as no amount; the message is at the field
+    if ([booking.margin_amount, booking.fee_per_person, booking.final_price].some(Number.isNaN)) return;
+
     booking.transform((data) => isGroupBooking(data) ? departureBookingPayload(data) : ({
         ...data,
         // Only the day: a Date is sent in UTC, where it can still be the day before

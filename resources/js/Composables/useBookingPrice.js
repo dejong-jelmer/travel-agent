@@ -52,7 +52,7 @@ export function useBookingPrice(booking, feesAndFunds) {
 
     const finalPriceCents = computed(() => {
         const fp = form.value.final_price;
-        if (fp === null || fp === "" || fp === undefined) return null;
+        if (fp === null || fp === "" || fp === undefined || Number.isNaN(fp)) return null;
         return Math.round(Number(fp) * 100);
     });
 
