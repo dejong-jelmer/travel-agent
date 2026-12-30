@@ -40,7 +40,7 @@ const createTraveler = (data = {}) => {
     });
 };
 
-// The day a booking has, at midnight here: the calendar shows that day and the pages send it
+// The day a booking or quote has, at midnight here: the calendar shows that day and the pages send it
 const createDate = (date) =>
     date ? new Date(`${date.slice(0, 10)}T00:00:00`) : null;
 
@@ -72,7 +72,8 @@ export function useBooking(trip, db_booking, main_booker_index = 0) {
         db_booking?.margin_basis_points ?? defaultMargin;
 
     // A new booking starts with the amounts from the settings. An existing
-    // booking keeps its own, where empty means none.
+    // booking, or the quote a new one is made from, keeps its own, where empty
+    // means none.
     const initialMarginAmount = db_booking
         ? db_booking.margin_amount
         : usePage().props.default_margin_amount;
@@ -101,6 +102,8 @@ export function useBooking(trip, db_booking, main_booker_index = 0) {
         single_rooms: db_booking?.single_rooms ?? null,
         // The request this booking is made from, which is linked to it on save
         trip_request_id: null,
+        // The quote this booking is made from, which brings its fees and funds and is linked to it on save
+        price_calculation_id: null,
         status: db_booking?.status || null,
         payment_status: db_booking?.payment_status || null,
         participants: {

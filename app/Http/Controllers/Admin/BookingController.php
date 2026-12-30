@@ -20,6 +20,7 @@ use App\Http\Requests\UpdateBookingRequest;
 use App\Http\Resources\DepartureResource;
 use App\Models\Booking;
 use App\Models\Departure;
+use App\Models\PriceCalculation;
 use App\Models\Setting;
 use App\Models\Trip;
 use App\Models\TripRequest;
@@ -90,6 +91,16 @@ class BookingController extends Controller
             }
         }
 
+        // It can start from a saved quote as well, which also sends the admin back when it cannot become a booking
+        $quote = $request->filled('price_calculation')
+            ? PriceCalculation::whereNotNull('valid_until')->findOrFail($request->integer('price_calculation'))
+            : null;
+        $refusal = $quote?->refusalToBook();
+
+        if ($refusal !== null) {
+            return redirect()->route('admin.price-calculations.quote.edit', $quote)->with('error', $refusal);
+        }
+
         // With what their starting price and the price of a departure without its own are made of
         $trips = Trip::withStartingPrice()->with(['departures' => fn ($departures) => $departures
             ->upcoming()
@@ -101,6 +112,7 @@ class BookingController extends Controller
             'fromRequest' => $tripRequest?->only([
                 'id', 'trip_id', 'departure_id', 'travelers_count', 'single_room', 'name', 'email', 'phone',
             ]),
+            'fromQuote' => $quote ? $this->bookableQuote($quote) : null,
             'trips' => $trips->map(fn (Trip $trip) => [
                 ...$trip->makeHidden('visibleDepartures')->toArray(),
                 'departures' => $trip->departures
@@ -109,6 +121,8 @@ class BookingController extends Controller
             ])->all(),
             'countries' => CountryService::countries(),
             ...$this->priceDefaults->asProps(),
+            // The booking gets the fees and funds of the quote, see BookingService
+            ...($quote ? ['fees_and_funds' => $quote->fees_and_funds] : []),
             'title' => $this->pageTitle('booking.title_create'),
         ]);
     }
@@ -183,6 +197,27 @@ class BookingController extends Controller
 
         return redirect()->route('admin.bookings.index')
             ->with('success', __('booking.deleted', ['reference' => $booking->reference]));
+    }
+
+    /**
+     * A quote as the booking wizard starts with it: the dates, the travelers, the costs and margins under the names
+     * a booking has for them, and what is known of the customer.
+     *
+     * @return array<string, mixed>
+     */
+    private function bookableQuote(PriceCalculation $quote): array
+    {
+        return [
+            ...$quote->only([
+                'id', 'title', 'trip_id', 'adults', 'children',
+                'cost_items', 'margin_basis_points', 'margin_amount', 'fee_per_person', 'final_price',
+            ]),
+            'departure_date' => $quote->departure_date->toDateString(),
+            'return_date' => $quote->return_date->toDateString(),
+            'name' => $quote->tripRequest->name ?? $quote->customer_name,
+            'email' => $quote->tripRequest?->email,
+            'phone' => $quote->tripRequest?->phone,
+        ];
     }
 
     /**

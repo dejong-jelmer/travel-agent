@@ -11,6 +11,15 @@ return [
     'deleted' => 'Berekening ":title" is verwijderd.',
     'quote_saved' => 'De offerte is opgeslagen.',
 
+    // Why a quote cannot become a booking
+    'booking_refusal' => [
+        'has_booking' => 'Van deze offerte of de bijbehorende aanvraag is al een boeking gemaakt.',
+        'no_trip' => 'Deze offerte hoort niet bij een reis. Kies er een in de berekening om de offerte om te zetten naar een boeking.',
+        'group_trip' => 'Deze offerte is voor een groepsreis. Die boek je op een vertrek, met de prijs van dat vertrek.',
+        'too_many_travelers' => 'Deze offerte is voor :travelers reizigers en een boeking kan er maximaal :max hebben.',
+        'departure_date' => 'De vertrekdatum van deze offerte is niet te boeken: die is al geweest, valt na het einde van het boekingsseizoen of is geblokkeerd bij de reis.',
+    ],
+
     'validation' => [
         'adults' => 'Voer het aantal volwassenen in, minimaal 1.',
         'children' => 'Voer het aantal kinderen in, of 0.',

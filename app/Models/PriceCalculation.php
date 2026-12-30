@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use App\Enums\SettingKey;
+use App\Enums\Trip\TripFormat;
 use App\Models\Traits\HasFormattedDates;
 use App\Models\Traits\Sortable;
+use App\Services\Validation\BlockedDateValidator;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read string $updated_at_formatted
  * @property Trip|null $trip
  * @property TripRequest|null $tripRequest
+ * @property Booking|null $booking
  */
 class PriceCalculation extends Model
 {
@@ -51,6 +55,7 @@ class PriceCalculation extends Model
         'return_date',
         'inclusions',
         'valid_until',
+        'booking_id',
     ];
 
     protected $casts = [
@@ -108,6 +113,55 @@ class PriceCalculation extends Model
     public function tripRequest(): BelongsTo
     {
         return $this->belongsTo(TripRequest::class);
+    }
+
+    /**
+     * The booking made from the quote.
+     */
+    public function booking(): BelongsTo
+    {
+        return $this->belongsTo(Booking::class);
+    }
+
+    /**
+     * The booking the customer has already: the one made from the quote, or else that of its request.
+     */
+    public function existingBooking(): ?Booking
+    {
+        return $this->booking ?? $this->tripRequest?->booking;
+    }
+
+    /**
+     * Why no booking can be made from the quote, as a message for the admin, or null when one can.
+     */
+    public function refusalToBook(): ?string
+    {
+        $travelers = $this->adults + $this->children;
+
+        return match (true) {
+            $this->existingBooking() !== null => __('price_calculation.booking_refusal.has_booking'),
+            $this->trip === null => __('price_calculation.booking_refusal.no_trip'),
+            // Sold at the price of a departure, not at one built from costs and margins
+            $this->trip->format === TripFormat::Group => __('price_calculation.booking_refusal.group_trip'),
+            $travelers > Booking::MAX_TRAVELERS => __('price_calculation.booking_refusal.too_many_travelers', [
+                'max' => Booking::MAX_TRAVELERS,
+                'travelers' => $travelers,
+            ]),
+            ! $this->leavesOnBookableDate() => __('price_calculation.booking_refusal.departure_date'),
+            default => null,
+        };
+    }
+
+    /**
+     * Whether a booking of the trip can leave on the date of the quote, by the rules of CreateBookingRequest.
+     */
+    private function leavesOnBookableDate(): bool
+    {
+        $seasonEnd = Setting::get(SettingKey::BookingSeasonEnd);
+
+        return $this->departure_date?->gte(today())
+            && ($seasonEnd === null || $this->departure_date->lte($seasonEnd))
+            && ! (new BlockedDateValidator)->isBlocked($this->trip, $this->departure_date);
     }
 
     /**

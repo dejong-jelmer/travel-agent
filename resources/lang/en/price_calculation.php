@@ -11,6 +11,15 @@ return [
     'deleted' => 'Calculation ":title" is deleted.',
     'quote_saved' => 'The quote is saved.',
 
+    // Why a quote cannot become a booking
+    'booking_refusal' => [
+        'has_booking' => 'A booking has already been made from this quote or its request.',
+        'no_trip' => 'This quote is not for a trip. Choose one in the calculation to turn the quote into a booking.',
+        'group_trip' => 'This quote is for a group trip, which is booked on a departure, at the price of that departure.',
+        'too_many_travelers' => 'This quote is for :travelers travelers and a booking can have at most :max.',
+        'departure_date' => 'The departure date of this quote cannot be booked: it has passed, is after the end of the booking season or is blocked on the trip.',
+    ],
+
     'validation' => [
         'adults' => 'Enter the number of adults, at least 1.',
         'children' => 'Enter the number of children, or 0.',

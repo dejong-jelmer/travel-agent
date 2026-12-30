@@ -47,6 +47,11 @@ class QuoteController extends Controller
                     TripItemService::forDisplay($priceCalculation->trip ?? new Trip)[ItemType::Inclusion->value]),
                 'valid_until' => ($priceCalculation->valid_until ?? today()->addDays(self::DEFAULT_VALIDITY_DAYS))->toDateString(),
             ],
+            // The booking there is already, and why none can be made; null until the quote is saved
+            'booking' => $priceCalculation->valid_until === null ? null : [
+                'id' => $priceCalculation->existingBooking()?->id,
+                'refusal' => $priceCalculation->refusalToBook(),
+            ],
             'title' => $this->pageTitle('price_calculation.title_quote'),
         ]);
     }

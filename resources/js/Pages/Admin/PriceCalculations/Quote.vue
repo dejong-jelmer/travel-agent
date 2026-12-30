@@ -9,6 +9,9 @@ const props = defineProps({
     tripRequest: { type: Object, default: null },
     // What the quote tells besides the price, dates as 'yyyy-mm-dd'
     quote: { type: Object, required: true },
+    // The booking there is already and why none can be made: { id, refusal }, both null when one can. Null until the
+    // quote is saved
+    booking: { type: Object, default: null },
 });
 
 const form = useForm({ ...props.quote });
@@ -92,6 +95,27 @@ function saveAndDownload() {
                     <p class="text-sm text-brand-text/70">{{ $t('admin.price_calculator.quote.save_help') }}</p>
                 </div>
             </form>
+
+            <div v-if="booking"
+                class="flex flex-wrap items-center gap-4 bg-white rounded-lg border border-gray-200 shadow-sm p-4 laptop:p-6">
+                <p v-if="booking.refusal" data-testid="booking-refusal" class="text-sm text-brand-text">
+                    {{ booking.refusal }}
+                    <Link v-if="booking.id" :href="route('admin.bookings.show', booking.id)" class="ml-1 text-brand-link underline">
+                        {{ $t('admin.price_calculator.quote.view_booking') }}
+                    </Link>
+                </p>
+                <!-- A booking is made from what is saved -->
+                <p v-else-if="form.isDirty" class="text-sm font-medium text-status-warning">
+                    {{ $t('form.footer.unsaved_changes') }}
+                </p>
+                <template v-else>
+                    <Button color="primary" data-testid="make-booking"
+                        :href="route('admin.bookings.create', { price_calculation: calculation.id })">
+                        {{ $t('admin.price_calculator.quote.make_booking') }}
+                    </Button>
+                    <p class="text-sm text-brand-text/70">{{ $t('admin.price_calculator.quote.make_booking_help') }}</p>
+                </template>
+            </div>
         </div>
     </Admin>
 </template>

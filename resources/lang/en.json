@@ -1885,7 +1885,10 @@
                 "inclusions": "Included",
                 "inclusions_help": "One item per line. The quote is in Dutch.",
                 "save": "Save and download PDF",
-                "save_help": "Your purchase prices and margins are not on the quote."
+                "save_help": "Your purchase prices and margins are not on the quote.",
+                "make_booking": "Make booking",
+                "make_booking_help": "The booking wizard starts with the trip, dates, travelers and price of this quote.",
+                "view_booking": "View the booking"
             },
             "actions": {
                 "edit": "Open this calculation",
@@ -1991,7 +1994,9 @@
                 "subtitle": "Select a trip and fill in the booking details.",
                 "select_trip": "Select a trip",
                 "from_request": "You are making a booking from the request of {name}. What the request tells is filled in; the booking is linked to the request on save.",
-                "view_request": "View the request"
+                "view_request": "View the request",
+                "from_quote": "You are making a booking from the quote \"{title}\". The dates, travelers, costs and margins are filled in, with the funds of the quote. The booking is linked to the quote on save.",
+                "view_quote": "View the quote"
             }
         },
         "destinations": {

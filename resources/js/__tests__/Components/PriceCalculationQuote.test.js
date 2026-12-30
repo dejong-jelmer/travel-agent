@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { mount } from "@vue/test-utils";
-import { reactive } from "vue";
+import { nextTick, reactive } from "vue";
 import Quote from "@/Pages/Admin/PriceCalculations/Quote.vue";
 
 // The request the page sends: { url, data, options }
@@ -22,7 +22,7 @@ vi.mock("@inertiajs/vue3", () => ({
     Link: { props: ["href"], template: '<a :href="href"><slot /></a>' },
 }));
 
-const route = (name, id) => `/${name}/${id}`;
+const route = (name, params) => `/${name}/${params?.price_calculation ? `?price_calculation=${params.price_calculation}` : params}`;
 
 beforeEach(() => {
     sent = null;
@@ -80,5 +80,32 @@ describe("The quote of a calculation", () => {
 
         sent.options.onSuccess();
         expect(window.location.href).toBe("/admin.price-calculations.quote.pdf/12");
+    });
+
+    it("becomes a booking once it is saved", async () => {
+        const makeBooking = (wrapper) => wrapper.find('[data-testid="make-booking"]');
+
+        expect(makeBooking(mountQuote({ booking: null })).exists()).toBe(false);
+
+        const wrapper = mountQuote({ booking: { id: null, refusal: null } });
+        expect(makeBooking(wrapper).attributes("href")).toBe("/admin.bookings.create/?price_calculation=12");
+
+        // The booking is made from what is saved
+        wrapper.vm.form.isDirty = true;
+        await nextTick();
+        expect(makeBooking(wrapper).exists()).toBe(false);
+        expect(wrapper.text()).toContain("form.footer.unsaved_changes");
+    });
+
+    it("tells why it cannot become a booking, with the booking there is already", () => {
+        const wrapper = mountQuote({ booking: { id: 7, refusal: "Er is al een boeking." } });
+        const refusal = wrapper.find('[data-testid="booking-refusal"]');
+
+        expect(refusal.text()).toContain("Er is al een boeking.");
+        expect(refusal.find("a").attributes("href")).toBe("/admin.bookings.show/7");
+        expect(wrapper.find('[data-testid="make-booking"]').exists()).toBe(false);
+
+        const withoutTrip = mountQuote({ booking: { id: null, refusal: "Deze offerte hoort niet bij een reis." } });
+        expect(withoutTrip.find('[data-testid="booking-refusal"] a').exists()).toBe(false);
     });
 });

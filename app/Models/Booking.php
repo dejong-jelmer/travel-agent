@@ -41,6 +41,8 @@ class Booking extends Model
 
     public const DEFAULT_MARGIN_BASIS_POINTS = 1500;
 
+    public const MAX_TRAVELERS = 6;
+
     protected array $formattedDates = [
         'departure_date' => ['format' => 'dddd LL'],
         'return_date' => ['format' => 'dddd LL'],
