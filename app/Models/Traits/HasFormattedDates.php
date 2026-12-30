@@ -10,8 +10,9 @@ trait HasFormattedDates
         $format = $config['format'] ?? 'LLLL';
         $locale = $config['locale'] ?? app()->getLocale();
 
+        // Stored in UTC, shown in Dutch time. A date without a time is midnight UTC, which is the same day there.
         return $this->{$attribute}
-            ? ucfirst($this->{$attribute}->locale($locale)->isoFormat($format))
+            ? ucfirst($this->{$attribute}->setTimezone('Europe/Amsterdam')->locale($locale)->isoFormat($format))
             : null;
     }
 }
