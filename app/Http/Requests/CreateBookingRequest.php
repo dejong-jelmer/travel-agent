@@ -106,7 +106,8 @@ class CreateBookingRequest extends FormRequest
         }
 
         $seasonEnd = Setting::get(SettingKey::BookingSeasonEnd);
-        $departureDateRules = ['required', 'date', 'after:today'];
+        // Today or later. Not 'after_or_equal:today', as the message for a date in the past belongs to 'after'
+        $departureDateRules = ['required', 'date', 'after:yesterday'];
         if ($seasonEnd !== null) {
             $departureDateRules[] = 'before_or_equal:'.$seasonEnd;
         }

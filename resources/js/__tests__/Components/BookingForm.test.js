@@ -472,6 +472,25 @@ describe("BookingForm - Complete Test Suite", () => {
             );
         });
 
+        it("should send the days that were chosen, also just after midnight", async () => {
+            mockStepsData.isLastStep.value = true;
+            mockValidateAllSteps.mockReturnValue(true);
+
+            wrapper = mountComponent({
+                has_confirmed: true,
+                has_accepted_conditions: true,
+            });
+            await wrapper.find('[data-testid="submit-button"]').trigger("click");
+
+            const [toPayload] = wrapper.props("booking").transform.mock.calls[0];
+            const departure_date = new Date(2027, 1, 20, 0, 30);
+
+            expect(toPayload({ departure_date, return_date: new Date(2027, 1, 24, 0, 30) }))
+                .toMatchObject({ departure_date: "2027-02-20", return_date: "2027-02-24" });
+            // The server fills in an empty return date from the duration of the trip
+            expect(toPayload({ departure_date, return_date: null }).return_date).toBeNull();
+        });
+
         it("should not call booking.post when validation fails", async () => {
             mockStepsData.isLastStep.value = true;
             mockValidateAllSteps.mockReturnValue(false);

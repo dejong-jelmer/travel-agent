@@ -1,5 +1,6 @@
 <script setup>
 import { useBooking } from '@/Composables/useBooking.js';
+import { useDateFormatter } from '@/Composables/useDateFormatter.js';
 import { isGroupBooking, departureBookingPayload } from '@/Composables/useDeparturePrice.js';
 import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
@@ -23,11 +24,15 @@ const { booking } = useBooking(
 
 const bookingReference = computed(() => props.db_booking.reference || '[No reference]')
 
+const { toDateString } = useDateFormatter();
+
 const toCents = (euros) => Math.round(Number(euros) * 100);
 
 function submit() {
     booking.transform((data) => isGroupBooking(data) ? departureBookingPayload(data) : ({
         ...data,
+        // Only the day: a Date is sent in UTC, where it can still be the day before
+        return_date: data.return_date ? toDateString(data.return_date) : null,
         cost_items: (data.cost_items ?? []).map((item, index) => ({
             category: item.category,
             label: item.label,

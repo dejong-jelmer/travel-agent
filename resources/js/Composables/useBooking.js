@@ -39,6 +39,10 @@ const createTraveler = (data = {}) => {
     });
 };
 
+// The day a booking has, at midnight here: the calendar shows that day and the pages send it
+const createDate = (date) =>
+    date ? new Date(`${date.slice(0, 10)}T00:00:00`) : null;
+
 export function useBooking(trip, db_booking, main_booker_index = 0) {
     if (!trip) {
         console.warn("useBooking: trip parameter is required");
@@ -102,12 +106,8 @@ export function useBooking(trip, db_booking, main_booker_index = 0) {
             adults: adults.length || 2,
             children: children.length || 0,
         },
-        departure_date: db_booking?.departure_date
-            ? new Date(db_booking.departure_date)
-            : null,
-        return_date: db_booking?.return_date
-            ? new Date(db_booking.return_date)
-            : null,
+        departure_date: createDate(db_booking?.departure_date),
+        return_date: createDate(db_booking?.return_date),
         travelers: {
             adults,
             children,

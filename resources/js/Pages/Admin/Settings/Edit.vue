@@ -1,12 +1,14 @@
 <script setup>
 import { useForm } from "@inertiajs/vue3";
 import { useI18n } from "vue-i18n";
+import { useDateFormatter } from '@/Composables/useDateFormatter';
 
 const props = defineProps({
     settings: { type: Object, required: true },
 });
 
 const { t } = useI18n();
+const { toDateString } = useDateFormatter();
 
 const form = useForm({
     booking_season_end: props.settings.booking_season_end
@@ -24,7 +26,7 @@ function submit() {
     form.transform((data) => ({
         ...data,
         booking_season_end: data.booking_season_end
-            ? new Date(data.booking_season_end).toISOString().split('T')[0]
+            ? toDateString(data.booking_season_end)
             : null,
     })).put(route('admin.settings.update'));
 }

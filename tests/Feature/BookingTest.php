@@ -562,6 +562,14 @@ class BookingTest extends TestCase
         $response->assertSessionHasNoErrors();
     }
 
+    public function test_booking_can_depart_today_but_not_in_the_past(): void
+    {
+        $book = fn (string $date) => $this->post(route('admin.bookings.store'), $this->generateBookingPayload(['departure_date' => $date]));
+
+        $book(today()->format('Y-m-d'))->assertSessionHasNoErrors();
+        $book(today()->subDay()->format('Y-m-d'))->assertSessionHasErrors('departure_date');
+    }
+
     // Booking season end constraint tests
 
     public function test_booking_is_rejected_when_departure_date_exceeds_season_end(): void

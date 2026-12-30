@@ -1,6 +1,7 @@
 <script setup>
 import { computed, toRef } from 'vue';
 import { useBookingSteps } from '@/Composables/useBookingSteps.js';
+import { useDateFormatter } from '@/Composables/useDateFormatter.js';
 import { isGroupBooking, departureBookingPayload } from '@/Composables/useDeparturePrice.js';
 import Trip from '@/Components/Organisms/BookingSteps/Trip.vue';
 import Travelers from '@/Components/Organisms/BookingSteps/Travelers.vue';
@@ -49,6 +50,8 @@ const stepComponents = {
     overview: Overview
 };
 
+const { toDateString } = useDateFormatter();
+
 const toCents = (euros) => Math.round(Number(euros) * 100);
 
 const currentStepComponent = computed(() => stepComponents[currentStep.value.id]);
@@ -80,6 +83,9 @@ function handleSubmit() {
 
     booking.value.transform((data) => isGroupBooking(data) ? departureBookingPayload(data) : ({
         ...data,
+        // Only the day: a Date is sent in UTC, where it can still be the day before
+        departure_date: toDateString(data.departure_date),
+        return_date: data.return_date ? toDateString(data.return_date) : null,
         cost_items: (data.cost_items ?? []).map((item, index) => ({
             category: item.category,
             label: item.label,
