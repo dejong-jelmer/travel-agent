@@ -41,6 +41,8 @@ export function useLocale() {
                 preserveScroll: true,
                 onSuccess: () => {
                     i18nLocale.value = newLocale;
+                    // The server only sets it on a full page load; Firefox reads the numbers in number fields by it
+                    document.documentElement.lang = newLocale;
                 },
             }
         ));

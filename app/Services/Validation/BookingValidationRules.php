@@ -81,6 +81,7 @@ class BookingValidationRules
             'cost_items.*.label' => ['required', 'string', 'max:255'],
             'cost_items.*.amount_per_person' => ['required', 'integer', 'min:1'],
             'cost_items.*.quantity' => ['required', 'integer', 'between:1,20'],
+            'cost_items.*.outside_margin' => ['sometimes', 'boolean'],
             'margin_percentage' => [$required ? 'required' : 'nullable', 'numeric', 'between:0,95'],
             'margin_amount' => ['nullable', 'integer', 'min:0'],
             'fee_per_person' => ['nullable', 'integer', 'min:0'],

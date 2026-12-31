@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property int $amount_per_person
  * @property int $quantity
+ * @property bool $outside_margin
  * @property int $sort_order
  * @property-read int $subtotal
  * @property-read Booking|null $booking
@@ -25,6 +26,7 @@ class BookingCostItem extends Model
         'label',
         'amount_per_person',
         'quantity',
+        'outside_margin',
         'sort_order',
     ];
 
@@ -32,6 +34,7 @@ class BookingCostItem extends Model
         'category' => CostCategory::class,
         'amount_per_person' => 'integer',
         'quantity' => 'integer',
+        'outside_margin' => 'boolean',
         'sort_order' => 'integer',
     ];
 

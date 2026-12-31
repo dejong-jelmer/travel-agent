@@ -4,12 +4,17 @@ import { usePage } from '@inertiajs/vue3';
 import { Plus, X, Info } from '@lucide/vue';
 import { useBookingPrice } from '@/Composables/useBookingPrice.js';
 import { isGroupBooking } from '@/Composables/useDeparturePrice.js';
+import AmountInput from '@/Components/Molecules/AmountInput.vue';
 import DeparturePrice from './DeparturePrice.vue';
 import { formatCents } from '@/Support/money.js';
 
 const props = defineProps({
     booking: { type: Object, required: true },
+    newItemQuantity: { type: Number, default: 2 },
 });
+
+// A quantity typed by hand, with its cost item
+const emit = defineEmits(['quantityChanged']);
 
 const page = usePage();
 const costCategories = computed(() => page.props.cost_categories ?? []);
@@ -25,6 +30,7 @@ const isGroup = computed(() => isGroupBooking(props.booking));
 const {
     adultCount,
     totalCostCents,
+    costOutsideMarginCents,
     fixedMarginCents,
     percentageMarginCents,
     feeTotalCents,
@@ -42,7 +48,8 @@ function addItem() {
         category: costCategories.value[0]?.id ?? 'train',
         label: '',
         amount_per_person: null,
-        quantity: 2,
+        quantity: props.newItemQuantity,
+        outside_margin: false,
     });
 }
 
@@ -86,9 +93,9 @@ function clearItemError(index, field) {
                         @keyup="clearItemError(index, 'label')" />
                 </div>
                 <div class="tablet:col-span-2">
-                    <Input type="number" :name="`cost_items.${index}.amount_per_person`"
+                    <AmountInput :name="`cost_items.${index}.amount_per_person`"
                         :label="$t('booking_steps.price.column.amount_per_person')" :showLabel="true" :required="true"
-                        v-model="item.amount_per_person" step="0.01" min="0" placeholder="0.00"
+                        v-model="item.amount_per_person" placeholder="0.00"
                         :feedback="booking.errors[`cost_items.${index}.amount_per_person`]"
                         @keyup="clearItemError(index, 'amount_per_person')" />
                 </div>
@@ -96,6 +103,7 @@ function clearItemError(index, field) {
                     <Input type="number" :name="`cost_items.${index}.quantity`"
                         :label="$t('booking_steps.price.column.quantity')" :showLabel="true" :required="true"
                         v-model="item.quantity" min="1" max="20"
+                        @update:modelValue="emit('quantityChanged', item)"
                         :feedback="booking.errors[`cost_items.${index}.quantity`]"
                         @keyup="clearItemError(index, 'quantity')" />
                 </div>
@@ -107,6 +115,10 @@ function clearItemError(index, field) {
                         <X class="w-4 h-4" />
                     </button>
                 </div>
+                <Checkbox class="tablet:col-span-12" :name="`cost_items.${index}.outside_margin`"
+                    v-model="item.outside_margin">
+                    <span class="text-sm text-brand-text/70">{{ $t('booking_steps.price.outside_margin') }}</span>
+                </Checkbox>
             </div>
 
             <button type="button"
@@ -124,18 +136,22 @@ function clearItemError(index, field) {
                         <span class="text-brand-text/70">{{ $t('booking_steps.price.total_cost') }}</span>
                         <span class="font-bold text-brand-primary">{{ fmt(totalCostCents) }}</span>
                     </div>
+                    <div v-if="costOutsideMarginCents > 0" class="flex items-center justify-between text-sm text-brand-text/70">
+                        <span>{{ $t('booking_steps.price.cost_outside_margin') }}</span>
+                        <span>{{ fmt(costOutsideMarginCents) }}</span>
+                    </div>
                 </div>
                 <div class="space-y-2">
                     <Input type="number" name="margin_percentage" :label="$t('booking_steps.price.margin_percentage')"
                         :showLabel="true" :required="true" v-model="booking.margin_percentage" step="5.0" min="0"
                         max="95" :feedback="booking.errors['margin_percentage']"
                         @keyup="booking.clearErrors('margin_percentage')" />
-                    <Input type="number" name="margin_amount" :label="$t('booking_steps.price.margin_fixed')"
-                        :showLabel="true" :required="false" v-model="booking.margin_amount" step="25.0" min="0"
+                    <AmountInput name="margin_amount" :label="$t('booking_steps.price.margin_fixed')"
+                        :showLabel="true" :required="false" v-model="booking.margin_amount" :step="25"
                         placeholder="0.00" :feedback="booking.errors['margin_amount']"
                         @keyup="booking.clearErrors('margin_amount')" />
-                    <Input type="number" name="fee_per_person" :label="$t('booking_steps.price.fee_per_person')"
-                        :showLabel="true" :required="false" v-model="booking.fee_per_person" step="25.00" min="0"
+                    <AmountInput name="fee_per_person" :label="$t('booking_steps.price.fee_per_person')"
+                        :showLabel="true" :required="false" v-model="booking.fee_per_person" :step="25"
                         placeholder="0.00" :feedback="booking.errors['fee_per_person']"
                         @keyup="booking.clearErrors('fee_per_person')" />
                 </div>
@@ -171,8 +187,8 @@ function clearItemError(index, field) {
             <div
                 class="grid grid-cols-1 tablet:grid-cols-2 gap-4 tablet:gap-6 items-end pt-2 border-t border-brand-subtle/20">
                 <div>
-                    <Input type="number" name="final_price" :label="$t('booking_steps.price.final_price')"
-                        :showLabel="true" v-model="booking.final_price" step="10.00" min="0"
+                    <AmountInput name="final_price" :label="$t('booking_steps.price.final_price')"
+                        :showLabel="true" v-model="booking.final_price" :step="10"
                         :placeholder="$t('booking_steps.price.final_price_help')"
                         :feedback="booking.errors['final_price']" @keyup="booking.clearErrors('final_price')" />
                     <p v-if="hasOverride" class="mt-1 flex items-center gap-1 text-xs text-brand-accent">

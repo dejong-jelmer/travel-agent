@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import { TabGroup, TabList, Tab, TabPanels, TabPanel } from '@headlessui/vue';
 import { useCharacterCounter } from '@/Composables/useCharacterCounter.js';
+import { useDateFormatter } from '@/Composables/useDateFormatter.js';
 import { useI18n } from 'vue-i18n';
 import { debounce } from 'lodash';
 import { fetchApi } from '@/fetchApi';
@@ -72,6 +73,7 @@ const destinationOptions = computed(() => (
 ))
 
 const { t } = useI18n();
+const { toDateString } = useDateFormatter();
 
 const page = usePage();
 const seoConfig = page.props.config?.seo || {}
@@ -538,7 +540,9 @@ const { length: metaDescriptionLength, charsLeft: metaDescriptionCharsLeft, coun
                                     <Label for="published_at" :required="true">{{
                                         t('forms.trip.fields.published_at.label')
                                         }}</Label>
-                                    <DatePicker v-model="form.published_at" :feedback="form.errors.published_at" />
+                                    <!-- Kept as the day alone: a Date is sent in UTC, where it can still be the day before -->
+                                    <DatePicker :model-value="form.published_at" :feedback="form.errors.published_at"
+                                        @update:model-value="form.published_at = $event ? toDateString($event) : null" />
                                     <span class="block text-xs text-gray-700/30 mt-2">
                                         {{ t('forms.trip.fields.published_at.help') }}
                                     </span>

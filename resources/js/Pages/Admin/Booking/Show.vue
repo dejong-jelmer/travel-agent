@@ -332,7 +332,9 @@ const hasOverride = computed(() => props.booking.final_price !== null && props.b
                                     class="grid grid-cols-12 gap-2 px-4 py-3 text-sm bg-gray-50">
                                     <div class="col-span-5">
                                         <div class="font-medium text-gray-900">{{ item.label }}</div>
-                                        <div class="text-xs text-gray-500">{{ categoryLabel(item.category) }}</div>
+                                        <div class="text-xs text-gray-500">
+                                            {{ categoryLabel(item.category) }}<template v-if="item.outside_margin"> · {{ t('booking_steps.price.outside_margin_short') }}</template>
+                                        </div>
                                     </div>
                                     <div class="col-span-4 text-right text-gray-700 self-center">
                                         {{ formatPrice(item.amount_per_person) }} × {{ item.quantity }}

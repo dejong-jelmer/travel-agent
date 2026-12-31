@@ -15,7 +15,7 @@ import { emailRegex, phoneRegex, postalCodeRegex } from "@/Validators/regex.js";
 import i18n from "@/plugins/i18n.js";
 import { isGroupBooking, effectiveSingleRooms } from "@/Composables/useDeparturePrice.js";
 
-const { isValidDate } = useDateFormatter();
+const { isValidDate, toDateString } = useDateFormatter();
 
 /** Minimum length for most string fields (, city, street) */
 const MIN_FRIST_NAME_LENGTH = 2;
@@ -430,9 +430,8 @@ export function useBookingValidation() {
                     "validation.errors.departure_required_for_return",
                 );
             } else {
-                const departure = new Date(bookingData.departure_date);
-                const returnDate = new Date(bookingData.return_date);
-                if (returnDate <= departure) {
+                // By day, as a picked date also has the time it was picked at
+                if (toDateString(bookingData.return_date) <= toDateString(bookingData.departure_date)) {
                     errors["return_date"] = t(
                         "validation.errors.invalid_return_date",
                     );

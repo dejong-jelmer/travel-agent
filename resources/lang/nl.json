@@ -1012,10 +1012,13 @@
             "column": {
                 "category": "Categorie",
                 "label": "Omschrijving",
-                "amount_per_person": "Bedrag p.p. (€)",
+                "amount_per_person": "Bedrag p.p.",
                 "quantity": "Aantal"
             },
             "total_cost": "Totale inkoop",
+            "cost_outside_margin": "Waarvan buiten marge",
+            "outside_margin": "Buiten marge: wel doorberekenen, geen margepercentage",
+            "outside_margin_short": "buiten marge",
             "margin": "Marge",
             "margin_percentage": "Marge (%)",
             "margin_fixed": "Vast margebedrag (€)",
@@ -1079,6 +1082,7 @@
             "missing_special_requests_consent": "Je moet toestemming geven voor het verwerken van de door jou ingevulde bijzonderheden.",
             "missing_cost_items": "Voeg ten minste één kostenpost toe.",
             "invalid_amount": "Voer een geldig bedrag in.",
+            "invalid_number": "Voer een geldig getal in. Gebruik alleen een komma voor decimalen.",
             "invalid_quantity": "Voer een geldig aantal in (1 t/m 20).",
             "invalid_margin": "Voer een marge in tussen 0 en 95%.",
             "missing_departure": "Kies een vertrek.",
@@ -1127,6 +1131,9 @@
             "requests": "Aanvragen",
             "all_requests": "Alle Aanvragen",
             "travel_library": "Reisbibliotheek",
+            "price_calculator": "Prijscalculator",
+            "all_calculations": "Alle Berekeningen",
+            "new_calculation": "Nieuwe Berekening",
             "blog": "Blog",
             "all_blog_posts": "Alle Blogposts",
             "new_blog_post": "Nieuwe Blogpost",
@@ -1825,10 +1832,82 @@
                 "yes": "Ja",
                 "no": "Nee",
                 "make_booking": "Zet om naar boeking",
-                "view_booking": "Bekijk de gekoppelde boeking"
+                "view_booking": "Bekijk de gekoppelde boeking",
+                "calculations_section": "Berekeningen",
+                "calculate_price": "Prijs berekenen"
             },
             "interest_only": "Vertrek was vol: wil horen als er een plek vrijkomt",
             "interest_short": "wacht op plek"
+        },
+        "price_calculator": {
+            "title": "Prijscalculator",
+            "subtitle": "Reken een prijs door zonder een boeking te maken. Onderaan kun je de berekening opslaan en er daarna een offerte van maken.",
+            "saved_subtitle": "Met de boekingskosten en fondsen van {date}.",
+            "for_request": "Voor de aanvraag van {name}.",
+            "view_request": "Bekijk de aanvraag",
+            "travelers": "Reizigers",
+            "adults": "Volwassenen",
+            "children": "Kinderen",
+            "price_per_person": "Gemiddelde prijs per persoon",
+            "remaining_margin": "Marge die je overhoudt",
+            "remaining_margin_help": "Marge: verkoopprijs min inkoop en fondsen. Boekingskosten tellen mee als marge.",
+            "eu_percentage": "Deel van de reis binnen de EU (%)",
+            "eu_percentage_help": "Over het deel buiten de EU is het btw-tarief 0%. Een reis helemaal buiten de EU zet je op 0.",
+            "vat": "Btw over de marge",
+            "vat_help": "Btw: 21/121 van de marge volgens de reisbureauregeling, omdat de btw al in de marge zit. Berekend per reis.",
+            "profit": "Winst na btw",
+            "profit_help": "Winst: vóór bedrijfskosten en inkomstenbelasting.",
+            "save_heading": "Berekening opslaan",
+            "title_label": "Titel",
+            "title_placeholder": "Bijv. Bordeaux in juni, eerste klas",
+            "trip_label": "Reis",
+            "no_trip": "Geen reis",
+            "request_label": "Aanvraag",
+            "no_request": "Geen aanvraag",
+            "save": "Opslaan",
+            "save_as_copy": "Opslaan als kopie",
+            "copy_title": "{title} (kopie)",
+            "quote": {
+                "make": "Offerte maken",
+                "title": "Offerte",
+                "subtitle": "Van de berekening \"{title}\".",
+                "view_calculation": "Bekijk de berekening",
+                "for_request": "De naam op de offerte komt uit de aanvraag: {name}.",
+                "price": "Totaalprijs",
+                "customer_name": "Naam van de klant",
+                "trip_name": "Naam van de reis",
+                "departure_date": "Vertrekdatum",
+                "return_date": "Terugkomstdatum",
+                "valid_until": "Geldig tot en met",
+                "inclusions": "Inbegrepen",
+                "inclusions_help": "Eén onderdeel per regel.",
+                "save": "Opslaan en pdf downloaden",
+                "save_help": "Je inkoopprijzen en marges staan niet op de offerte.",
+                "make_booking": "Zet om naar boeking",
+                "make_booking_help": "De boekingswizard start met de reis, de datums, de reizigers en de prijs van deze offerte.",
+                "view_booking": "Bekijk de boeking"
+            },
+            "actions": {
+                "edit": "Open deze berekening",
+                "delete": "Verwijder deze berekening",
+                "delete_confirm": "Weet je zeker dat je deze berekening wilt verwijderen?"
+            },
+            "index": {
+                "search_placeholder": "Zoek op titel, reis of naam bij de aanvraag…",
+                "table_headers": {
+                    "title": "Titel",
+                    "trip": "Reis",
+                    "request": "Aanvraag",
+                    "travelers": "Reizigers",
+                    "price": "Prijs",
+                    "updated_at": "Gewijzigd op",
+                    "actions": "Acties"
+                },
+                "per_person": "{price} p.p.",
+                "no_calculations": "Er zijn nog geen berekeningen opgeslagen.",
+                "first_calculation": "Maak een berekening",
+                "no_calculations_found": "Geen berekeningen gevonden met de zoekopdracht: \"{search}\"."
+            }
         },
         "booking": {
             "actions": {
@@ -1912,7 +1991,9 @@
                 "subtitle": "Selecteer een reis en vul de boekingsgegevens in.",
                 "select_trip": "Selecteer een reis",
                 "from_request": "Je maakt een boeking vanuit de aanvraag van {name}. Wat de aanvraag vertelt, is al ingevuld; de boeking wordt na opslaan aan de aanvraag gekoppeld.",
-                "view_request": "Bekijk de aanvraag"
+                "view_request": "Bekijk de aanvraag",
+                "from_quote": "Je maakt een boeking vanuit de offerte \"{title}\". De datums, reizigers, kosten en marges zijn al ingevuld, met de fondsen van de offerte. De boeking wordt na opslaan aan de offerte gekoppeld.",
+                "view_quote": "Bekijk de offerte"
             }
         },
         "destinations": {

@@ -20,15 +20,16 @@ use App\Http\Requests\UpdateBookingRequest;
 use App\Http\Resources\DepartureResource;
 use App\Models\Booking;
 use App\Models\Departure;
+use App\Models\PriceCalculation;
 use App\Models\Setting;
 use App\Models\Trip;
 use App\Models\TripRequest;
+use App\Services\BookingPriceDefaults;
 use App\Services\BookingService;
 use App\Services\CountryService;
 use App\Services\DataTableService;
 use App\Services\FeesAndFundsService;
 use App\Services\PriceCalculatorService;
-use App\Support\MoneyHelper;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -47,6 +48,7 @@ class BookingController extends Controller
         private DataTableService $dataTableService,
         private FeesAndFundsService $feesAndFunds,
         private PriceCalculatorService $priceCalculator,
+        private BookingPriceDefaults $priceDefaults,
     ) {}
 
     /**
@@ -89,6 +91,16 @@ class BookingController extends Controller
             }
         }
 
+        // It can start from a saved quote as well, which also sends the admin back when it cannot become a booking
+        $quote = $request->filled('price_calculation')
+            ? PriceCalculation::whereNotNull('valid_until')->findOrFail($request->integer('price_calculation'))
+            : null;
+        $refusal = $quote?->refusalToBook();
+
+        if ($refusal !== null) {
+            return redirect()->route('admin.price-calculations.quote.edit', $quote)->with('error', $refusal);
+        }
+
         // With what their starting price and the price of a departure without its own are made of
         $trips = Trip::withStartingPrice()->with(['departures' => fn ($departures) => $departures
             ->upcoming()
@@ -100,6 +112,7 @@ class BookingController extends Controller
             'fromRequest' => $tripRequest?->only([
                 'id', 'trip_id', 'departure_id', 'travelers_count', 'single_room', 'name', 'email', 'phone',
             ]),
+            'fromQuote' => $quote ? $this->bookableQuote($quote) : null,
             'trips' => $trips->map(fn (Trip $trip) => [
                 ...$trip->makeHidden('visibleDepartures')->toArray(),
                 'departures' => $trip->departures
@@ -107,11 +120,9 @@ class BookingController extends Controller
                     ->all(),
             ])->all(),
             'countries' => CountryService::countries(),
-            'cost_categories' => CostCategory::options(),
-            'default_margin_basis_points' => (int) Setting::get(SettingKey::DefaultBookingMarginBasisPoints, Booking::DEFAULT_MARGIN_BASIS_POINTS),
-            'default_margin_amount' => $this->settingInCents(SettingKey::DefaultBookingMarginAmount),
-            'default_fee_per_person' => $this->settingInCents(SettingKey::DefaultBookingFeePerPerson),
-            'fees_and_funds' => $this->feesAndFunds->asCents(),
+            ...$this->priceDefaults->asProps(),
+            // The booking gets the fees and funds of the quote, see BookingService
+            ...($quote ? ['fees_and_funds' => $quote->fees_and_funds] : []),
             'title' => $this->pageTitle('booking.title_create'),
         ]);
     }
@@ -189,6 +200,27 @@ class BookingController extends Controller
     }
 
     /**
+     * A quote as the booking wizard starts with it: the dates, the travelers, the costs and margins under the names
+     * a booking has for them, and what is known of the customer.
+     *
+     * @return array<string, mixed>
+     */
+    private function bookableQuote(PriceCalculation $quote): array
+    {
+        return [
+            ...$quote->only([
+                'id', 'title', 'trip_id', 'adults', 'children',
+                'cost_items', 'margin_basis_points', 'margin_amount', 'fee_per_person', 'final_price',
+            ]),
+            'departure_date' => $quote->departure_date->toDateString(),
+            'return_date' => $quote->return_date->toDateString(),
+            'name' => $quote->tripRequest->name ?? $quote->customer_name,
+            'email' => $quote->tripRequest?->email,
+            'phone' => $quote->tripRequest?->phone,
+        ];
+    }
+
+    /**
      * A departure as the booking wizard offers it: with the price a booking on it gets, in cents, whether that
      * comes from the departure or from the trip. Both are null when neither has a price; it cannot be booked then.
      *
@@ -207,16 +239,6 @@ class BookingController extends Controller
             'booking_price_per_person' => $price ? (int) $price->perPerson->getAmount() : null,
             'booking_single_supplement' => $price ? (int) $price->singleSupplement->getAmount() : null,
         ];
-    }
-
-    /**
-     * A euro amount from the settings in cents, or null when it is not set.
-     */
-    private function settingInCents(SettingKey $key): ?int
-    {
-        $euros = Setting::get($key);
-
-        return $euros === null ? null : MoneyHelper::toCents($euros);
     }
 
     private function handleBookingError(Exception $e, string $context, CreateBookingData $data): void

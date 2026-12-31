@@ -6,6 +6,7 @@ return [
     'title_show' => 'Boeking details',
     'title_edit' => 'Boeking bewerken',
     'title_create' => 'Boeking aanmaken',
+    'title_price_calculator' => 'Prijscalculator',
 
     // Page titles (Frontend)
     'title_received' => 'Boeking ontvangen',

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, watch } from 'vue'
 
 const props = defineProps({
     modelValue: [String, Number, Array],
@@ -25,6 +25,10 @@ const props = defineProps({
 });
 const emit = defineEmits(['update:modelValue'])
 
+// A number field has no value for text the browser cannot read as a number, while the text stays in the field
+const isUnreadable = ref(false)
+watch(() => props.modelValue, () => { isUnreadable.value = false })
+
 </script>
 <template>
     <div class="grid gap-1">
@@ -32,8 +36,9 @@ const emit = defineEmits(['update:modelValue'])
             <slot name="label">{{ label }}</slot>
         </Label>
         <input v-bind="$attrs" :type="type" :id="name" :value="modelValue" @input="emit('update:modelValue', $event.target.value)"
-            class="form-input" :class="!!feedback ? 'ring-[2px] ring-status-error ring-offset-2 bg-status-error/20' : ''"
+            @blur="isUnreadable = $event.target.validity.badInput"
+            class="form-input" :class="!!feedback || isUnreadable ? 'ring-[2px] ring-status-error ring-offset-2 bg-status-error/20' : ''"
             :placeholder="placeholder" :required="required" />
-        <FormFeedback v-if="feedback" :message="feedback" />
+        <FormFeedback v-if="feedback || isUnreadable" :message="feedback || $t('validation.errors.invalid_number')" />
     </div>
 </template>

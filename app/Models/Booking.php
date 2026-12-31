@@ -41,6 +41,8 @@ class Booking extends Model
 
     public const DEFAULT_MARGIN_BASIS_POINTS = 1500;
 
+    public const MAX_TRAVELERS = 6;
+
     protected array $formattedDates = [
         'departure_date' => ['format' => 'dddd LL'],
         'return_date' => ['format' => 'dddd LL'],
@@ -451,6 +453,14 @@ class Booking extends Model
     }
 
     /**
+     * The part of the cost that is charged on without a margin percentage, in cents.
+     */
+    private function costOutsideMargin(): int
+    {
+        return (int) $this->costItems->where('outside_margin', true)->sum('subtotal');
+    }
+
+    /**
      * Sum of the fees and funds snapshot in cents.
      *
      * @return Attribute<int, never>
@@ -475,11 +485,13 @@ class Booking extends Model
      *
      * The margin is the sum of three parts:
      * - a percentage on the sales side, over the cost only: 15% margin means
-     *   cost = 85% of that part, so total_cost / (1 - margin / 100);
+     *   cost = 85% of that part, so cost / (1 - margin / 100). Cost items
+     *   outside the margin are charged on at cost;
      * - a fixed margin_amount per booking;
      * - a fee_per_person for every adult (children do not pay it).
      *
-     * calculated_price = round(total_cost / (1 - margin / 100))
+     * calculated_price = round((total_cost - cost_outside_margin) / (1 - margin / 100))
+     *     + cost_outside_margin
      *     + margin_amount
      *     + fee_per_person * total_adults
      *     + fees_and_funds_total
@@ -535,7 +547,10 @@ class Booking extends Model
             );
         }
 
-        return (int) round($this->totalCost / (1 - $margin))
+        $costOutsideMargin = $this->costOutsideMargin();
+
+        return (int) round(($this->totalCost - $costOutsideMargin) / (1 - $margin))
+            + $costOutsideMargin
             + ($this->margin_amount ?? 0)
             + ($this->fee_per_person ?? 0) * ($this->total_adults ?? 0);
     }
@@ -553,7 +568,7 @@ class Booking extends Model
     /**
      * Replace this booking's cost items inside a transaction.
      *
-     * @param  array<int, array{category: mixed, label: string, amount_per_person: int, quantity: int, sort_order?: int}>  $items
+     * @param  array<int, array{category: mixed, label: string, amount_per_person: int, quantity: int, outside_margin?: bool, sort_order?: int}>  $items
      */
     public function syncCostItems(array $items): void
     {
@@ -566,6 +581,7 @@ class Booking extends Model
                     'label' => $item['label'],
                     'amount_per_person' => $item['amount_per_person'],
                     'quantity' => $item['quantity'],
+                    'outside_margin' => $item['outside_margin'] ?? false,
                     'sort_order' => $item['sort_order'] ?? $index,
                 ])->saveQuietly();
             }

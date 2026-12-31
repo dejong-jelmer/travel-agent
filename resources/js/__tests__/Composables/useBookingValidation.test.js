@@ -146,6 +146,16 @@ describe("useBookingValidation", () => {
                 expect(errors.return_date).toBe("validation.errors.invalid_return_date");
             });
 
+            it("should return error when return_date is the same day at a later time", () => {
+                const bookingData = {
+                    departure_date: new Date(2025, 4, 15, 14, 0),
+                    return_date: new Date(2025, 4, 15, 14, 1),
+                };
+                const errors = validator.validateTripStep(bookingData);
+
+                expect(errors.return_date).toBe("validation.errors.invalid_return_date");
+            });
+
             it("should return error when return_date is before departure_date", () => {
                 const bookingData = {
                     departure_date: "2025-05-15",

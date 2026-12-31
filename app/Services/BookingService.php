@@ -10,6 +10,7 @@ use App\Events\DepartureMinimumReached;
 use App\Exceptions\NoPriceAvailableException;
 use App\Models\Booking;
 use App\Models\Departure;
+use App\Models\PriceCalculation;
 use App\Models\TripRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -53,6 +54,10 @@ class BookingService
             $this->ensureDepartureHasRoom($departure, $totalAdults + $totalChildren, 'departure_id');
         }
 
+        $quote = $bookingData->price_calculation_id
+            ? PriceCalculation::findOrFail($bookingData->price_calculation_id)
+            : null;
+
         // Create booking
         /** @var Booking $booking */
         $booking = $bookingData->trip->bookings()->create([
@@ -70,8 +75,9 @@ class BookingService
             'margin_basis_points' => $bookingData->margin_basis_points,
             'margin_amount' => $bookingData->margin_amount,
             'fee_per_person' => $bookingData->fee_per_person,
-            // Snapshot the current settings so later changes leave this booking untouched.
-            'fees_and_funds' => $this->feesAndFunds->asCents(),
+            // Snapshot the current settings so later changes leave this booking untouched. A booking made from a
+            // quote keeps those of the quote, as they are part of the price the customer agreed to.
+            'fees_and_funds' => $quote->fees_and_funds ?? $this->feesAndFunds->asCents(),
             'final_price' => $bookingData->final_price,
             ...($departure ? $this->departurePrice($departure, $bookingData, $totalAdults + $totalChildren) : []),
         ]);
@@ -93,9 +99,13 @@ class BookingService
         // Create the travelers
         $this->createTravelers($booking, $travelersData, $bookingData->main_booker['index']);
 
+        $quote?->update(['booking_id' => $booking->id]);
+
         // The request the booking was made from is handled now
-        if ($bookingData->trip_request_id) {
-            TripRequest::whereKey($bookingData->trip_request_id)->update([
+        $tripRequestId = $quote->trip_request_id ?? $bookingData->trip_request_id;
+
+        if ($tripRequestId) {
+            TripRequest::whereKey($tripRequestId)->update([
                 'booking_id' => $booking->id,
                 'status' => TripRequestStatus::Converted,
             ]);

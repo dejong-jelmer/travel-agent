@@ -5,7 +5,9 @@ namespace App\Http\Requests;
 use App\Enums\SettingKey;
 use App\Enums\Trip\TripFormat;
 use App\Http\Requests\Traits\ValidatesMainBooker;
+use App\Models\Booking;
 use App\Models\Departure;
+use App\Models\PriceCalculation;
 use App\Models\Setting;
 use App\Models\Trip;
 use App\Models\TripRequest;
@@ -21,8 +23,6 @@ class CreateBookingRequest extends FormRequest
     use ValidatesMainBooker;
 
     private const MIN_TRAVELERS = 1;
-
-    private const MAX_TRAVELERS = 6;
 
     public function authorize(): bool
     {
@@ -106,7 +106,8 @@ class CreateBookingRequest extends FormRequest
         }
 
         $seasonEnd = Setting::get(SettingKey::BookingSeasonEnd);
-        $departureDateRules = ['required', 'date', 'after:today'];
+        // Today or later. Not 'after_or_equal:today', as the message for a date in the past belongs to 'after'
+        $departureDateRules = ['required', 'date', 'after:yesterday'];
         if ($seasonEnd !== null) {
             $departureDateRules[] = 'before_or_equal:'.$seasonEnd;
         }
@@ -138,14 +139,27 @@ class CreateBookingRequest extends FormRequest
                     'integer',
                     Rule::exists(TripRequest::class, 'id')->whereNull('booking_id')->where('trip_id', $this->input('trip.id')),
                 ],
+                // The quote for the same trip the booking is made from, which brings its own request
+                'price_calculation_id' => [
+                    'nullable',
+                    'integer',
+                    Rule::exists(PriceCalculation::class, 'id')->where('trip_id', $this->input('trip.id')),
+                    function (string $attribute, mixed $value, \Closure $fail) {
+                        $refusal = PriceCalculation::find($value)?->refusalToBook();
+
+                        if ($refusal !== null) {
+                            $fail($refusal);
+                        }
+                    },
+                ],
                 'has_confirmed' => ['accepted'],
                 'has_accepted_conditions' => ['accepted'],
                 'travelers' => [
                     'array',
                     function (string $attribute, mixed $value, \Closure $fail) {
                         $total = count($value['adults'] ?? []) + count($value['children'] ?? []);
-                        if ($total < self::MIN_TRAVELERS || $total > self::MAX_TRAVELERS) {
-                            $fail(__('validation.between.numeric', ['attribute' => $attribute, 'min' => self::MIN_TRAVELERS, 'max' => self::MAX_TRAVELERS]));
+                        if ($total < self::MIN_TRAVELERS || $total > Booking::MAX_TRAVELERS) {
+                            $fail(__('validation.between.numeric', ['attribute' => $attribute, 'min' => self::MIN_TRAVELERS, 'max' => Booking::MAX_TRAVELERS]));
                         }
                     },
                 ],

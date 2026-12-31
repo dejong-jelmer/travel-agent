@@ -52,6 +52,7 @@ const {
                     <span>
                         <span class="font-medium">{{ categoryLabel(item.category) }}</span>
                         <span v-if="item.label" class="text-brand-text/70"> – {{ item.label }}</span>
+                        <span v-if="item.outside_margin" class="text-sm text-brand-text/70"> ({{ $t('booking_steps.price.outside_margin_short') }})</span>
                     </span>
                     <span class="text-sm text-brand-light/70">{{ fmt(Math.round(Number(item.amount_per_person || 0) * 100)) }} × {{ item.quantity }}</span>
                     <span class="flex-1 border-b border-dotted border-brand-light/60"></span>

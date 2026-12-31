@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Booking;
+use App\Models\Image;
 use App\Models\NewsletterCampaign;
 use App\Models\NewsletterSubscriber;
 use App\Models\Trip;
@@ -24,8 +25,8 @@ class DatabaseSeeder extends Seeder
         $disk = Storage::disk(config('images.disk'));
         $dir = config('images.directory');
         $files = $disk->allFiles($dir);
-        // only local, not on production
-        if (app()->env === 'local' && ! empty($files)) {
+        // only local, not on production, and only for an empty database: otherwise they are still in use
+        if (app()->env === 'local' && Image::withTrashed()->doesntExist() && ! empty($files)) {
             $disk->delete($files);
         }
 

@@ -1,5 +1,6 @@
 <script setup>
 import { useBooking } from '@/Composables/useBooking.js';
+import { useDateFormatter } from '@/Composables/useDateFormatter.js';
 import { isGroupBooking, departureBookingPayload } from '@/Composables/useDeparturePrice.js';
 import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
@@ -23,16 +24,24 @@ const { booking } = useBooking(
 
 const bookingReference = computed(() => props.db_booking.reference || '[No reference]')
 
+const { toDateString } = useDateFormatter();
+
 const toCents = (euros) => Math.round(Number(euros) * 100);
 
 function submit() {
+    // An amount that cannot be read would be saved as no amount; the message is at the field
+    if ([booking.margin_amount, booking.fee_per_person, booking.final_price].some(Number.isNaN)) return;
+
     booking.transform((data) => isGroupBooking(data) ? departureBookingPayload(data) : ({
         ...data,
+        // Only the day: a Date is sent in UTC, where it can still be the day before
+        return_date: data.return_date ? toDateString(data.return_date) : null,
         cost_items: (data.cost_items ?? []).map((item, index) => ({
             category: item.category,
             label: item.label,
             amount_per_person: toCents(item.amount_per_person),
             quantity: Number(item.quantity),
+            outside_margin: !!item.outside_margin,
             sort_order: index,
         })),
         margin_amount: toCents(data.margin_amount),

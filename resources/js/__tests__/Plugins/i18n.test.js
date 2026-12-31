@@ -28,4 +28,10 @@ describe("i18n", () => {
 
         expect(i18n.global.availableLocales).toEqual(['nl']);
     });
+
+    it("leaves no measurements behind in development", async () => {
+        i18n.global.t('slider.previous');
+
+        await vi.waitFor(() => expect(performance.getEntriesByType('measure')).toEqual([]));
+    });
 });

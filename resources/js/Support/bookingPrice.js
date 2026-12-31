@@ -10,6 +10,8 @@
 
 const MAX_MARGIN_PERCENTAGE = 95;
 
+const VAT_PERCENTAGE = 21;
+
 const toNumber = (value) => {
     const number = Number(value);
     return Number.isFinite(number) ? number : 0;
@@ -25,6 +27,13 @@ export function sumCostItems(items = []) {
         (acc, item) => acc + toNumber(item.amount_per_person) * toNumber(item.quantity),
         0,
     );
+}
+
+/**
+ * Sum in cents of the cost items that are charged on without a margin percentage.
+ */
+export function sumCostOutsideMargin(items = []) {
+    return sumCostItems((items ?? []).filter((item) => item.outside_margin));
 }
 
 /**
@@ -54,10 +63,11 @@ export function feesAndFundsEntries(feesAndFunds = {}) {
  * Break the sales price down into its parts.
  *
  * The margin is the sum of three parts. The percentage works on the sales side,
- * over the cost only: 15% margin means cost is 85% of that part. A fixed margin
- * per booking and a fee for every adult are added on top. Only the percentage
- * part is rounded. The fees and funds are charged once per booking, on top of
- * the margin, so no margin is made on them.
+ * over the cost only: 15% margin means cost is 85% of that part. Cost items
+ * outside the margin are charged on at cost. A fixed margin per booking and a
+ * fee for every adult are added on top. Only the percentage part is rounded.
+ * The fees and funds are charged once per booking, on top of the margin, so no
+ * margin is made on them.
  */
 export function calculateBookingPrice({
     costItems = [],
@@ -68,20 +78,59 @@ export function calculateBookingPrice({
     feesAndFunds = {},
 } = {}) {
     const totalCostCents = sumCostItems(costItems);
+    const costOutsideMarginCents = sumCostOutsideMargin(costItems);
     const feeTotalCents = toNumber(feePerPersonCents) * toNumber(adults);
     const feesAndFundsTotalCents = sumFeesAndFunds(feesAndFunds);
 
-    const percentagePriceCents = percentagePrice(totalCostCents, marginPercentage);
+    const percentagePriceCents = percentagePrice(totalCostCents - costOutsideMarginCents, marginPercentage)
+        + costOutsideMarginCents;
     const marginedPriceCents = percentagePriceCents + toNumber(marginAmountCents) + feeTotalCents;
 
     return {
         totalCostCents,
+        costOutsideMarginCents,
         percentageMarginCents: percentagePriceCents - totalCostCents,
         feeTotalCents,
         feesAndFundsTotalCents,
         marginedPriceCents,
         marginCents: marginedPriceCents - totalCostCents,
         calculatedPriceCents: marginedPriceCents + feesAndFundsTotalCents,
+    };
+}
+
+/**
+ * What a sales price comes down to: the price per traveler, the margin that is
+ * left of it, the VAT on that margin and the profit after VAT.
+ *
+ * VAT follows the Dutch travel agency scheme (reisbureauregeling). The margin
+ * is the sales price minus the purchases, both including VAT, so the VAT is in
+ * it: 21/121 of the margin, and none on a loss. Only the part of the trip
+ * within the EU is taxed; the rest has a rate of 0%.
+ *
+ * The booking fee is the agency's own income, so it belongs to the margin. The
+ * funds are passed on. The margin percentage works on the sales side and leaves
+ * out the cost outside the margin, like the one the price is calculated with.
+ */
+export function priceInsights({
+    priceCents = 0,
+    totalCostCents = 0,
+    costOutsideMarginCents = 0,
+    feesAndFunds = {},
+    travelers = 0,
+    euPercentage = 100,
+} = {}) {
+    const fundsCents = sumFeesAndFunds(feesAndFunds) - toNumber(feesAndFunds?.booking_fee);
+    const marginCents = priceCents - fundsCents - totalCostCents;
+    const marginBaseCents = priceCents - fundsCents - costOutsideMarginCents;
+    const euShare = Math.min(Math.max(toNumber(euPercentage), 0), 100) / 100;
+    const vatCents = Math.round((Math.max(marginCents, 0) * euShare * VAT_PERCENTAGE) / (100 + VAT_PERCENTAGE));
+
+    return {
+        pricePerPersonCents: travelers > 0 ? Math.round(priceCents / travelers) : null,
+        marginCents,
+        marginPercentage: marginBaseCents > 0 ? (marginCents / marginBaseCents) * 100 : null,
+        vatCents,
+        profitCents: marginCents - vatCents,
     };
 }
 

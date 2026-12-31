@@ -15,6 +15,7 @@ class BookingCostItemData implements Arrayable
         public readonly string $label,
         public readonly int $amount_per_person,
         public readonly int $quantity,
+        public readonly bool $outside_margin,
         public readonly int $sort_order,
     ) {}
 
@@ -30,6 +31,7 @@ class BookingCostItemData implements Arrayable
             label: $data['label'],
             amount_per_person: (int) $data['amount_per_person'],
             quantity: (int) ($data['quantity'] ?? 1),
+            outside_margin: (bool) ($data['outside_margin'] ?? false),
             sort_order: (int) ($data['sort_order'] ?? $sortOrder),
         );
     }
