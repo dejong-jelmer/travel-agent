@@ -156,6 +156,18 @@ class QuoteBookingTest extends TestCase
         $this->assertSame($quote->calculated_price, $booking->calculated_price);
     }
 
+    public function test_the_booking_stays_as_it_is_when_its_quote_is_deleted(): void
+    {
+        $quote = $this->quote(['trip_request_id' => TripRequest::factory()->create()->id]);
+        $this->post(route('admin.bookings.store'), $this->payload($quote))->assertSessionHasNoErrors();
+        $booking = Booking::with('costItems')->sole()->toArray();
+
+        $this->delete(route('admin.price-calculations.destroy', $quote));
+
+        $this->assertModelMissing($quote);
+        $this->assertEquals($booking, Booking::with('costItems')->sole()->toArray());
+    }
+
     public function test_the_request_of_the_quote_is_linked_and_converted_also_when_it_was_for_another_trip(): void
     {
         $tripRequest = TripRequest::factory()->create(['status' => TripRequestStatus::Contacted]);

@@ -39,16 +39,17 @@ class TripItemService
      * trip's own items in the order they were saved (the admin form saves them in its own order). A type without
      * items gives an empty list.
      *
+     * @param  string|null  $locale  The language of the defaults, by default that of the page
      * @return array<string, list<string>> Keyed by the ItemType value
      */
-    public static function forDisplay(Trip $trip): array
+    public static function forDisplay(Trip $trip, ?string $locale = null): array
     {
         $defaults = config('trip-default-items', []);
 
         return collect(ItemType::cases())
             ->mapWithKeys(fn (ItemType $type) => [
                 $type->value => [
-                    ...array_map(fn (string $key) => __($key), $defaults[$type->value] ?? []),
+                    ...array_map(fn (string $key) => __($key, locale: $locale), $defaults[$type->value] ?? []),
                     ...$trip->items
                         ->filter(fn (TripItem $item) => $item->type === $type)
                         ->sortBy('id')

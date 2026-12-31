@@ -43,8 +43,10 @@ class QuoteController extends Controller
                 'trip_name' => $priceCalculation->trip_name ?? $priceCalculation->trip?->name,
                 'departure_date' => $priceCalculation->departure_date?->toDateString(),
                 'return_date' => $priceCalculation->return_date?->toDateString(),
+                // In Dutch like the quote, whatever language the admin works in. Without a trip these are the items
+                // that every trip includes.
                 'inclusions' => $priceCalculation->inclusions ?? implode("\n",
-                    TripItemService::forDisplay($priceCalculation->trip ?? new Trip)[ItemType::Inclusion->value]),
+                    TripItemService::forDisplay($priceCalculation->trip ?? new Trip, 'nl')[ItemType::Inclusion->value]),
                 'valid_until' => ($priceCalculation->valid_until ?? today()->addDays(self::DEFAULT_VALIDITY_DAYS))->toDateString(),
             ],
             // The booking there is already, and why none can be made; null until the quote is saved

@@ -70,9 +70,10 @@ class QuoteTest extends TestCase
                 'trip_name' => 'Bordeaux',
                 'departure_date' => null,
                 'return_date' => null,
+                // In Dutch like the rest of the quote, while the admin works in English here
                 'inclusions' => implode("\n", [
-                    __('trip.item.inclusion.itinerary'),
-                    __('trip.item.inclusion.train_reservations'),
+                    __('trip.item.inclusion.itinerary', locale: 'nl'),
+                    __('trip.item.inclusion.train_reservations', locale: 'nl'),
                     'Treinreis heen en terug',
                 ]),
                 'valid_until' => '2027-01-13',
@@ -87,6 +88,11 @@ class QuoteTest extends TestCase
         $this->get(route('admin.price-calculations.quote.edit', $calculation))->assertInertia(fn (AssertableInertia $page) => $page
             ->where('tripRequest', null)
             ->where('quote.trip_name', null)
+            // What every trip includes
+            ->where('quote.inclusions', implode("\n", [
+                __('trip.item.inclusion.itinerary', locale: 'nl'),
+                __('trip.item.inclusion.train_reservations', locale: 'nl'),
+            ]))
         );
         $this->put(route('admin.price-calculations.quote.update', $calculation), $this->payload())
             ->assertSessionHasNoErrors()
