@@ -304,7 +304,7 @@ function isTripSelected(tripId) {
                     <div class="p-6 space-y-4">
                         <div v-if="form.sent_at" class="flex justify-between text-sm">
                             <span class="text-gray-700/50">{{ t('forms.campaign.statistics.sent_at') }}</span>
-                            <span class="font-medium text-gray-700">{{ form.sent_at }}</span>
+                            <span class="font-medium text-gray-700">{{ form.sent_at_formatted }}</span>
                         </div>
                         <div v-if="form.sent_count !== null" class="flex justify-between text-sm">
                             <span class="text-gray-700/50">{{ t('forms.campaign.statistics.sent_count') }}</span>
